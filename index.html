@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:,">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Knopenteller">
 <meta name="theme-color" content="#0A0E1A">
 <title>Knopenteller testversie 13 onderkant</title>
 <style>
@@ -303,6 +309,12 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .gl + .gl { margin-top: 4px; }
 .gl > i { display: grid; place-items: center; height: 1.35em; font-size: 1em; line-height: 1; }
 .gl svg.pasje { vertical-align: 0; }
+#ins { margin: 2px 0 18px; padding: 16px 18px; border-width: 1.5px; font-size: 16.5px; line-height: 1.4; font-weight: 600; }
+#ins b { font-weight: 800; }
+.strip.flat { background: none; border: 0; padding: 8px 0 2px; margin: 10px -6px 0; }
+.endcap { font-size: 13px; color: var(--ink2); margin: 8px 0 0; }
+.end .cmp { margin: 14px 0; }
+.cmp small { display: block; font: 500 12px/1.3 var(--fb); color: var(--mut); margin-top: 3px; }
 svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
 .cps span:first-child svg.pasje { width: 29px; height: 21px; }
 .opt[aria-pressed="true"] .ic { background: var(--mint-d); }
@@ -431,6 +443,23 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   function ann(n, r) { return n <= 0 ? 0 : (r ? (1 - Math.pow(1 + r, -n)) / r : n); }
   function dur(y) { var m = Math.round(y * 12); if (m < 1) return 'nu al'; if (m < 12) return 'over ' + m + (m === 1 ? ' maand' : ' maanden'); if (m < 36) return 'over ' + (Math.round(y * 2) / 2).toLocaleString('nl-NL') + ' jaar'; return 'over ' + Math.round(y) + ' jaar'; }
 
+  /* knoppen op de route: ruim bereik, en toch fijn te sturen bij kleine bedragen (de schaal loopt op) */
+  var MX = { m1: 2000, m2: 5000, m3: 10000 }, KX = 3;
+  function snapV(v) { var k = v < 200 ? 10 : (v < 1000 ? 25 : (v < 3000 ? 50 : (v < 6000 ? 100 : 250))); return Math.round(v / k) * k; }
+  function posToVal(p, mx) { return p >= 1000 ? mx : Math.min(mx, snapV(mx * Math.pow(p / 1000, KX))); }
+  function valToPos(v, mx) { return Math.round(1000 * Math.pow(Math.max(0, Math.min(v, mx)) / mx, 1 / KX)); }
+  /* op je telefoon zetten */
+  var deferredInstall = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstall = e; });
+  function isApp() { try { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } }
+  function bindInstall() {
+    var b = document.getElementById('inst'); if (!b) return;
+    b.onclick = function () {
+      if (deferredInstall) { var d = deferredInstall; deferredInstall = null; d.prompt(); return; }
+      var h = document.getElementById('insth');
+      h.textContent = /iphone|ipad|ipod/i.test(navigator.userAgent) ? 'Tik onderaan op het deel-icoon. Kies daarna "Zet op beginscherm".' : 'Tik op de drie puntjes van je browser. Kies daarna "App installeren" of "Toevoegen aan startscherm".'; h.hidden = false;
+    };
+  }
   /* ================= Rekenwerk ================= */
   function stu() { return S.where === 'studie' || S.where === 'tussen'; }
   function startWork() { return stu() ? Math.max(S.age, S.grad) : S.age; }
@@ -539,6 +568,17 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   function slider(id, lab, min, max, st, val, fmt, sub) {
     return '<div class="sl"><div class="hd"><span>' + lab + '</span><b id="' + id + '-v">' + fmt(val) + '</b></div><input type="range" id="' + id + '" min="' + min + '" max="' + max + '" step="' + st + '" value="' + val + '" aria-label="' + esc(lab) + '">' + (sub ? '<div class="sub" id="' + id + '-s">' + sub + '</div>' : '') + '</div>';
   }
+  function nslider(k, lab, sub) { return '<div class="sl"><div class="hd"><span>' + lab + '</span><b id="' + k + '-v">' + eur(S[k]) + '</b></div><input type="range" id="' + k + '" min="0" max="1000" step="1" value="' + valToPos(S[k], MX[k]) + '" aria-label="' + esc(lab) + '" aria-valuetext="' + eur(S[k]) + '">' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div>'; }
+  function bindN(k, cb) { var el = $(k); fill(el); el.addEventListener('input', function () { fill(el); S[k] = posToVal(+el.value, MX[k]); $(k + '-v').textContent = eur(S[k]); el.setAttribute('aria-valuetext', eur(S[k])); cb(); }); }
+  function stopsOf(Rm) {
+    var stops = [{ ic: '📍', big: String(S.age), sub: 'nu' }], miss = [];
+    goalList().forEach(function (x) { var h = Rm.hits.filter(function (y) { return y.g.id === x.g.id; })[0]; if (!h) miss.push(x.g); stops.push({ ic: x.g.ic, big: h ? String(Math.floor(h.a)) : '', sub: x.g.k, off: !h, id: x.g.id }); });
+    stops.push({ ic: '🏝️', big: Rm.free ? String(Rm.free) : '', sub: 'stoppen', end: 1, off: !Rm.free, id: 'free' });
+    return { stops: stops, miss: miss };
+  }
+  function stripHtml(stops, prev) {
+    return stops.map(function (s2) { var ch = prev && s2.id && prev[s2.id] !== undefined && prev[s2.id] !== s2.big; if (prev && s2.id) prev[s2.id] = s2.big; return '<div class="stop' + (s2.end ? ' last' : '') + (s2.off ? ' off' : '') + '"><i class="b" aria-hidden="true">' + s2.ic + '</i><span>' + s2.sub + '</span><b' + (ch ? ' class="bump"' : '') + '>' + (s2.big ? s2.big + '<small> jaar</small>' : 'nog niet') + '</b></div>'; }).join('');
+  }
   function fill(el) { el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); }
   function bindSlider(id, fmt, cb) {
     var el = $(id); fill(el);
@@ -555,9 +595,9 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       '<div class="knoop">' + KNOOP + '</div><p class="kick">Knopenteller · voor als je net begint</p>' +
       '<h1>Wat kost het leven dat <em>jij</em> wilt?</h1>' +
       '<p class="lead">En wanneer kun je je rijbewijs, je reis of je eigen plek betalen? In vier minuten zie je het.</p>' +
-      '<p class="small">Testversie. Je hoeft niets op te zoeken. Alles blijft op je telefoon.</p>', 'cover');
+      '<p class="small">Testversie. Je hoeft niets op te zoeken. Alles blijft op je telefoon.' + (isApp() ? '' : ' <button type="button" class="link" id="inst">Zet de app op je telefoon</button>') + '</p><p class="small" id="insth" hidden></p>', 'cover');
     setFoot('<button class="btn" id="n">Laat zien</button>');
-    $('n').onclick = function () { go('guess'); };
+    $('n').onclick = function () { go('guess'); }; bindInstall();
   };
   R.guess = function () {
     var G = [[30000, '€ 30.000'], [40000, '€ 40.000'], [60000, '€ 60.000'], [100000, 'Een ton'], [150000, '€ 150.000 of meer'], [0, 'Nog geen bedrag']];
@@ -790,7 +830,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   }
   function solve(target) {
     var b2 = S.m2, b3 = S.m3, lo = 0, hi = 1, ok = null;
-    function set(u) { S.m2 = Math.min(800, Math.ceil((b2 + (800 - b2) * u) / 25) * 25); S.m3 = Math.min(1500, Math.ceil((b3 + (1500 - b3) * u) / 25) * 25); }
+    function set(u) { S.m2 = Math.min(MX.m2, Math.ceil((b2 + (MX.m2 - b2) * u) / 25) * 25); S.m3 = Math.min(MX.m3, Math.ceil((b3 + (MX.m3 - b3) * u) / 25) * 25); }
     function reach(u) { set(u); var f = route(REF.rMid).free; return f !== null && f <= target; }
     if (reach(0)) { set(0); return { ok: 1, same: 1 }; }
     if (!reach(1)) { set(1); return { ok: 0, free: route(REF.rMid).free }; }
@@ -803,11 +843,11 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     var el = scr('<p class="kick">Stap 6 · je route</p><h2>Dit is <em>jouw</em> route.</h2>' +
       '<div class="pin"><div class="strip" id="strip"></div></div>' +
       '<p class="small" id="cap" style="margin-top:10px"></p>' +
-      '<p class="kick" style="margin-top:18px">Draai aan de knoppen</p><div class="ins" id="ins" style="margin-top:0"></div>' +
-      (st ? slider('m1', S.where === 'tussen' ? 'Nu al opzij' : 'Nu, tijdens je opleiding', 0, 300, 10, S.m1, eur, 'Tot je ' + ord(g) + '. ' + (S.over > 0 ? 'Je houdt nu ' + eur(S.over) + ' over.' : (S.over < 0 ? 'Je komt nu tekort: laat deze gerust op € 0.' : 'Je houdt nu niets over: € 0 is ook goed.'))) : '') +
-      slider('m2', st ? 'Met je eerste baan' : 'Nu, met je eerste baan', 0, 800, 25, S.m2, eur, 'Tot je ' + ord(se) + '. ' + (!st && S.over > 0 ? 'Je houdt nu ' + eur(S.over) + ' over. ' : '') + 'Startsalarissen: van ± € 2.400 bruto per maand (minimumloon, voltijds) tot ± € 3.300 (hbo, gemiddeld).') +
-      slider('m3', 'Daarna, als je gesetteld bent', 0, 1500, 25, S.m3, eur, 'Van je ' + ord(se) + ' tot je stopt. Staat nu op ongeveer een tiende van wat je leven kost.') +
-      '<p class="kick" style="margin-top:18px">Eerder stoppen? Tik een leeftijd</p><div class="chips" id="sv">' + [55, 60, 65].map(function (a) { return '<button type="button" class="chip" data-a="' + a + '">' + a + '</button>'; }).join('') + '</div><p class="small" style="margin-top:8px">De knoppen draaien dan zelf naar wat daarvoor nodig is.</p>' +
+      '<p class="kick" style="margin-top:18px">Schuif aan de knoppen</p><div class="ins" id="ins" style="margin-top:0"></div>' +
+      (st ? nslider('m1', S.where === 'tussen' ? 'Nu al opzij' : 'Nu, tijdens je opleiding', 'Tot je ' + ord(g) + '. ' + (S.over > 0 ? 'Je houdt nu ' + eur(S.over) + ' over.' : (S.over < 0 ? 'Je komt nu tekort: laat deze gerust op € 0.' : 'Je houdt nu niets over: € 0 is ook goed.'))) : '') +
+      nslider('m2', st ? 'Met je eerste baan' : 'Nu, met je eerste baan', 'Tot je ' + ord(se) + '. ' + (!st && S.over > 0 ? 'Je houdt nu ' + eur(S.over) + ' over. ' : '') + 'Startsalarissen: van ± € 2.400 bruto per maand (minimumloon, voltijds) tot ± € 3.300 (hbo, gemiddeld).') +
+      nslider('m3', 'Daarna, als je gesetteld bent', 'Van je ' + ord(se) + ' tot je stopt. Staat nu op ongeveer een tiende van wat je leven kost.') +
+      '<p class="kick" style="margin-top:18px">Eerder stoppen? Tik een leeftijd</p><div class="chips" id="sv">' + [55, 60, 65].map(function (a) { return '<button type="button" class="chip" data-a="' + a + '">' + a + '</button>'; }).join('') + '</div><p class="small" style="margin-top:8px">De knoppen schuiven dan zelf naar wat daarvoor nodig is.</p>' +
       '<div class="card" style="margin-top:16px"><h3>Je geld voor later</h3><div class="path" id="pc"></div><div class="leg2"><span><i></i>jouw pot, middenweg</span><span><i class="b"></i>kan mee- of tegenvallen</span><span><i class="n"></i>genoeg om te stoppen</span></div><p style="margin-top:10px">Hoe later je stopt, hoe minder je nodig hebt. Waar de lijnen elkaar raken, wordt werken een keuze.</p></div>' +
       '<div class="card"><h3>Sparen of beleggen?</h3><p>Voor je doelen van de komende jaren reken ik met <b>sparen</b>: dat geld moet er gewoon zijn. Voor later reken ik met <b>beleggen</b>: gemiddeld 4% per jaar boven de inflatie, met jaren waarin het daalt. Dat kan alleen met geld dat je lang niet nodig hebt.</p></div>' +
       '<div class="card"><h3>Geen snel-rijk-verhaal</h3><p>Hier zit geen truc in. Wat het werk doet is <b>tijd</b>. En een bedrag dat je volhoudt zonder dat je leven er saai van wordt.</p></div>' +
@@ -815,12 +855,10 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     setFoot('<button class="btn" id="n">Mijn eerste stap</button>');
     function paint() {
       var Rm = route(REF.rMid), Rl = route(REF.rLow), Rh = route(REF.rHigh), G = goalList();
-      var stops = [{ ic: '📍', big: String(S.age), sub: 'nu' }], miss = [];
-      G.forEach(function (x) { var h = Rm.hits.filter(function (y) { return y.g.id === x.g.id; })[0]; if (!h) miss.push(x.g); stops.push({ ic: x.g.ic, big: h ? String(Math.floor(h.a)) : '', sub: x.g.k, off: !h, id: x.g.id }); });
-      stops.push({ ic: '🏝️', big: Rm.free ? String(Rm.free) : '', sub: 'stoppen', end: 1, off: !Rm.free, id: 'free' });
-      $('strip').innerHTML = stops.map(function (s2) { var ch = s2.id && prev[s2.id] !== undefined && prev[s2.id] !== s2.big; if (s2.id) prev[s2.id] = s2.big; return '<div class="stop' + (s2.end ? ' last' : '') + (s2.off ? ' off' : '') + '"><i class="b" aria-hidden="true">' + s2.ic + '</i><span>' + s2.sub + '</span><b' + (ch ? ' class="bump"' : '') + '>' + (s2.big ? s2.big + '<small> jaar</small>' : 'nog niet') + '</b></div>'; }).join('');
+      var SO = stopsOf(Rm), miss = SO.miss;
+      $('strip').innerHTML = stripHtml(SO.stops, prev);
       var fl = Rl.free, fh = Rh.free, cap = '';
-      if (miss.length) cap += 'Met deze bedragen ' + zin(miss[0], 'nog niet') + '. Draai een knop omhoog. ';
+      if (miss.length) cap += 'Met deze bedragen ' + zin(miss[0], 'nog niet') + '. Schuif een knop omhoog. ';
       if (!Rm.free) cap += 'Stoppen is nog niet rond: vanaf je ' + ord(REF.aowAge) + ' heb je ' + eur(Rm.at70.have) + ' van de ' + eur(Rm.at70.need) + ' per maand.';
       else if (fh && fl && fh !== fl) cap += 'Stoppen kan ergens tussen je ' + ord(fh) + ' en je ' + ord(fl) + '. Beleggen kan mee- en tegenvallen.';
       else if (Rm.free === REF.aowAge) cap += 'Vanaf je ' + ord(REF.aowAge) + ' dekken AOW en pensioen je leven.';
@@ -831,15 +869,15 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       if (G.length && h1 && (!h0 || h0.a - h1.a > 0.12)) txt = '<b>€ 50 per maand erbij, nu al?</b> Dan ' + zin(G[0].g, '<b>' + (h0 ? eerder(h0.a - h1.a) : 'op je ' + ord(Math.floor(h1.a))) + '</b>') + '.';
       else if (Rm.free && Ra.free && Ra.free < Rm.free) txt = '<b>€ 50 per maand erbij, nu al?</b> Dan kun je <b>' + (Rm.free - Ra.free) + ' jaar eerder</b> stoppen. Je legt er zelf maar een klein deel van in: tijd doet de rest.';
       else { var per = Math.pow(1 + REF.rMid, 65 - S.age); txt = 'Elke euro die je nu voor later weglegt, is op je 65ste ongeveer <b>€ ' + per.toFixed(1).replace('.', ',') + '</b> waard. Tijd doet het werk, niet het bedrag.'; }
-      if (S.m1 + S.m2 + S.m3 === 0) txt = 'Alles staat op € 0. Dat mag. Draai er één open en kijk wat er op je route gebeurt.';
+      if (S.m1 + S.m2 + S.m3 === 0) txt = 'Alles staat op € 0. Dat mag. Schuif er één open en kijk wat er op je route gebeurt.';
       $('ins').innerHTML = txt;
       $('pc').innerHTML = chart(Rm, Rl, Rh);
       [].forEach.call(el.querySelectorAll('#sv .chip'), function (c) { c.classList.toggle('on', Rm.free !== null && Rm.free <= +c.dataset.a); });
     }
-    function sync() { ['m1', 'm2', 'm3'].forEach(function (k) { var e2 = $(k); if (e2) { e2.value = S[k]; fill(e2); $(k + '-v').textContent = eur(S[k]); } }); }
-    if (st) bindSlider('m1', eur, function (v) { S.m1 = v; paint(); });
-    bindSlider('m2', eur, function (v) { S.m2 = v; paint(); });
-    bindSlider('m3', eur, function (v) { S.m3 = v; paint(); });
+    function sync() { ['m1', 'm2', 'm3'].forEach(function (k) { var e2 = $(k); if (e2) { e2.value = valToPos(S[k], MX[k]); fill(e2); $(k + '-v').textContent = eur(S[k]); } }); }
+    if (st) bindN('m1', paint);
+    bindN('m2', paint);
+    bindN('m3', paint);
     el.querySelector('#sv').onclick = function (e) {
       var c = e.target.closest('.chip'); if (!c) return; var t = +c.dataset.a, r = solve(t); sync(); paint(); save();
       toast(r.same ? 'Dat haal je al met deze route.' : (r.ok ? 'Zo haal je ' + t + '. Kijk naar je knoppen.' : (r.free ? t + ' lukt niet met dit leven. Met alles open: ' + r.free + '.' : t + ' lukt niet met dit leven, ook niet met alles open.')));
@@ -854,7 +892,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     if (S.over < 0) return { t: 'Eerst rondkomen', s: 'Dat is stap één. Je hoeft het niet alleen te doen. Geldfit denkt gratis en anoniem mee: geldfit.nl of 0800-8115.', txt: 'eerst rondkomen' };
     if (amt > 0) return { t: eur(amt) + ' per maand, vanaf nu', s: 'Dat is ongeveer ' + tr + '. Schrijf het automatisch over naar je spaarrekening, op de dag dat je geld binnenkomt.' + goal, txt: eur(amt) + ' per maand, vanaf nu' };
     if (st && S.m2 > 0) return { t: 'Zet een aparte spaarrekening klaar', s: 'Dat kost niets en kan vandaag. Op je ' + ord(g) + ', bij je eerste salaris, gaat er ' + eur(S.m2) + ' per maand naartoe.' + goal, txt: eur(S.m2) + ' per maand vanaf mijn eerste salaris' };
-    return { t: 'Kies een bedrag dat je niet mist', s: 'Ga terug en draai aan de knoppen. € 25 is ook een begin.', txt: '' };
+    return { t: 'Kies een bedrag dat je niet mist', s: 'Ga terug en schuif aan de knoppen. € 25 is ook een begin.', txt: '' };
   }
   function shareText() {
     var A = life(), Rm = route(REF.rMid), F = firstStep(Rm);
@@ -865,20 +903,18 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   R.end = function () {
     initPath();
     var A = life(), Rm = route(REF.rMid), Rl = route(REF.rLow), Rh = route(REF.rHigh), F = firstStep(Rm), G = goalList(), m3 = S.m3 || 0;
-    var goals = G.map(function (x) { var h = Rm.hits.filter(function (y) { return y.g.id === x.g.id; })[0]; return '<span class="gl"><i aria-hidden="true">' + x.g.ic + '</i><span>' + x.g.n + (h ? ' · op mijn ' + ord(Math.floor(h.a)) : ' · nog niet op de route') + '</span></span>'; });
-    var withSave = rN(brutoOf(A.tot + m3), 1000);
+    var SO = stopsOf(Rm), capE = Rm.free ? (Rh.free && Rl.free && Rh.free !== Rl.free ? 'Stoppen kan ergens tussen mijn ' + ord(Rh.free) + ' en mijn ' + ord(Rl.free) + '.' : '') : 'Stoppen is nog niet rond.';
     scr('<p class="kick">Klaar</p><h2>Je hebt nu wat de meeste mensen <em>nooit</em> uitrekenen.</h2>' +
-      '<div class="end"><span class="k">Mijn route</span><h3>' + (Rm.hits.length ? 'Eerst ' + Rm.hits[0].g.n.toLowerCase() + ', op mijn ' + ord(Math.floor(Rm.hits[0].a)) + '.' : (Rm.free ? 'Stoppen kan op mijn ' + ord(Rm.free) + '.' : 'Ik weet wat mijn leven kost.')) + '</h3><dl>' +
-      '<div><dt>Het leven dat ik wil</dt><dd>' + eur(A.tot) + ' per maand<small>± ' + eur(A.bruto) + ' bruto per jaar · waarvan ' + eur(A.fix) + ' vaste lasten' + (m3 > 0 ? ' · met mijn route erbij ± ' + eur(withSave) : '') + '</small></dd></div>' +
-      (goals.length ? '<div><dt>Mijn doelen</dt><dd>' + goals.join('') + '</dd></div>' : '') +
-      '<div><dt>Stoppen wanneer ik wil</dt><dd>' + (Rm.free ? 'Op mijn ' + ord(Rm.free) : 'Nog niet rond') + '<small>' + (Rm.free ? (Rh.free && Rl.free && Rh.free !== Rl.free ? 'ergens tussen ' + Rh.free + ' en ' + Rl.free + ', want beleggen kan mee- en tegenvallen' : (Rm.free === REF.aowAge ? 'dan dekken AOW en pensioen dit leven' : 'met dit leven en deze route')) : 'vanaf mijn ' + ord(REF.aowAge) + ' heb ik ' + eur(Rm.at70.have) + ' van de ' + eur(Rm.at70.need) + ' per maand') + '</small></dd></div></dl>' +
+      '<div class="end"><span class="k">Mijn route</span><div class="strip flat">' + stripHtml(SO.stops) + '</div>' + (capE ? '<p class="endcap">' + capE + '</p>' : '') +
+      '<div class="cmp"><div><span>Mijn leven</span><b>' + eur(A.tot) + '</b><small>per maand</small></div><div class="hi"><span>Daarvoor nodig</span><b>± ' + eur(A.bruto) + '</b><small>bruto per jaar</small></div></div>' +
       '<div class="first"><span>Eerste stap</span><b>' + F.t + '</b><small>' + F.s + '</small></div></div>' +
+      (isApp() ? '' : '<div class="card" style="margin-top:12px"><h3>Zet hem op je telefoon</h3><p>Dan open je je route net als een app, vanaf je beginscherm.</p><button type="button" class="btn ghost" id="inst" style="margin-top:10px">Zet op mijn beginscherm</button><p class="small" id="insth" style="margin-top:8px" hidden></p></div>') +
       '<div class="card" style="margin-top:12px"><h3>Laat dit thuis zien</h3><p>Vraag je ouders wat hún leven kostte toen ze 35 waren. En of ze weten wanneer zij kunnen stoppen. Voor hen is er de volledige <a class="link" href="https://countingbuttons.com/nl/" target="_blank" rel="noopener">Knopenteller</a>.</p></div>' +
       '<div class="card"><h3>Als je je cijfers kent</h3><p>Heb je straks een baan en een loonstrook? Dan rekent de volledige Knopenteller het precies door, met je eigen bedragen.</p></div>' +
       '<p class="small" style="margin-top:12px">Geen advies, wel inzicht. Dit zijn richtbedragen en schattingen. <button type="button" class="link" id="src">Waar komen de bedragen vandaan?</button></p>');
-    setFoot('<button class="btn" id="sh">Kopieer mijn route</button><button class="btn ghost" id="re">Draai nog eens aan de knoppen</button>');
+    setFoot('<button class="btn" id="sh">Kopieer mijn route</button><button class="btn ghost" id="re">Schuif nog eens aan de knoppen</button>');
     $('re').onclick = function () { hist.pop(); cur = 'path'; render(true); };
-    $('src').onclick = sheet;
+    $('src').onclick = sheet; bindInstall();
     $('sh').onclick = function () {
       var t = shareText(), ok = function () { toast('Gekopieerd. Plak hem in een chat.'); };
       try { navigator.clipboard.writeText(t).then(ok, function () { fallbackCopy(t); }); } catch (e) { fallbackCopy(t); }
