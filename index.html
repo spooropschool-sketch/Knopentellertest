@@ -416,6 +416,11 @@ h1:focus, h2:focus { outline: none; }
 .row { flex-wrap: wrap; }
 .opt > div { min-width: 0; }
 .opt b, .opt span { overflow-wrap: anywhere; }
+/* het blad Meer: grote rijen, één per regel */
+.mrows { margin-top: 6px; border-top: 1px solid var(--line); }
+.mrow { display: flex; align-items: center; width: 100%; min-height: 54px; text-align: left; font: 600 16px/1.2 var(--fb); color: var(--ink); border-bottom: 1px solid var(--line); }
+.mrow::after { content: "›"; margin-left: auto; color: var(--mut); font-size: 20px; }
+.sheet .soc { margin-top: 18px; }
 .foot .duo { display: flex; gap: 8px; }
 .foot .duo .btn { flex: 1; min-width: 0; padding-left: 8px; padding-right: 8px; }
 /* ===== rust tijdens het schuiven (Paul, 27 dec): niets verspringt van hoogte terwijl je een knop vasthoudt ===== */
@@ -768,10 +773,11 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   function keyNow() { return cur + ':' + S.qi + ':' + S.lifeStep; }
   function pushNav() { try { history.pushState({ kt: navIdx + 1 }, ''); navIdx++; } catch (e) {} }
   function rootNav() { noPush = true; if (navIdx > 0) { var n = navIdx; navIdx = 0; skipPop++; try { history.go(-n); } catch (e) { skipPop--; } } }
-  function closeSheet(d, byPop) { if (!d || !d.parentNode) return; d.remove(); if (!byPop && d._nav && navIdx > 0) { navIdx--; skipPop++; try { history.back(); } catch (e) { skipPop--; } } }
+  var afterPop = null;
+  function closeSheet(d, byPop, then) { if (!d || !d.parentNode) return; d.remove(); if (!byPop && d._nav && navIdx > 0) { navIdx--; skipPop++; afterPop = then || null; try { history.back(); return; } catch (e) { skipPop--; afterPop = null; } } if (then) then(); }
   function openSheet(d) { document.body.appendChild(d); d._nav = true; pushNav(); var b = d.querySelector('.btn'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }
   window.addEventListener('popstate', function (e) {
-    if (skipPop > 0) { skipPop--; return; }
+    if (skipPop > 0) { skipPop--; if (afterPop) { var f = afterPop; afterPop = null; f(); } return; }
     var to = e.state && typeof e.state.kt === 'number' ? e.state.kt : 0;
     if (to > navIdx) { skipPop++; try { history.back(); } catch (x) { skipPop--; } return; }   /* vooruit in de browser: terugzetten, de app kent alleen terug */
     navIdx = to;
@@ -1244,18 +1250,31 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   }
   function mnd(n) { return n >= 24 ? '± ' + Math.round(n / 12) + ' jaar' : '± ' + n + (n === 1 ? ' maand' : ' maanden'); }
   var homeAdj = null, homeNew = false;
+  /* rustig thuisscherm (Paul, 27 dec): wat je zelden nodig hebt zit achter één knop "Meer" */
+  function moreSheet() {
+    var d = document.createElement('div'); d.className = 'sheet';
+    d.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Meer"><h3>Meer</h3><div class="mrows"><button type="button" class="mrow" id="sh">Kopieer mijn route</button><button type="button" class="mrow" id="bk">Reservekopie</button>' + (S.on ? '<button type="button" class="mrow" id="off">Mijn overboeking staat uit</button>' : '') + '<button type="button" class="mrow" id="rs">Opnieuw beginnen</button></div>' + SOC + '<button class="btn ghost" id="mx" style="margin-top:18px">Sluiten</button></div>';
+    openSheet(d);
+    d.addEventListener('click', function (e) {
+      if (e.target.closest('#sh')) closeSheet(d, false, function () { var t = shareText(), ok = function () { toast('Gekopieerd. Plak hem in een chat.'); }; try { navigator.clipboard.writeText(t).then(ok, function () { fallbackCopy(t); }); } catch (x) { fallbackCopy(t); } });
+      else if (e.target.closest('#bk')) closeSheet(d, false, function () { backupSheet(false); });
+      else if (e.target.closest('#off')) closeSheet(d, false, function () { S.on = null; homeAdj = null; render(); });
+      else if (e.target.closest('#rs')) closeSheet(d, false, askReset);
+      else if (e.target === d || e.target.closest('#mx')) closeSheet(d);
+    });
+  }
   R.home = function () {
     initPath();
     var Rm = route(REF.rMid), Rl = route(REF.rLow), Rh = route(REF.rHigh), F = firstStep(Rm), SO = stopsOf(Rm), P = progress(), amt = P.amt, gotN = (S.got || []).length;
     var capE = Rm.free ? (Rh.free && Rl.free && Rh.free !== Rl.free ? 'Stoppen kan ergens tussen je ' + ord(Rh.free) + ' en je ' + ord(Rl.free) + '.' : '') : 'Stoppen is nog niet rond.';
     var hitOf = function (x) { return Rm.hits.filter(function (y) { return y.g.id === x.g.id; })[0]; };
     var ageOf = function (x) { var h = hitOf(x); return h ? 'op je ' + ord(Math.floor(h.a)) : 'nog niet rond'; };
-    var strip = '<div class="rk"><span class="k">Mijn route</span><button type="button" class="cpy" id="sh">Kopieer</button></div><div class="strip flat" style="--n:' + SO.stops.length + '">' + stripHtml(SO.stops) + '</div>';
-    var links = '<p class="homelinks">' + (S.on ? '<button type="button" id="off">Mijn overboeking staat uit</button>' : '') + '<button type="button" id="bk">Reservekopie</button><button type="button" id="rs">Opnieuw beginnen</button></p>';
+    var strip = '<div class="rk"><span class="k">Mijn route</span><button type="button" class="cpy" id="more" aria-haspopup="dialog">Meer</button></div><div class="strip flat" style="--n:' + SO.stops.length + '">' + stripHtml(SO.stops) + '</div>';
+    var links = '', klaar = false;
     var html, tailH = '', canAsk = amt > 0 && S.over >= 0, c = P.cur, ask = '<div class="q">Staat hij al aan?</div><div class="qa"><button type="button" class="y" id="qy">Ja, staat aan</button><button type="button" id="qn">Nog niet</button></div>';
     if (homeNew && !S.on) {
       /* één eindmoment (27 dec): wie de tour afmaakt komt meteen hier uit, met de afsluiting en de vraag in één scherm */
-      var A = life();
+      var A = life(); klaar = true;
       html = '<p class="kick">Klaar</p><h2>Je hebt nu wat de meeste mensen <em>nooit</em> uitrekenen.</h2><div class="end">' + strip + (capE ? '<p class="endcap">' + capE + '</p>' : '') +
         '<div class="cmp"><div><span>Mijn leven</span><b>' + eur(A.tot) + '</b><small>per maand</small></div><div class="hi"><span>Daarvoor nodig</span><b>± ' + eur(A.bruto) + '</b><small>' + T('bruto', 'bruto') + ' per jaar</small></div></div>' +
         '<div class="first"><span>Eerste stap</span><b>' + F.t + '</b><small>' + F.s + '</small>' + (canAsk ? ask : '') + '</div></div>' +
@@ -1272,23 +1291,20 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       var sch = S.on.sch, lim = Math.max(25, amt * 0.25), schH = !sch ? '' : '<p class="sch ' + (Math.abs(sch.d) < lim ? 'ok' : (sch.d > 0 ? 'up' : 'dn')) + '"><b>' + (Math.abs(sch.d) < lim ? 'Op schema' : (sch.d > 0 ? eur(sch.d) + ' voor' : eur(-sch.d) + ' achter')) + '</b> bij je laatste check</p>';
       var maxAdj = c ? Math.max(1000, rN(c.cost + P.next.reduce(function (a, x) { return a + x.cost; }, 0), 100)) : Math.max(5000, rN(P.later * 2, 500));
       /* rustig beeld (Paul, 27 dec): één kaart zonder kader in een kader, het bedrag op één regel, geen lijst die de strook herhaalt */
-      var chk = '<button type="button" class="chk" id="adj-open">' + (sch ? 'Check opnieuw' : 'Check of het klopt') + '</button>';
+      var chk = '<button type="button" class="chk" id="adj-open">' + (sch ? 'Check opnieuw' : 'Klopt dit?') + '</button>';
       var tail = homeAdj ? '<div class="adj"><div class="hd2"><span>Hoeveel staat er nu?</span><b id="adj-v">' + eur(rN(pot, 50)) + '</b></div><input type="range" id="adj" min="0" max="' + maxAdj + '" step="50" value="' + Math.min(maxAdj, rN(pot, 50)) + '" aria-label="Hoeveel staat er nu?"><button type="button" class="btn ghost" id="adj-ok" style="margin-top:12px">Klaar</button></div>'
-        : schH + '<p class="nt">' + est + '</p>';
+        : schH + (P.months > 0 ? '<p class="nt">' + est + '</p>' : '');
       var run = c ? '<div class="run"><div class="hd"><i aria-hidden="true">' + c.g.ic + '</i><div><b>' + c.g.n + '</b><small>' + (left && left < 12 ? 'nog ' + mnd(left) : ageOf(c) + (left ? ' · nog ' + mnd(left) : '')) + '</small></div><b id="rp">' + pct + '%</b></div><div class="bar"><u id="rb" style="width:' + pct + '%"></u></div><div class="am"><span><b id="rh">' + eur(P.have) + '</b> van ' + eur(c.cost) + '</span>' + (homeAdj ? '' : chk) + '</div>' + tail + '</div>'
         : '<div class="run"><div class="hd"><i aria-hidden="true">🏝️</i><div><b>Alles gaat nu naar later</b><small>' + (Rm.free ? 'stoppen op je ' + ord(Rm.free) : 'stoppen is nog niet rond') + '</small></div></div><div class="am" style="margin-top:14px"><span><b id="rh">' + eur(P.later) + '</b> voor later</span>' + (homeAdj ? '' : chk) + '</div>' + tail + '</div>';
       var hasG = goalList().length > 0;
       html = '<p class="kick">' + (c ? (gotN ? 'Je volgende doel loopt' : 'Je eerste doel loopt') : (hasG ? 'Je doelen zijn binnen' : 'Je eerste stap loopt')) + '</p><h2>' + (c ? (HOMEH[c.g.id] || HOMEH.vrij) : (hasG ? 'Je doelen zijn <em>binnen.</em>' : 'Je geld voor later <em>groeit.</em>')) + '</h2><div class="end">' + strip + run + '</div>' + links;
     }
-    scr(html + SOC + tailH);
+    scr(html + (klaar ? SOC + tailH : ''));
     if ($('src')) $('src').onclick = sheet;
-    $('bk').onclick = function () { backupSheet(false); };
+    $('more').onclick = moreSheet;
     setFoot('<div class="duo"><button class="btn ghost" id="hk">Aan de knoppen</button><button class="btn ghost" id="hb">Prijskaartje</button></div>');
     $('hk').onclick = function () { homeAdj = null; go('path'); };
     $('hb').onclick = function () { homeAdj = null; go('bon'); };
-    $('rs').onclick = askReset;
-    $('sh').onclick = function () { var t = shareText(), ok = function () { toast('Gekopieerd. Plak hem in een chat.'); }; try { navigator.clipboard.writeText(t).then(ok, function () { fallbackCopy(t); }); } catch (e) { fallbackCopy(t); } };
-    if ($('off')) $('off').onclick = function () { S.on = null; homeAdj = null; render(); };
     if ($('qy')) $('qy').onclick = function () { turnOn(0); render(); toast('Mooi. Je eerste doel loopt.'); };
     if ($('qn')) $('qn').onclick = function () { howSheet(amt); };
     if ($('adj-open')) $('adj-open').onclick = function () { homeAdj = { est: c ? P.have : P.later }; render(); };
