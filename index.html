@@ -368,6 +368,13 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .run .adj .hd2 b { font: 800 20px/1 var(--fd); }
 .homelinks { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .homelinks button { font-size: 13px; color: var(--mut); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; }
+.soc { margin-top: 22px; }
+.soc .k { display: block; font: 700 11px/1 var(--fb); letter-spacing: .14em; text-transform: uppercase; color: var(--mut); margin-bottom: 10px; }
+.sor { display: flex; gap: 18px; }
+.so { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: var(--ink2); font-size: 12px; font-weight: 600; }
+.so i { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--card2); border: 1.5px solid var(--line); transition: transform .15s, border-color .15s; }
+.so:active i { transform: scale(.93); border-color: var(--mint); }
+.so svg { width: 23px; height: 23px; fill: none; stroke: var(--mint); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .foot .duo { display: flex; gap: 8px; }
 .foot .duo .btn { flex: 1; min-width: 0; padding-left: 8px; padding-right: 8px; }
 /* ===== rust tijdens het schuiven (Paul, 27 dec): niets verspringt van hoogte terwijl je een knop vasthoudt ===== */
@@ -1062,7 +1069,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       '<div class="first"><span>Eerste stap</span><b>' + F.t + '</b><small>' + F.s + '</small></div></div>' +
       '<div class="card" style="margin-top:12px"><h3>Laat dit thuis zien</h3><p>Vraag je ouders wat hún leven kostte toen ze 35 waren. En of ze weten wanneer zij kunnen stoppen. Voor hen is er de volledige <a class="link" href="https://countingbuttons.com/nl/" target="_blank" rel="noopener">Knopenteller</a>.</p></div>' +
       '<div class="card"><h3>Als je je cijfers kent</h3><p>Heb je straks een baan en een loonstrook? Dan rekent de volledige Knopenteller het precies door, met je eigen bedragen.</p></div>' +
-      '<p class="small" style="margin-top:12px">Geen advies, wel inzicht. Dit zijn richtbedragen en schattingen. <button type="button" class="link" id="src">Waar komen de bedragen vandaan?</button></p>');
+      SOC + '<p class="small" style="margin-top:12px">Geen advies, wel inzicht. Dit zijn richtbedragen en schattingen. <button type="button" class="link" id="src">Waar komen de bedragen vandaan?</button></p>');
     setFoot('<button class="btn" id="hm">Naar mijn route</button><button class="btn ghost" id="sh">Kopieer mijn route</button>');
     $('hm').onclick = function () { homeNew = true; cur = 'home'; hist = []; render(); };
     $('src').onclick = sheet;
@@ -1073,6 +1080,12 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   };
   /* ================= Thuisscherm ================= */
   /* Wie terugkomt landt hier. Bij de eerste stap staat één vraag die je kunt weten: staat hij al aan? Beide antwoorden zijn goed. */
+  /* volgen: drie tikbare rondjes met een eigen, algemeen pictogram en de naam eronder (Paul, 27 dec). Geen officiële merklogo's */
+  var SOC = '<div class="soc"><span class="k">Volg Knopenteller</span><div class="sor">' + [
+    ['https://www.instagram.com/countingbuttons/', 'Insta', 'Knopenteller op Instagram', '<path d="M4 8.5h3l1.4-2.2h7.2L17 8.5h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-8A1.5 1.5 0 0 1 4 8.5z"/><circle cx="12" cy="13.6" r="3.4"/>'],
+    ['https://www.tiktok.com/@buttoncounter5', 'TikTok', 'Knopenteller op TikTok', '<rect x="3.5" y="4" width="17" height="16" rx="3.2"/><path d="M10.2 9v6l5-3z"/>'],
+    ['https://www.facebook.com/share/1Dt5r1LA4S/', 'Facebook', 'Knopenteller op Facebook', '<circle cx="9" cy="9" r="3.1"/><path d="M3 19.5c.4-3.4 2.8-5.3 6-5.3s5.6 1.9 6 5.3"/><circle cx="17" cy="9.8" r="2.4"/><path d="M17.2 14.4c2.2.2 3.5 1.7 3.8 4.3"/>']
+  ].map(function (x) { return '<a class="so" href="' + x[0] + '" target="_blank" rel="noopener" aria-label="' + x[2] + '"><i><svg viewBox="0 0 24 24" aria-hidden="true">' + x[3] + '</svg></i><span>' + x[1] + '</span></a>'; }).join('') + '</div></div>';
   var HOMEH = { buf: 'Je buffer <em>groeit.</em>', rij: 'Je rijbewijs komt <em>dichterbij.</em>', auto: 'Je auto komt <em>dichterbij.</em>', reis: 'Je reis komt <em>dichterbij.</em>', uit: 'Op jezelf wonen komt <em>dichterbij.</em>', huis: 'Je koophuis komt <em>dichterbij.</em>', vrij: 'Je doel komt <em>dichterbij.</em>' };
   var MONTH = 2629800000, YEAR = 31557600000;
   function nowAmt() { var st = stu(); return st && S.m1 > 0 ? S.m1 : (st ? 0 : (S.m2 || 0)); }
@@ -1133,7 +1146,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       var hasG = goalList().length > 0;
       html = '<p class="kick">' + (c ? (gotN ? 'Je volgende doel loopt' : 'Je eerste doel loopt') : (hasG ? 'Je doelen zijn binnen' : 'Je eerste stap loopt')) + '</p><h2>' + (c ? (HOMEH[c.g.id] || HOMEH.vrij) : (hasG ? 'Je doelen zijn <em>binnen.</em>' : 'Je geld voor later <em>groeit.</em>')) + '</h2><div class="end">' + strip + run + '</div>' + links;
     }
-    scr(html);
+    scr(html + SOC);
     setFoot('<div class="duo"><button class="btn ghost" id="hk">Aan de knoppen</button><button class="btn ghost" id="hb">Prijskaartje</button></div>');
     $('hk').onclick = function () { homeAdj = null; go('path'); };
     $('hb').onclick = function () { homeAdj = null; go('bon'); };
