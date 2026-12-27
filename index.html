@@ -327,6 +327,10 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 :root[data-theme="light"] .tile.on { border-color: rgba(0,130,106,.5); background: rgba(0,130,106,.07); }
 :root[data-theme="light"] .card.help { border-color: rgba(212,71,42,.4); background: rgba(212,71,42,.07); }
 :root[data-theme="light"] .card { box-shadow: 0 6px 18px rgba(14,20,51,.07); }
+/* binnen een nachtkaart gelden ook overdag de nachtkleuren voor knop en schuif */
+:root[data-theme="light"] .end .btn.ghost { background: rgba(255,255,255,.09); color: var(--ink); }
+:root[data-theme="light"] .end input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--mint) var(--p, 0%), rgba(255,255,255,.16) var(--p, 0%)); }
+:root[data-theme="light"] .end input[type=range]::-moz-range-track { background: rgba(255,255,255,.16); }
 /* dag en nacht: één knop met drie standen (automatisch, dag, nacht). Het icoon toont de stand waarin hij staat */
 .thm { display: none; flex: none; width: 36px; height: 36px; border-radius: 50%; place-items: center; background: rgba(255,255,255,.07); }
 .top.home .thm { display: grid; }
@@ -341,26 +345,31 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .first .qa { display: flex; gap: 8px; margin-top: 10px; }
 .first .qa button { flex: 1; min-height: 46px; padding: 10px 8px; border-radius: 14px; font: 800 16px/1.1 var(--fd); color: #06231A; border: 1.5px solid #06231A; }
 .first .qa button.y { background: #06231A; color: #7FF0C3; }
-.run { margin-top: 14px; padding: 16px; border-radius: 18px; background: var(--card2); border: 1.5px solid rgba(127,240,195,.5); }
+.rk { display: flex; align-items: center; justify-content: space-between; }
+.rk .cpy { font: 700 11px/1 var(--fb); letter-spacing: .1em; text-transform: uppercase; color: var(--mut); padding: 6px 0 6px 12px; }
+.run { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
 .run .hd { display: flex; align-items: center; gap: 12px; }
 .run .hd i { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--bg2); border: 2px solid var(--mint); font-size: 20px; font-style: normal; }
 .run .hd div { flex: 1; min-width: 0; }
 .run .hd div b { display: block; font: 800 20px/1.1 var(--fd); }
 .run .hd div small { color: var(--mut); font-size: 13.5px; }
-.run .hd > b { font: 800 22px/1 var(--fd); color: var(--mint); }
-.run .bar { height: 12px; border-radius: 12px; background: rgba(255,255,255,.14); margin: 14px 0 10px; overflow: hidden; }
-.run .bar u { display: block; height: 100%; border-radius: 12px; background: var(--mint); transition: width .5s cubic-bezier(.2,.8,.2,1); }
-.run .am { display: flex; justify-content: space-between; gap: 10px; font: 700 14px/1.2 var(--fm); }
-.run .am span:last-child { color: var(--mut); }
-.run .nt { display: block; width: 100%; text-align: left; margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: var(--ink2); }
-.run .nt u { color: var(--mint); text-underline-offset: 3px; font-weight: 600; }
+.run .hd > b { font: 800 22px/1 var(--fd); color: var(--mint); font-variant-numeric: tabular-nums; }
+.run .bar { height: 10px; border-radius: 10px; background: rgba(255,255,255,.14); margin: 14px 0 10px; overflow: hidden; }
+.run .bar u { display: block; height: 100%; border-radius: 10px; background: var(--mint); transition: width .5s cubic-bezier(.2,.8,.2,1); }
+.run .am { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14.5px; color: var(--ink2); min-height: 32px; }
+.run .am b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.run .chk { flex: none; font: 700 13px/1 var(--fb); color: var(--mint); padding: 9px 12px; border-radius: 99px; border: 1.5px solid rgba(127,240,195,.45); }
+.run .nt { margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: var(--mut); }
+.run .sch { margin: 8px 0 0; font-size: 13.5px; color: var(--ink2); }
+.run .sch b { color: var(--mint); font-weight: 700; }
+.run .sch.dn b { color: var(--gold); }
 .run .adj { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .run .adj .hd2 { display: flex; justify-content: space-between; align-items: baseline; font-size: 14.5px; margin-bottom: 10px; }
 .run .adj .hd2 b { font: 800 20px/1 var(--fd); }
-.run .sch { display: flex; align-items: baseline; gap: 8px; margin-top: 12px; padding: 9px 12px; border-radius: 12px; background: rgba(127,240,195,.12); font-size: 13.5px; color: var(--ink2); }
-.run .sch b { font: 800 16px/1.1 var(--fd); color: var(--mint); }
-.run .sch.dn { background: rgba(255,212,107,.12); } .run .sch.dn b { color: var(--gold); }
-.then { margin-top: 12px; }
+.homelinks { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.homelinks button { font-size: 13px; color: var(--mut); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; }
+.foot .duo { display: flex; gap: 8px; }
+.foot .duo .btn { flex: 1; min-width: 0; padding-left: 8px; padding-right: 8px; }
 /* ===== rust tijdens het schuiven (Paul, 27 dec): niets verspringt van hoogte terwijl je een knop vasthoudt ===== */
 .sl .hd span { flex: 1; min-width: 0; }
 .sl .hd b { flex: none; min-width: 4.7em; text-align: right; }
@@ -370,13 +379,6 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 #ins.wait { opacity: .45; }
 #nb-t { min-height: 2.9em; }
 .nowbar i { font-variant-numeric: tabular-nums; }
-.then .k { display: block; font: 700 12px/1.2 var(--fb); letter-spacing: .12em; text-transform: uppercase; color: var(--mint); margin-bottom: 4px; }
-.then .rw { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-.then .rw:last-child { border-bottom: 0; padding-bottom: 0; }
-.then .rw span { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.then .rw b { white-space: nowrap; }
-.then .rw.ok b { color: var(--mint); }
-.homelinks { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .sheet ol { margin: 6px 0 0; padding-left: 20px; }
 .sheet ol li { margin-bottom: 8px; }
 .cps span { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; display: grid; place-items: center; background: var(--card2); border: 2px solid var(--line); font-size: 22px; line-height: 1; box-shadow: 0 8px 18px rgba(0,0,0,.45); animation: pop .5s cubic-bezier(.2,1.3,.3,1) both; }
@@ -1110,8 +1112,8 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     var capE = Rm.free ? (Rh.free && Rl.free && Rh.free !== Rl.free ? 'Stoppen kan ergens tussen je ' + ord(Rh.free) + ' en je ' + ord(Rl.free) + '.' : '') : 'Stoppen is nog niet rond.';
     var hitOf = function (x) { return Rm.hits.filter(function (y) { return y.g.id === x.g.id; })[0]; };
     var ageOf = function (x) { var h = hitOf(x); return h ? 'op je ' + ord(Math.floor(h.a)) : 'nog niet rond'; };
-    var strip = '<span class="k">Mijn route</span><div class="strip flat" style="--n:' + SO.stops.length + '">' + stripHtml(SO.stops) + '</div>';
-    var links = '<p class="small homelinks"><button type="button" class="link" id="sh">Kopieer mijn route</button>' + (S.on ? '<button type="button" class="link" id="off">Hij staat niet meer aan</button>' : '') + '<button type="button" class="link" id="rs">Opnieuw beginnen</button></p>';
+    var strip = '<div class="rk"><span class="k">Mijn route</span><button type="button" class="cpy" id="sh">Kopieer</button></div><div class="strip flat" style="--n:' + SO.stops.length + '">' + stripHtml(SO.stops) + '</div>';
+    var links = '<p class="homelinks">' + (S.on ? '<button type="button" id="off">Hij staat niet meer aan</button>' : '') + '<button type="button" id="rs">Opnieuw beginnen</button></p>';
     var html, canAsk = amt > 0 && S.over >= 0, c = P.cur;
     if (!S.on || !canAsk) {
       html = '<p class="kick">' + (homeNew ? 'Je overzicht' : 'Welkom terug') + '</p><h2>Jouw route <em>staat klaar.</em></h2><div class="end">' + strip + (capE ? '<p class="endcap">' + capE + '</p>' : '') +
@@ -1120,19 +1122,19 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     } else {
       var pot = c ? P.have : P.later, pct = c ? Math.min(100, Math.round(P.have / c.cost * 100)) : 100, h = c ? hitOf(c) : null, left = h ? Math.max(1, Math.round((h.a - S.age) * 12)) : 0;
       var est = P.months === 0 ? (pot > 0 ? 'Er staat nu ' + eur(pot) + '. ' : '') + 'De volgende ' + eur(amt) + ' telt mee vanaf volgende maand.' : 'Geschat: ' + (P.base > 0 ? eur(P.base) + ' plus ' : '') + P.months + (P.months === 1 ? ' maand' : ' maanden') + ' × ' + eur(amt) + (P.rente >= 1 ? ' en ' + eur(P.rente) + ' rente' : '') + '.';
-      var sch = S.on.sch, lim = Math.max(25, amt * 0.25), schH = !sch ? '' : '<div class="sch ' + (Math.abs(sch.d) < lim ? 'ok' : (sch.d > 0 ? 'up' : 'dn')) + '"><b>' + (Math.abs(sch.d) < lim ? 'Op schema' : (sch.d > 0 ? eur(sch.d) + ' voor' : eur(-sch.d) + ' achter')) + '</b><span>bij je laatste check</span></div>';
+      var sch = S.on.sch, lim = Math.max(25, amt * 0.25), schH = !sch ? '' : '<p class="sch ' + (Math.abs(sch.d) < lim ? 'ok' : (sch.d > 0 ? 'up' : 'dn')) + '"><b>' + (Math.abs(sch.d) < lim ? 'Op schema' : (sch.d > 0 ? eur(sch.d) + ' voor' : eur(-sch.d) + ' achter')) + '</b> bij je laatste check</p>';
       var maxAdj = c ? Math.max(1000, rN(c.cost + P.next.reduce(function (a, x) { return a + x.cost; }, 0), 100)) : Math.max(5000, rN(P.later * 2, 500));
+      /* rustig beeld (Paul, 27 dec): één kaart zonder kader in een kader, het bedrag op één regel, geen lijst die de strook herhaalt */
+      var chk = '<button type="button" class="chk" id="adj-open">' + (sch ? 'Check opnieuw' : 'Check of het klopt') + '</button>';
       var tail = homeAdj ? '<div class="adj"><div class="hd2"><span>Hoeveel staat er nu?</span><b id="adj-v">' + eur(rN(pot, 50)) + '</b></div><input type="range" id="adj" min="0" max="' + maxAdj + '" step="50" value="' + Math.min(maxAdj, rN(pot, 50)) + '" aria-label="Hoeveel staat er nu?"><button type="button" class="btn ghost" id="adj-ok" style="margin-top:12px">Klaar</button></div>'
-        : schH + '<button type="button" class="nt" id="adj-open">' + est + (sch ? ' <u>Check opnieuw.</u>' : ' Klopt dat? <u>Check of je op schema zit.</u>') + '</button>';
-      var run = c ? '<div class="run"><div class="hd"><i aria-hidden="true">' + c.g.ic + '</i><div><b>' + c.g.n + '</b><small>' + (left && left < 12 ? 'nog ' + mnd(left) : ageOf(c) + (left ? ' · nog ' + mnd(left) : '')) + '</small></div><b id="rp">' + pct + '%</b></div><div class="bar"><u id="rb" style="width:' + pct + '%"></u></div><div class="am"><span id="rh">± ' + eur(P.have) + '</span><span>van ' + eur(c.cost) + '</span></div>' + tail + '</div>'
-        : '<div class="run"><div class="hd"><i aria-hidden="true">🏝️</i><div><b>Alles gaat nu naar later</b><small>' + (Rm.free ? 'stoppen op je ' + ord(Rm.free) : 'stoppen is nog niet rond') + '</small></div></div><div class="am" style="margin-top:14px"><span id="rh">± ' + eur(P.later) + '</span><span>voor later</span></div>' + tail + '</div>';
-      var rows = goalList().filter(function (x) { return isGot(x.g.id); }).map(function (x) { return '<div class="rw ok"><span>' + x.g.ic + ' ' + x.g.n + '</span><b>binnen</b></div>'; }).join('') + P.next.map(function (x) { return '<div class="rw"><span>' + x.g.ic + ' ' + x.g.n + '</span><b>' + ageOf(x) + '</b></div>'; }).join('') + (c ? '<div class="rw"><span>🏝️ Stoppen wanneer je wilt</span><b>' + (Rm.free ? 'op je ' + ord(Rm.free) : 'nog niet rond') + '</b></div>' : '');
+        : schH + '<p class="nt">' + est + '</p>';
+      var run = c ? '<div class="run"><div class="hd"><i aria-hidden="true">' + c.g.ic + '</i><div><b>' + c.g.n + '</b><small>' + (left && left < 12 ? 'nog ' + mnd(left) : ageOf(c) + (left ? ' · nog ' + mnd(left) : '')) + '</small></div><b id="rp">' + pct + '%</b></div><div class="bar"><u id="rb" style="width:' + pct + '%"></u></div><div class="am"><span><b id="rh">' + eur(P.have) + '</b> van ' + eur(c.cost) + '</span>' + (homeAdj ? '' : chk) + '</div>' + tail + '</div>'
+        : '<div class="run"><div class="hd"><i aria-hidden="true">🏝️</i><div><b>Alles gaat nu naar later</b><small>' + (Rm.free ? 'stoppen op je ' + ord(Rm.free) : 'stoppen is nog niet rond') + '</small></div></div><div class="am" style="margin-top:14px"><span><b id="rh">' + eur(P.later) + '</b> voor later</span>' + (homeAdj ? '' : chk) + '</div>' + tail + '</div>';
       var hasG = goalList().length > 0;
-      html = '<p class="kick">' + (c ? (gotN ? 'Je volgende doel loopt' : 'Je eerste doel loopt') : (hasG ? 'Je doelen zijn binnen' : 'Je eerste stap loopt')) + '</p><h2>' + (c ? (HOMEH[c.g.id] || HOMEH.vrij) : (hasG ? 'Je doelen zijn <em>binnen.</em>' : 'Je geld voor later <em>groeit.</em>')) + '</h2><div class="end">' + strip + run + '</div>' +
-        (rows ? '<div class="card then"><span class="k">' + (gotN ? (c ? 'Je doelen' : 'Gehaald') : 'Daarna') + '</span>' + rows + '</div>' : '') + links;
+      html = '<p class="kick">' + (c ? (gotN ? 'Je volgende doel loopt' : 'Je eerste doel loopt') : (hasG ? 'Je doelen zijn binnen' : 'Je eerste stap loopt')) + '</p><h2>' + (c ? (HOMEH[c.g.id] || HOMEH.vrij) : (hasG ? 'Je doelen zijn <em>binnen.</em>' : 'Je geld voor later <em>groeit.</em>')) + '</h2><div class="end">' + strip + run + '</div>' + links;
     }
     scr(html);
-    setFoot('<button class="btn ghost" id="hk">Schuif aan de knoppen</button><button class="btn ghost" id="hb">Mijn prijskaartje</button>');
+    setFoot('<div class="duo"><button class="btn ghost" id="hk">Aan de knoppen</button><button class="btn ghost" id="hb">Prijskaartje</button></div>');
     $('hk').onclick = function () { homeAdj = null; go('path'); };
     $('hb').onclick = function () { homeAdj = null; go('bon'); };
     $('rs').onclick = function () { homeAdj = null; reset(); };
@@ -1145,8 +1147,8 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       var a = $('adj'); fill(a);
       a.addEventListener('input', function () {
         fill(a); $('adj-v').textContent = eur(+a.value);
-        if (c && $('rp')) { var pc = Math.min(100, Math.round(+a.value / c.cost * 100)); $('rp').textContent = pc + '%'; $('rb').style.width = pc + '%'; $('rh').textContent = '± ' + eur(Math.min(+a.value, c.cost)); }
-        else if ($('rh')) $('rh').textContent = '± ' + eur(+a.value);
+        if (c && $('rp')) { var pc = Math.min(100, Math.round(+a.value / c.cost * 100)); $('rp').textContent = pc + '%'; $('rb').style.width = pc + '%'; $('rh').textContent = eur(Math.min(+a.value, c.cost)); }
+        else if ($('rh')) $('rh').textContent = eur(+a.value);
       });
       $('adj-ok').onclick = function () {
         var v = +a.value, d = rN(v - homeAdj.est, 10), n = amt > 0 ? Math.round(Math.abs(d) / amt) : 0, nm = c ? c.g.n : 'Stoppen';
