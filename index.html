@@ -261,6 +261,15 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .pbar i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--mint); transition: width .35s cubic-bezier(.2,.8,.2,1); }
 .again { font: 700 10.5px/1 var(--fb); letter-spacing: .12em; text-transform: uppercase; color: var(--mut); padding: 12px 0 12px 6px; white-space: nowrap; }
 .cover .cps { position: absolute; inset: 0 0 34% 0; pointer-events: none; }
+/* startscherm: het tafereel krijgt de ruimte die de tekst overlaat, zodat weg en tekst elkaar nooit raken */
+.cover .scene { position: relative; flex: 1 1 auto; min-height: 170px; }
+.cover .scene .cpath { inset: 0; width: 100%; height: 100%; }
+.cover .scene .cps { inset: 0; }
+/* de held is de knoop die tot leven komt: hij staat aan het begin van de weg */
+.cover .held { position: absolute; left: -3%; bottom: 0; height: min(46%, 230px); width: auto; pointer-events: none; filter: drop-shadow(0 14px 18px rgba(0,0,0,.55)); animation: heldin .6s cubic-bezier(.2,1.2,.3,1) both; }
+@keyframes heldin { from { opacity: 0; transform: translateY(14px) scale(.94); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cover .held { animation: none; } }
+.cover .kick { margin-top: 14px; }
 .cps span { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; display: grid; place-items: center; background: var(--card2); border: 2px solid var(--line); font-size: 22px; line-height: 1; box-shadow: 0 8px 18px rgba(0,0,0,.45); animation: pop .5s cubic-bezier(.2,1.3,.3,1) both; }
 .cps span:nth-child(2) { animation-delay: .12s; } .cps span:nth-child(3) { animation-delay: .24s; } .cps span:nth-child(4) { animation-delay: .36s; }
 .cps span:last-child { animation-delay: .5s; width: 56px; height: 56px; margin: -28px 0 0 -28px; font-size: 27px; border-color: var(--gold); box-shadow: 0 0 26px rgba(255,212,107,.55); }
@@ -575,6 +584,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     $('pb').style.width = Math.min(100, (i + f) / (ORDER.length - 1) * 100) + '%';
     $('back').disabled = !hist.length && !(cur === 'quiz' && S.qi > 0) && !(cur === 'life' && S.lifeStep > 0);
     $('again').hidden = cur === 'cover';
+    document.querySelector('.pbar').style.visibility = cur === 'cover' ? 'hidden' : '';
     $('inst').classList.toggle('pulse', cur === 'cover' || cur === 'end');
   }
   function go(id, back) {
@@ -614,12 +624,14 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
 
   var R = {};
   R.cover = function () {
-    scr('<svg class="cpath" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M10 104 C 22 78, 52 70, 58 52 S 70 26, 86 17"/><path d="M10 104 C 22 78, 52 70, 58 52 S 70 26, 86 17"/></svg>' +
-      '<div class="cps" aria-hidden="true"><span style="left:21%;top:80%">' + PASJE + '</span><span style="left:43%;top:68%">✈️</span><span style="left:58%;top:51%">🔑</span><span style="left:68%;top:33%">🏡</span><span style="left:86%;top:17%">🏝️</span></div><div class="spacer"></div>' +
-      '<div class="knoop">' + KNOOP + '</div><p class="kick">Knopenteller · voor als je net begint</p>' +
+    var W = 'M22 99 C 50 99, 60 84, 61 66 S 66 30, 86 17';
+    scr('<div class="scene" aria-hidden="true"><svg class="cpath" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="' + W + '"/><path d="' + W + '"/></svg>' +
+      '<img class="held" src="held.webp" alt="" width="466" height="540">' +
+      '<div class="cps"><span style="left:51.6%;top:89.2%">' + PASJE + '</span><span style="left:60.7%;top:69.7%">✈️</span><span style="left:64.8%;top:43.7%">🔑</span><span style="left:73.4%;top:28.1%">🏡</span><span style="left:86%;top:17%">🏝️</span></div></div>' +
+      '<p class="kick">Knopenteller · testversie</p>' +
       '<h1>Wat kost het leven dat <em>jij</em> wilt?</h1>' +
-      '<p class="lead">En wanneer kun je je rijbewijs, je reis of je eigen plek betalen? In vier minuten zie je het.</p>' +
-      '<p class="small">Testversie. Je hoeft niets op te zoeken. Alles blijft op je telefoon.</p>', 'cover');
+      '<p class="lead">In vier minuten zie je wanneer je rijbewijs, reis of eigen plek haalbaar is.</p>' +
+      '<p class="small">Niets opzoeken. Alles blijft op je telefoon.</p>', 'cover');
     setFoot('<button class="btn" id="n">Laat zien</button>');
     $('n').onclick = function () { go('guess'); };
   };
