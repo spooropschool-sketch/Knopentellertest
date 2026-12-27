@@ -371,8 +371,30 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .soc { margin-top: 22px; }
 .soc .k { display: block; font: 700 11px/1 var(--fb); letter-spacing: .14em; text-transform: uppercase; color: var(--mut); margin-bottom: 10px; }
 .sor { display: flex; gap: 12px; }
-.so { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; background: rgba(127,240,195,.1); border: 1.5px solid var(--mint); color: var(--mint); font: 800 15px/1 var(--fd); letter-spacing: .02em; transition: transform .15s, background .15s; }
+.so { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; background: rgba(127,240,195,.1); border: 1.5px solid var(--mint); transition: transform .15s, background .15s; }
 .so:active { transform: scale(.93); background: rgba(127,240,195,.22); }
+.so i { display: block; width: 24px; height: 24px; background: var(--mint); -webkit-mask: var(--lg) center / contain no-repeat; mask: var(--lg) center / contain no-repeat; }
+.so .lg-ig { --lg: url("data:image/png;base64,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"); }
+.so .lg-tt { --lg: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAEk0lEQVR4nO2dTYhWZRTHf6NWhBsNF5mLQHGhEFgRCbZoZURthFEcJC00oQ8yvxZGlFmp6LhQqIUNOQjVBBUhKq3aWFghlSC1CkFBAhHBD8J0Zlr4TL4zzsz7fJzzPPe+9/zgZRg495zznv89z33vc+99btfw8DBGOaaUTqDpTCudgALzgYeAWx62Q8DJDDlNSFcHDkGhX+gR4IxSLm2xIQiulAxuAsCMksFtCLpNl0IeXlgH3GZRqcDWAXco0gXWAXdYWiKodcBosneBdcBoXswd0AQYzSFgbc6AJsDd9AEv5wpmAozPwVwimAATczDHcGQCTE6ftggmQHv6gF5gpoZzOw8IQ/w8wTogjNPAY5IOrQPieAr4UcKRdUAcPwBLJBxZB6SzEPgzdmPrgHT+cKIviNnYOkCexcAgcMrH2ATQ43Hg13ZGNgTp8Y+PkQmgx1QfIxOgMCZAYZouQA/wVskEmi7AdWAXsK9UAk0XYLr7u8XNdG7PnUDTBbg55v/3nBDrcyXQdAEm4hMnxHMJPgZ9jEyAyTnuhLgH6A7c9j4fIxPAj1vA106Mkc+xNttc8HHciY8o5eJ5CSelOuBBJ/5uN3k23qcR5O6AlcAXmWNWmlwdsMnt1Vb8MWh3QC+wWTlGrdESYD/whpLvjkJDgKOJJzCNQvoYYMUPRFIAK34EUgJY8SOREMCKn0CqAFb8RFJ+BUkU/2ngktsRpgBXgRXAzkS/tSH2xqzDwAuRMXuAgchtfQj5Qt1ulrMYsUNQTPE3umlczeLXjpgh6NNA+wPAhog4jSCmA14KsP3Yij85oQL0BtgeAF4L9N84Qg/CIcalFkHq2IPwKwG2GyNyaSQhHVCHvZ9O7YCQB9JCb99oNL4CnA3w+X1kLo3EV4DXA3xejsylkfgKsM3T7pmEXBqJ3RlXGGkBfBbMNlqQFmC6h43RgrQAR4T9dTwax4B5Cj47Fg0B/lLwqUXxY5aGALsVfGqhsgxZCL5zQaHXLesyF1QyT1A8D+hX8ivJjtIJoCjAGuBLJd9SFH1zxghaQ9D//iO3i+Un4EkPu5vAvRnyaYv2VMQvyv7H4lN8gJ+V8/DGV4DYG7CecN2TYzg6HWB7QjGPIHyHoEXAb4mxvgKWJ/qYjFr9+hnBtwN+F4jVrdgJIcV/VSmHKEKuCS8DvhGIOeBuT5SiTucodxFyEH5AKOZK4CKwOtFPf0TxK3cnd+h9QReBWYLx3wY+jNhuMPIXXKX2fiK+xPvC8T9oeTK+3aLYn7XYxhR/bmSOqsTcnn6thhdeZgN/l05iPGL2pHcU8tBkXVWLT8IDGu+WWN4rksqN+62kLF1chxVNKl18EueCQp4TKEHli0+iAP3CJ1RS9NSl+AisFTHyvFdVlqGZ47tUWFWQmI6WnlqI5eG6FR/B6wEDwCohX6E864acc4XiJyF5QeZzV4itwHlBvxOxxsX7LkMsNbTfoLHHCSLBEPAtcDLwYcFKk+sVJm+6bhsC5nvOye9tOYO9AXyknGMRSr1DZibwqHvNR+swOATc797T9W+JxHLTiS/xqRX2gEZh/gOtyuaRGfvNkwAAAABJRU5ErkJggg=="); }
+.so .lg-fb { --lg: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAACsUlEQVR4nO2dvYoUQRRGzywLIovoohgIKiImgpGZb6CJYKS5iIFPYCAGC2JqIIJoaKShYC6+gSCI4AsoaCAqujsmLcgu3c5P3f5uTX0HJprh1qVO3eqmqrtmMp1OMTrW1QmMwCZwFfgGrO36bgfYAF4BHxXJraKAS8BF4NaScV4CD4GvwJtCue1hsiJT0GFgC7gZFH8SFHclKqDqEbR7TqyJrdo7n4or4AVwRZ1ECWoUUP2o/5fapqBtdQKlqUnA08rynYlabkPPAO+F7YfdhtYiYFs8+sME1FDSpyrJcyFqqIAfwD5xDs1WwGaCzg8lu4C76gSiyT4FZUmuySnoRHD8+13HzvIJI/NSxIWguEeAz0Gx5yazgC8BMUNH8yJkvgZ8AE4XjJeu80l+DSjZ+ecLxipK5goomVjK0U/yCijFM3UCQ7RQAeeAt4ViFaeFCjigTmCIFgTsqBMYogUBqbEAMRYgxgLEWIAYCxBjAWIsQEwLAjLveTQh4JM6gSGiR8dl4Bjwe8bfr3W/PVowh+fAvW5NaJ5lib/vjz0omMseoldD0y61zsFj4EZU8BamoGV5FBncFfB/QnfTXAFiLECMBQxzO7oBCxjmV3QDFjDM/ugGfBc0TPjzRK4AMRYgxgL6GeX8IAvo584YjVhAPxtjNGIB/fwcoxHfhvYzyiPt0Rsykzk3Qta6kXey4NkQT4DrwMEZN4bWu3PiRqGFx9PPAu8KxSpOC9eAQ+oEhmhBgB9PN/1YgBgLEGMBYixAjAWIsQAxFiDGAsRYgBgLEGMBYixAjAWIsQAxFiDGAsRYgBgLEGMBYixAjAWIsQAxFiDGAsRYgBgLEGMBYixAjAWIsQAxFiDGAsS0ICD136C3ICD8yJllyCzgeHfm56J8B64BrwvmVJzMr6k2QeYKaII/eU5n/TbVFS0AAAAASUVORK5CYII="); }
+/* ===== open punten uit de gebruikscontrole (27 dec): uitleg bij woorden, bedrag typen, reservekopie, iets grotere letters op de strook ===== */
+.term { position: relative; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 3px; padding: 0; }
+.term::after { content: ""; position: absolute; inset: -13px -7px; }
+.sl .hd b, .run .adj .hd2 b { cursor: pointer; text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-decoration-color: var(--mut); text-underline-offset: 6px; }
+.amtin { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 0 16px; border-radius: 16px; background: var(--card); border: 1.5px solid var(--line); }
+.amtin span { font: 800 24px/1 var(--fd); color: var(--mut); }
+.amtin input { flex: 1; min-width: 0; height: 58px; border: 0; background: none; color: var(--ink); font: 800 26px/1 var(--fd); outline: none; }
+.amtin:focus-within { border-color: var(--mint); }
+.amtin input.bad { color: var(--coral); }
+.sheet textarea { width: 100%; margin-top: 8px; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1.5px solid var(--line); color: var(--ink); font: 400 13px/1.4 var(--fm); resize: none; }
+.sheet textarea:focus { outline: none; border-color: var(--mint); }
+.codelink { align-self: center; min-height: 44px; padding: 0 12px; font-size: 13px; color: var(--mut); text-decoration: underline; text-underline-offset: 3px; }
+.strip .stop span { letter-spacing: .01em; }
+@media (min-width: 384px) { .strip .stop span { font-size: 11px; letter-spacing: .03em; } }
+.cmp > div { padding: 14px 12px; min-width: 0; }
+.cmp span { white-space: nowrap; letter-spacing: .05em; font-size: 11.5px; }
+.cmp b { white-space: nowrap; font-size: clamp(19px, 6.1vw, 25px); }
+.strip .stop b small { font-size: 12px; }
 /* ===== kritische gebruikscontrole (27 dec): grotere tikvlakken, leesbaar contrast, kleine tekst iets groter ===== */
 .top .back, .thm, .inst { position: relative; }
 .top .back::before, .thm::before, .inst::before { content: ""; position: absolute; inset: -5px; }
@@ -721,12 +743,12 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   /* ================= Schermen ================= */
   var ORDER = ['cover', 'guess', 'where', 'now', 'quiz', 'life', 'bon', 'goals', 'later', 'path', 'end'];
   function prog() {
-    var i = Math.max(0, ORDER.indexOf(cur)), f = 0;
+    var home0 = cur === 'home' && !homeNew, i = cur === 'home' ? ORDER.length - 1 : Math.max(0, ORDER.indexOf(cur)), f = 0;
     if (cur === 'quiz') f = S.qi / Q.length; if (cur === 'life') f = S.lifeStep / LIFE.length;
     $('pb').style.width = Math.min(100, (i + f) / (ORDER.length - 1) * 100) + '%';
     $('back').disabled = !hist.length && !(cur === 'quiz' && S.qi > 0) && !(cur === 'life' && S.lifeStep > 0);
-    $('again').hidden = cur === 'cover' || cur === 'home';
-    document.querySelector('.top').classList.toggle('home', cur === 'cover' || cur === 'home');
+    $('again').hidden = cur === 'cover' || home0;
+    document.querySelector('.top').classList.toggle('home', cur === 'cover' || home0);
     $('inst').classList.toggle('pulse', cur === 'cover' || cur === 'end');
   }
   function go(id, back) {
@@ -773,7 +795,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     return '<div class="sl"><div class="hd"><span>' + lab + '</span><b id="' + id + '-v">' + fmt(val) + '</b></div><input type="range" id="' + id + '" min="' + min + '" max="' + max + '" step="' + st + '" value="' + val + '" aria-label="' + esc(lab) + '">' + (sub ? '<div class="sub" id="' + id + '-s">' + sub + '</div>' : '') + '</div>';
   }
   function nslider(k, lab, sub) { return '<div class="sl"><div class="hd"><span>' + lab + '</span><b id="' + k + '-v">' + eur(S[k]) + '</b></div><input type="range" id="' + k + '" min="0" max="1000" step="1" value="' + valToPos(S[k], MX[k]) + '" aria-label="' + esc(lab) + '" aria-valuetext="' + eur(S[k]) + '">' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div>'; }
-  function bindN(k, cb) { var el = $(k); fill(el); el.addEventListener('input', function () { fill(el); S[k] = posToVal(+el.value, MX[k]); $(k + '-v').textContent = eur(S[k]); el.setAttribute('aria-valuetext', eur(S[k])); cb(); }); }
+  function bindN(k, cb) { var el = $(k); fill(el); el._val = S[k]; el.addEventListener('input', function () { fill(el); S[k] = el._exact != null ? el._exact : posToVal(+el.value, MX[k]); el._exact = null; el._val = S[k]; $(k + '-v').textContent = eur(S[k]); el.setAttribute('aria-valuetext', eur(S[k])); cb(); }); }
   function stopsOf(Rm) {
     var stops = [{ ic: '📍', big: String(S.age), sub: 'nu' }], miss = [];
     goalList().forEach(function (x) { var got = isGot(x.g.id), h = Rm.hits.filter(function (y) { return y.g.id === x.g.id; })[0]; if (!h && !got) miss.push(x.g); stops.push({ ic: x.g.ic, big: h && !got ? String(Math.floor(h.a)) : '', sub: x.g.k, off: !h && !got, got: got, id: x.g.id }); });
@@ -785,8 +807,8 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   }
   function fill(el) { el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); }
   function bindSlider(id, fmt, cb) {
-    var el = $(id); fill(el);
-    el.addEventListener('input', function () { fill(el); $(id + '-v').textContent = fmt(+el.value); cb(+el.value); });
+    var el = $(id); fill(el); el._val = +el.value;
+    el.addEventListener('input', function () { var v = el._exact != null ? el._exact : +el.value; el._exact = null; el._val = v; fill(el); $(id + '-v').textContent = fmt(v); cb(v); });
   }
   function optHtml(o, on, price) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-id="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '"><i class="ic" aria-hidden="true">' + o.ic + '</i><div><b>' + o.n + '</b>' + (o.s ? '<span>' + o.s + '</span>' : '') + '</div>' + (price ? '<i class="pr">' + price + '</i>' : '') + '</button>'; }
   function chipRow(id, items, cur2) { return '<div class="chips" id="' + id + '">' + items.map(function (x) { return '<button type="button" class="chip' + (cur2 === x[0] ? ' on' : '') + '" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
@@ -799,8 +821,9 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       '<img class="held" src="held.webp" alt="" width="420" height="720">' +
       '<div class="cps"><span style="left:51.6%;top:89.2%">' + PASJE + '</span><span style="left:60.7%;top:69.7%">✈️</span><span style="left:64.8%;top:43.7%">🔑</span><span style="left:73.4%;top:28.1%">🏡</span><span style="left:86%;top:17%">🏝️</span></div></div>' +
       '<h1>Wat kost het leven dat <em>jij</em> wilt?</h1>' +
-      '<p class="lead">In vier minuten zie je wanneer je rijbewijs, reis of eigen plek haalbaar is.</p>', 'cover');
-    setFoot('<button class="btn" id="n">Laat zien</button>');
+      '<p class="lead">In een paar minuten zie je wanneer je rijbewijs, reis of eigen plek haalbaar is.</p>', 'cover');
+    setFoot('<button class="btn" id="n">Laat zien</button><button type="button" class="codelink" id="cd">Ik heb een code</button>');
+    $('cd').onclick = function () { backupSheet(true); };
     $('n').onclick = function () { go('guess'); };
   };
   R.guess = function () {
@@ -847,7 +870,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       slider('over', 'Wat hou je aan het eind van de maand over?', -400, Math.max(50, S.inc), 10, Math.min(S.over, S.inc), fo, 'Kom je tekort? Schuif naar links.') +
       '<div class="card"><h3>Jouw maand</h3><div class="nowbar"><i class="u" id="nb-u"></i><i class="o" id="nb-o"></i></div><p id="nb-t"></p></div>' +
       '<div class="card help" id="help" hidden><h3>Je staat er niet alleen voor</h3><p>Meer dan de helft van de jongeren komt moeilijk rond. Het is op te lossen. <b>Geldfit</b> denkt gratis en anoniem met je mee: via geldfit.nl, WhatsApp of 0800-8115.</p></div>' +
-      '<p class="kick" style="margin-top:16px">' + (st ? 'Leen je bij DUO?' : 'Heb je een studieschuld?') + '</p>' + chipRow('duo', [[0, 'Nee'], [10000, '± € 10.000'], [25000, '± € 25.000'], [50000, '± € 50.000']], S.debt) +
+      '<p class="kick" style="margin-top:16px">' + (st ? 'Leen je bij ' + T('duo', 'DUO') + '?' : 'Heb je een studieschuld?') + '</p>' + chipRow('duo', [[0, 'Nee'], [10000, '± € 10.000'], [25000, '± € 25.000'], [50000, '± € 50.000']], S.debt) +
       '<p class="small" style="margin-top:8px">' + (st ? 'Wat denk je dat het aan het eind is? Schatten mag.' : 'Schatten mag.') + ' Gemiddeld is een studieschuld ± € 18.000.</p>' +
       '<div class="card" style="margin-top:14px"><h3>Wat zijn vaste lasten?</h3>' + rows + '</div>');
     setFoot('<button class="btn" id="n">Check. En straks?</button>');
@@ -951,7 +974,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     rows.sort(function (a, b) { return a[1] - b[1] || (a[2] ? -1 : 1); });
     var mx = Math.max(110000, A.bruto);
     var txt = A.bruto <= REF.wml ? 'Dit leven past bij een voltijdbaan rond het minimumloon.' : (A.bruto <= REF.hbo * 1.03 ? 'Dit zit rond een startsalaris. Dichterbij dan je misschien dacht.' : (A.bruto <= REF.modaal * 1.05 ? 'Dit zit rond modaal. Daar kom je meestal in een paar jaar werken.' : (A.bruto <= 2 * REF.modaal ? 'Dit is meer dan modaal. Daar groei je in jaren naartoe, of je doet het samen.' : 'Dit is meer dan twee keer modaal. Dat begint niemand mee: het is iets om naartoe te groeien, of je kiest anders.')));
-    return '<div class="card" style="margin-top:10px"><h3>Waar zit dat?</h3><div class="lad">' + rows.map(function (r) { return '<div' + (r[2] ? ' class="me"' : '') + '><span>' + r[0] + '</span><b>' + eur(r[1]) + '</b><i style="width:' + Math.max(4, r[1] / mx * 100).toFixed(0) + '%"></i></div>'; }).join('') + '</div><p>' + txt + '</p><p class="src">Bruto per jaar, met vakantiegeld. Rijksoverheid, hbo-monitor en CPB.</p></div>';
+    return '<div class="card" style="margin-top:10px"><h3>Waar zit dat?</h3><div class="lad">' + rows.map(function (r) { return '<div' + (r[2] ? ' class="me"' : '') + '><span>' + r[0] + '</span><b>' + eur(r[1]) + '</b><i style="width:' + Math.max(4, r[1] / mx * 100).toFixed(0) + '%"></i></div>'; }).join('') + '</div><p>' + txt + '</p><p class="src">' + T('bruto', 'Bruto') + ' per jaar, met vakantiegeld. Rijksoverheid, hbo-monitor en CPB.</p></div>';
   }
   R.bon = function () {
     var A = life(), net = A.tot * 12, taxp = Math.max(0, Math.min(60, (A.bruto - net) / A.bruto * 100));
@@ -999,8 +1022,8 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       h += '<div class="ln" style="animation-delay:' + (d += 90) + 'ms"><span>De rest van je leven<small>blijft hetzelfde</small></span><b>' + eur(X.L.filter(function (x) { return x.v === x.was; }).reduce(function (s, x) { return s + x.v; }, 0)) + '</b></div>';
       h += '<div class="sep"></div><div class="ln" style="animation-delay:' + (d += 90) + 'ms"><span><b>Nodig per maand</b></span><b>' + eur(X.tot) + '</b></div>';
       h += '<div class="grp"><span>Dit krijg je vanaf ± ' + REF.aowAge + '</span></div>';
-      h += '<div class="ln min' + (S.aow ? '' : ' x') + '" style="animation-delay:' + (d += 90) + 'ms"><span>AOW van de staat<small>' + (S.aow ? (X.A.sh < 1 ? 'jouw deel als je samenwoont' : 'als je alleen woont') : 'jij rekent zonder') + '</small></span><b>− ' + eur(S.aow ? X.aow : (X.A.sh < 1 ? REF.aowPair : REF.aowAlone)) + '</b></div>';
-      h += '<div class="ln min" style="animation-delay:' + (d += 90) + 'ms"><span>Pensioen via je werk<small>' + (S.work === 'zzp' ? 'als eigen baas regel je dit zelf' : 'bouwt je baas voor je op, bij het salaris van dit leven') + '</small></span><b>− ' + eur(X.pen) + '</b></div>';
+      h += '<div class="ln min' + (S.aow ? '' : ' x') + '" style="animation-delay:' + (d += 90) + 'ms"><span>' + T('aow', 'AOW') + ' van de staat<small>' + (S.aow ? (X.A.sh < 1 ? 'jouw deel als je samenwoont' : 'als je alleen woont') : 'jij rekent zonder') + '</small></span><b>− ' + eur(S.aow ? X.aow : (X.A.sh < 1 ? REF.aowPair : REF.aowAlone)) + '</b></div>';
+      h += '<div class="ln min" style="animation-delay:' + (d += 90) + 'ms"><span>' + T('pensioen', 'Pensioen') + ' via je werk<small>' + (S.work === 'zzp' ? 'als eigen baas regel je dit zelf' : 'bouwt je baas voor je op, bij het salaris van dit leven') + '</small></span><b>− ' + eur(X.pen) + '</b></div>';
       h += '<div class="sep"></div><div class="tot self"><span>Zelf regelen</span><b>' + eur(X.gap) + '</b></div><div class="rng">per maand, vanaf je ' + ord(REF.aowAge) + '</div></div></div>';
       h += '<div class="card" style="margin-top:14px"><h3>Wat dit betekent</h3><p>' + (X.gap < 20 ? 'Vanaf je ' + ord(REF.aowAge) + ' dekken AOW en pensioen dit leven. <b>Daar hoef je zelf niets voor te doen</b>, behalve werken.' : (X.gap > X.tot * 0.6 ? 'Vanaf je ' + ord(REF.aowAge) + ' regel je het grootste deel zelf: <b>' + eur(X.gap) + ' per maand</b>.' : 'Vanaf je ' + ord(REF.aowAge) + ' komt het grootste deel vanzelf. Alleen die <b>' + eur(X.gap) + ' per maand</b> regel je zelf.')) + ' Wil je <b>eerder</b> stoppen? Dan betaal je de jaren tot je AOW helemaal zelf. Hoe dat uitpakt zie je op je route.</p></div>';
       return h;
@@ -1050,7 +1073,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       '<p class="kick" style="margin-top:18px">Schuif aan de knoppen</p><div class="ins" id="ins" style="margin-top:0"></div>' +
       (st ? nslider('m1', S.where === 'tussen' ? 'Nu al opzij' : 'Nu, tijdens je opleiding', 'Tot je ' + ord(g) + '. ' + (S.over > 0 ? 'Je houdt nu ' + eur(S.over) + ' over.' : (S.over < 0 ? 'Je komt nu tekort: laat deze gerust op € 0.' : 'Je houdt nu niets over: € 0 is ook goed.'))) : '') +
       nslider('m2', st ? 'Met je eerste baan' : 'Nu, met je eerste baan', 'Tot je ' + ord(se) + '. ' + (!st && S.over > 0 ? 'Je houdt nu ' + eur(S.over) + ' over. ' : '') + 'Startsalarissen: van ± € 2.400 bruto per maand (minimumloon, voltijds) tot ± € 3.300 (hbo, gemiddeld).') +
-      nslider('m3', 'Daarna, als je gesetteld bent', 'Van je ' + ord(se) + ' tot je stopt. Staat nu op ongeveer een tiende van wat je leven kost.') +
+      nslider('m3', 'Vanaf je ' + ord(se), 'Tot je stopt met werken. Staat nu op ongeveer een tiende van wat je leven kost.') +
       '<p class="kick" style="margin-top:18px">Eerder stoppen? Tik een leeftijd</p><div class="chips" id="sv">' + [55, 60, 65].map(function (a) { return '<button type="button" class="chip" data-a="' + a + '">' + a + '</button>'; }).join('') + '</div><p class="small" style="margin-top:8px">De knoppen schuiven dan zelf naar wat daarvoor nodig is.</p>' +
       '<div class="card" style="margin-top:16px"><h3>Je geld voor later</h3><div class="path" id="pc"></div><div class="leg2"><span><i></i>jouw pot, middenweg</span><span><i class="b"></i>kan mee- of tegenvallen</span><span><i class="n"></i>genoeg om te stoppen</span></div><p style="margin-top:10px">Hoe later je stopt, hoe minder je nodig hebt. Waar de lijnen elkaar raken, wordt werken een keuze.</p></div>' +
       '<div class="card"><h3>Sparen of beleggen?</h3><p>Voor je doelen van de komende jaren reken ik met <b>sparen</b>: dat geld moet er gewoon zijn. Voor later reken ik met <b>beleggen</b>: gemiddeld 4% per jaar boven de inflatie, met jaren waarin het daalt. Dat kan alleen met geld dat je lang niet nodig hebt.</p></div>' +
@@ -1064,9 +1087,9 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       var fl = Rl.free, fh = Rh.free, cap = '';
       if (miss.length) cap += 'Met deze bedragen ' + zin(miss[0], 'nog niet') + '. Schuif een knop omhoog. ';
       if (!Rm.free) cap += 'Stoppen is nog niet rond: vanaf je ' + ord(REF.aowAge) + ' heb je ' + eur(Rm.at70.have) + ' van de ' + eur(Rm.at70.need) + ' per maand.';
-      else if (fh && fl && fh !== fl) cap += 'Stoppen kan ergens tussen je ' + ord(fh) + ' en je ' + ord(fl) + '. Beleggen kan mee- en tegenvallen.';
+      else if (fh && fl && fh !== fl) cap += 'Stoppen kan ergens tussen je ' + ord(fh) + ' en je ' + ord(fl) + '. ' + T('beleggen', 'Beleggen') + ' kan mee- en tegenvallen.';
       else if (Rm.free === REF.aowAge) cap += 'Vanaf je ' + ord(REF.aowAge) + ' dekken AOW en pensioen je leven.';
-      $('cap').textContent = cap;
+      $('cap').innerHTML = cap;
       /* één duwtje: wat doet € 50 erbij in de fase waarin je nu zit */
       var key = st ? 'm1' : 'm2', o2 = { m1: S.m1, m2: S.m2, m3: S.m3 }; o2[key] += 50; var Ra = route(REF.rMid, o2), txt = '';
       var h0 = Rm.hits[0], h1 = Ra.hits[0];
@@ -1089,7 +1112,11 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       toast(r.same ? 'Dat haal je al met deze route.' : (r.ok ? 'Zo haal je ' + t + '. Kijk naar je knoppen.' : (r.free ? t + ' lukt niet met dit leven. Met alles open: ' + r.free + '.' : t + ' lukt niet met dit leven, ook niet met alles open.')));
     };
     paint();
-    $('n').onclick = function () { if (S.done) { cur = 'home'; hist = []; rootNav(); render(); } else go('end'); };
+    $('n').onclick = function () {
+      var fromHome = hist.some(function (x) { return x.id === 'home'; });
+      S.done = true; if (!S.ageAt) S.ageAt = Date.now();
+      if (fromHome && !homeNew) { cur = 'home'; hist = []; rootNav(); render(); } else { homeNew = true; go('home'); }
+    };
   };
   function firstStep(Rm) {
     var st = stu(), g = startWork(), G = goalList(), h = Rm.hits[0], tr = '', amt = st && S.m1 > 0 ? S.m1 : (st ? 0 : S.m2);
@@ -1112,7 +1139,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     var SO = stopsOf(Rm), capE = Rm.free ? (Rh.free && Rl.free && Rh.free !== Rl.free ? 'Stoppen kan ergens tussen mijn ' + ord(Rh.free) + ' en mijn ' + ord(Rl.free) + '.' : '') : 'Stoppen is nog niet rond.';
     scr('<p class="kick">Klaar</p><h2>Je hebt nu wat de meeste mensen <em>nooit</em> uitrekenen.</h2>' +
       '<div class="end"><span class="k">Mijn route</span><div class="strip flat" style="--n:' + SO.stops.length + '">' + stripHtml(SO.stops) + '</div>' + (capE ? '<p class="endcap">' + capE + '</p>' : '') +
-      '<div class="cmp"><div><span>Mijn leven</span><b>' + eur(A.tot) + '</b><small>per maand</small></div><div class="hi"><span>Daarvoor nodig</span><b>± ' + eur(A.bruto) + '</b><small>bruto per jaar</small></div></div>' +
+      '<div class="cmp"><div><span>Mijn leven</span><b>' + eur(A.tot) + '</b><small>per maand</small></div><div class="hi"><span>Daarvoor nodig</span><b>± ' + eur(A.bruto) + '</b><small>' + T('bruto', 'bruto') + ' per jaar</small></div></div>' +
       '<div class="first"><span>Eerste stap</span><b>' + F.t + '</b><small>' + F.s + '</small></div></div>' +
       '<div class="card" style="margin-top:12px"><h3>Laat dit thuis zien</h3><p>Vraag je ouders wat hún leven kostte toen ze 35 waren. En of ze weten wanneer zij kunnen stoppen. Voor hen is er de volledige <a class="link" href="https://countingbuttons.com/nl/" target="_blank" rel="noopener">Knopenteller</a>.</p></div>' +
       '<div class="card"><h3>Als je je cijfers kent</h3><p>Heb je straks een baan en een loonstrook? Dan rekent de volledige Knopenteller het precies door, met je eigen bedragen.</p></div>' +
@@ -1127,12 +1154,63 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   };
   /* ================= Thuisscherm ================= */
   /* Wie terugkomt landt hier. Bij de eerste stap staat één vraag die je kunt weten: staat hij al aan? Beide antwoorden zijn goed. */
-  /* volgen: drie tikbare mintgroene rondjes zonder tekst eronder (Paul, 27 dec). Lettermerk in het eigen lettertype, geen nagetekende merklogo's: de officiële iconen komen erin zodra Paul de bestanden aanlevert */
+  /* volgen: de logo's die Paul aanleverde (27 dec), als vorm in het mintgroen van de app en zonder tekst eronder */
   var SOC = '<div class="soc"><span class="k">Volg Knopenteller</span><div class="sor">' + [
-    ['https://www.instagram.com/countingbuttons/', 'IG', 'Knopenteller op Instagram'],
-    ['https://www.tiktok.com/@buttoncounter5', 'TT', 'Knopenteller op TikTok'],
-    ['https://www.facebook.com/share/1Dt5r1LA4S/', 'FB', 'Knopenteller op Facebook']
-  ].map(function (x) { return '<a class="so" href="' + x[0] + '" target="_blank" rel="noopener" aria-label="' + x[2] + '" title="' + x[2] + '">' + x[1] + '</a>'; }).join('') + '</div></div>';
+    ['https://www.instagram.com/countingbuttons/', 'ig', 'Knopenteller op Instagram'],
+    ['https://www.tiktok.com/@buttoncounter5', 'tt', 'Knopenteller op TikTok'],
+    ['https://www.facebook.com/share/1Dt5r1LA4S/', 'fb', 'Knopenteller op Facebook']
+  ].map(function (x) { return '<a class="so" href="' + x[0] + '" target="_blank" rel="noopener" aria-label="' + x[2] + '" title="' + x[2] + '"><i class="lg-' + x[1] + '" aria-hidden="true"></i></a>'; }).join('') + '</div></div>';
+  /* moeilijke woorden: tik erop en je krijgt één of twee zinnen uitleg (kritische gebruikscontrole, 27 dec) */
+  var GLOS = {
+    bruto: ['Bruto', 'Wat je verdient voordat de belasting eraf gaat. Wat er op je rekening komt heet netto. Dat is altijd minder.'],
+    aow: ['AOW', 'Geld dat je elke maand van de overheid krijgt als je oud genoeg bent om te stoppen met werken. Iedereen die in Nederland woont bouwt het op.'],
+    pensioen: ['Pensioen via je werk', 'Geld dat jij en je baas tijdens het werken samen opzij zetten voor later. Je krijgt het elke maand als je stopt. Werk je voor jezelf, dan regel je dit zelf.'],
+    beleggen: ['Beleggen', 'Je geld in aandelen of fondsen stoppen in plaats van op een spaarrekening. Over veel jaren groeit het gemiddeld harder dan sparen. Het kan ook jaren achter elkaar minder waard worden.'],
+    duo: ['DUO', 'De dienst van de overheid die studiefinanciering en studieleningen regelt. Wat je daar leent, betaal je na je studie terug.']
+  };
+  function T(k, label) { return '<button type="button" class="term" data-term="' + k + '">' + label + '</button>'; }
+  function termSheet(k) {
+    var g = GLOS[k]; if (!g) return; var d = document.createElement('div'); d.className = 'sheet';
+    d.innerHTML = '<div role="dialog" aria-modal="true" aria-label="' + g[0] + '"><h3>' + g[0] + '</h3><p style="font-size:16px;color:var(--ink)">' + g[1] + '</p><button class="btn ghost" style="margin-top:12px">Oké</button></div>';
+    openSheet(d); d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.btn')) closeSheet(d); });
+  }
+  /* een bedrag typen in plaats van schuiven: tik op het bedrag naast de schuifknop */
+  function askAmount(el) {
+    var id = el.id, nl = el.hasAttribute('aria-valuetext'), min = nl ? 0 : +el.min, max = nl ? MX[id] : +el.max, cur0 = el._val != null ? el._val : (nl ? S[id] : +el.value);
+    var d = document.createElement('div'); d.className = 'sheet';
+    d.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Typ het bedrag"><h3>' + esc(el.getAttribute('aria-label') || 'Bedrag') + '</h3><p>Typ het bedrag. Tussen ' + eur(min) + ' en ' + eur(max) + '.</p><label class="amtin"><span>€</span><input id="am-in" type="text" inputmode="' + (min < 0 ? 'text' : 'numeric') + '" autocomplete="off" aria-label="Bedrag in euro" value="' + Math.round(cur0) + '"></label><button class="btn" id="am-ok" style="margin-top:12px">Klaar</button><button class="btn ghost" id="am-no" style="margin-top:8px">Annuleer</button></div>';
+    openSheet(d); var inp = d.querySelector('#am-in'); try { inp.focus(); inp.select(); } catch (e) {}
+    var ok = function () {
+      var raw = String(inp.value).replace(/[^\d\-−]/g, '').replace('−', '-'), v = parseInt(raw, 10);
+      if (isNaN(v)) { inp.classList.add('bad'); return; }
+      v = Math.max(min, Math.min(max, v)); closeSheet(d);
+      el._exact = v; el.value = nl ? valToPos(v, max) : v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    d.addEventListener('click', function (e) { if (e.target.closest('#am-ok')) ok(); else if (e.target === d || e.target.closest('#am-no')) closeSheet(d); });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ok(); } });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.term'); if (t) { e.preventDefault(); termSheet(t.getAttribute('data-term')); return; }
+    var b = e.target.closest('.sl .hd b, .adj .hd2 b'); if (b) { var bx = b.closest('.sl, .adj'), inp = bx && bx.querySelector('input[type=range]'); if (inp) askAmount(inp); }
+  });
+  /* reservekopie: de route staat alleen in deze browser. Met een code zet je hem terug, ook op een andere telefoon */
+  function backupSheet(restoreOnly) {
+    var code = 'KT1.' + btoa(unescape(encodeURIComponent(JSON.stringify(S)))), d = document.createElement('div'); d.className = 'sheet';
+    d.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Reservekopie"><h3>' + (restoreOnly ? 'Code terugzetten' : 'Reservekopie') + '</h3>' +
+      (restoreOnly ? '<p>Heb je eerder een code van je route bewaard? Plak hem hier. Je gaat dan verder waar je was.</p>' : '<p>Je route staat alleen op deze telefoon, in deze browser. Met een code zet je hem terug, ook op een andere telefoon. Bewaar de code waar je hem terugvindt, bijvoorbeeld in een bericht aan jezelf.</p><button class="btn" id="bk-c" style="margin-top:8px">Kopieer mijn code</button><h4>Code terugzetten</h4>') +
+      '<textarea id="bk-in" rows="3" placeholder="Plak hier je code" aria-label="Plak hier je code"></textarea><button class="btn ghost" id="bk-r" style="margin-top:8px">Zet terug</button><button class="btn ghost" id="bk-x" style="margin-top:8px">Sluiten</button></div>';
+    openSheet(d);
+    d.addEventListener('click', function (e) {
+      if (e.target.closest('#bk-c')) { var ok = function () { toast('Code gekopieerd. Plak hem in een bericht aan jezelf.'); }; try { navigator.clipboard.writeText(code).then(ok, function () { fallbackCopy(code); }); } catch (x) { fallbackCopy(code); } }
+      else if (e.target.closest('#bk-r')) {
+        var raw = String(d.querySelector('#bk-in').value).trim(), o = null;
+        try { if (raw.indexOf('KT1.') === 0) o = JSON.parse(decodeURIComponent(escape(atob(raw.slice(4))))); } catch (x) { o = null; }
+        if (!o || typeof o !== 'object' || typeof o.age !== 'number') { toast('Dat is geen code van Knopenteller.'); return; }
+        var def = JSON.parse(DEF); for (var k in def) if (o[k] !== undefined && (def[k] === null || o[k] === null || typeof o[k] === typeof def[k])) S[k] = o[k];
+        closeSheet(d); cur = S.done ? 'home' : 'cover'; hist = []; homeNew = false; homeAdj = null; rootNav(); render(); toast('Je route staat er weer.');
+      } else if (e.target === d || e.target.closest('#bk-x')) closeSheet(d);
+    });
+  }
   var HOMEH = { buf: 'Je buffer <em>groeit.</em>', rij: 'Je rijbewijs komt <em>dichterbij.</em>', auto: 'Je auto komt <em>dichterbij.</em>', reis: 'Je reis komt <em>dichterbij.</em>', uit: 'Op jezelf wonen komt <em>dichterbij.</em>', huis: 'Je koophuis komt <em>dichterbij.</em>', vrij: 'Je doel komt <em>dichterbij.</em>' };
   var MONTH = 2629800000, YEAR = 31557600000;
   function nowAmt() { var st = stu(); return st && S.m1 > 0 ? S.m1 : (st ? 0 : (S.m2 || 0)); }
@@ -1157,7 +1235,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   function turnOn(base) { S.on = { t: Date.now(), base: base || 0, later: 0, sch: null }; }
   function howSheet(amt) {
     var d = document.createElement('div'); d.className = 'sheet';
-    d.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Zo zet je hem aan"><h3>Zo zet je hem aan</h3><p>Het kost een paar minuten. Daarna gaat het vanzelf.</p><ol><li>Open de app van je bank.</li><li>Kies <b>periodieke overboeking</b> naar je spaarrekening. Bij sommige banken heet het <b>automatisch sparen</b>.</li><li>Vul <b>' + eur(amt) + '</b> in, elke maand, op de dag dat je geld binnenkomt.</li></ol><p>Nog geen spaarrekening? Die open je in dezelfde app.</p><button class="btn" id="hs-y" style="margin-top:12px">Gedaan, hij staat aan</button><button class="btn ghost" id="hs-n" style="margin-top:8px">Later</button></div>';
+    d.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Zo zet je hem aan"><h3>Zo zet je hem aan</h3><p>Het kost een paar minuten. Daarna gaat het vanzelf.</p><ol><li>Open de app van je bank.</li><li>Kies <b>periodieke overboeking</b> naar je spaarrekening. Dat is een overboeking die je bank elke maand vanzelf doet. Bij sommige banken heet het <b>automatisch sparen</b>.</li><li>Vul <b>' + eur(amt) + '</b> in, elke maand, op de dag dat je geld binnenkomt.</li></ol><p>Nog geen spaarrekening? Die open je in dezelfde app.</p><button class="btn" id="hs-y" style="margin-top:12px">Gedaan, hij staat aan</button><button class="btn ghost" id="hs-n" style="margin-top:8px">Later</button></div>';
     openSheet(d);
     d.addEventListener('click', function (e) {
       if (e.target.closest('#hs-y')) { closeSheet(d); turnOn(0); render(); toast('Mooi. Je eerste doel loopt.'); }
@@ -1173,11 +1251,20 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     var hitOf = function (x) { return Rm.hits.filter(function (y) { return y.g.id === x.g.id; })[0]; };
     var ageOf = function (x) { var h = hitOf(x); return h ? 'op je ' + ord(Math.floor(h.a)) : 'nog niet rond'; };
     var strip = '<div class="rk"><span class="k">Mijn route</span><button type="button" class="cpy" id="sh">Kopieer</button></div><div class="strip flat" style="--n:' + SO.stops.length + '">' + stripHtml(SO.stops) + '</div>';
-    var links = '<p class="homelinks">' + (S.on ? '<button type="button" id="off">Mijn overboeking staat uit</button>' : '') + '<button type="button" id="rs">Opnieuw beginnen</button></p>';
-    var html, canAsk = amt > 0 && S.over >= 0, c = P.cur;
-    if (!S.on || !canAsk) {
-      html = '<p class="kick">' + (homeNew ? 'Je overzicht' : 'Welkom terug') + '</p><h2>Jouw route <em>staat klaar.</em></h2><div class="end">' + strip + (capE ? '<p class="endcap">' + capE + '</p>' : '') +
-        (canAsk ? '<div class="first"><span>Eerste stap</span><b>' + eur(amt) + ' per maand</b><small>Naar je spaarrekening, op de dag dat je geld binnenkomt.</small><div class="q">Staat hij al aan?</div><div class="qa"><button type="button" class="y" id="qy">Ja, staat aan</button><button type="button" id="qn">Nog niet</button></div></div>'
+    var links = '<p class="homelinks">' + (S.on ? '<button type="button" id="off">Mijn overboeking staat uit</button>' : '') + '<button type="button" id="bk">Reservekopie</button><button type="button" id="rs">Opnieuw beginnen</button></p>';
+    var html, tailH = '', canAsk = amt > 0 && S.over >= 0, c = P.cur, ask = '<div class="q">Staat hij al aan?</div><div class="qa"><button type="button" class="y" id="qy">Ja, staat aan</button><button type="button" id="qn">Nog niet</button></div>';
+    if (homeNew && !S.on) {
+      /* één eindmoment (27 dec): wie de tour afmaakt komt meteen hier uit, met de afsluiting en de vraag in één scherm */
+      var A = life();
+      html = '<p class="kick">Klaar</p><h2>Je hebt nu wat de meeste mensen <em>nooit</em> uitrekenen.</h2><div class="end">' + strip + (capE ? '<p class="endcap">' + capE + '</p>' : '') +
+        '<div class="cmp"><div><span>Mijn leven</span><b>' + eur(A.tot) + '</b><small>per maand</small></div><div class="hi"><span>Daarvoor nodig</span><b>± ' + eur(A.bruto) + '</b><small>' + T('bruto', 'bruto') + ' per jaar</small></div></div>' +
+        '<div class="first"><span>Eerste stap</span><b>' + F.t + '</b><small>' + F.s + '</small>' + (canAsk ? ask : '') + '</div></div>' +
+        '<div class="card" style="margin-top:12px"><h3>Laat dit thuis zien</h3><p>Vraag je ouders wat hún leven kostte toen ze 35 waren. En of ze weten wanneer zij kunnen stoppen. Voor hen is er de volledige <a class="link" href="https://countingbuttons.com/nl/" target="_blank" rel="noopener">Knopenteller</a>.</p></div>' +
+        '<div class="card"><h3>Als je je cijfers kent</h3><p>Heb je straks een baan en een loonstrook? Dan rekent de volledige Knopenteller het precies door, met je eigen bedragen.</p></div>' + links;
+      tailH = '<p class="small" style="margin-top:12px">Geen advies, wel inzicht. Dit zijn richtbedragen en schattingen. <button type="button" class="link" id="src">Waar komen de bedragen vandaan?</button></p>';
+    } else if (!S.on || !canAsk) {
+      html = '<p class="kick">Welkom terug</p><h2>Jouw route <em>staat klaar.</em></h2><div class="end">' + strip + (capE ? '<p class="endcap">' + capE + '</p>' : '') +
+        (canAsk ? '<div class="first"><span>Eerste stap</span><b>' + eur(amt) + ' per maand</b><small>Naar je spaarrekening, op de dag dat je geld binnenkomt.</small>' + ask + '</div>'
           : '<div class="first"><span>Eerste stap</span><b>' + F.t + '</b><small>' + F.s + '</small></div>') + '</div>' + links;
     } else {
       var pot = c ? P.have : P.later, pct = c ? Math.min(100, Math.round(P.have / c.cost * 100)) : 100, h = c ? hitOf(c) : null, left = h ? Math.max(1, Math.round((h.a - S.age) * 12)) : 0;
@@ -1193,7 +1280,9 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       var hasG = goalList().length > 0;
       html = '<p class="kick">' + (c ? (gotN ? 'Je volgende doel loopt' : 'Je eerste doel loopt') : (hasG ? 'Je doelen zijn binnen' : 'Je eerste stap loopt')) + '</p><h2>' + (c ? (HOMEH[c.g.id] || HOMEH.vrij) : (hasG ? 'Je doelen zijn <em>binnen.</em>' : 'Je geld voor later <em>groeit.</em>')) + '</h2><div class="end">' + strip + run + '</div>' + links;
     }
-    scr(html + SOC);
+    scr(html + SOC + tailH);
+    if ($('src')) $('src').onclick = sheet;
+    $('bk').onclick = function () { backupSheet(false); };
     setFoot('<div class="duo"><button class="btn ghost" id="hk">Aan de knoppen</button><button class="btn ghost" id="hb">Prijskaartje</button></div>');
     $('hk').onclick = function () { homeAdj = null; go('path'); };
     $('hb').onclick = function () { homeAdj = null; go('bon'); };
@@ -1204,14 +1293,15 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     if ($('qn')) $('qn').onclick = function () { howSheet(amt); };
     if ($('adj-open')) $('adj-open').onclick = function () { homeAdj = { est: c ? P.have : P.later }; render(); };
     if ($('adj')) {
-      var a = $('adj'); fill(a);
+      var a = $('adj'), adjVal = +a.value; fill(a); a._val = adjVal;
       a.addEventListener('input', function () {
-        fill(a); $('adj-v').textContent = eur(+a.value);
-        if (c && $('rp')) { var pc = Math.min(100, Math.round(+a.value / c.cost * 100)); $('rp').textContent = pc + '%'; $('rb').style.width = pc + '%'; $('rh').textContent = eur(Math.min(+a.value, c.cost)); }
-        else if ($('rh')) $('rh').textContent = eur(+a.value);
+        adjVal = a._exact != null ? a._exact : +a.value; a._exact = null; a._val = adjVal;
+        fill(a); $('adj-v').textContent = eur(adjVal);
+        if (c && $('rp')) { var pc = Math.min(100, Math.round(adjVal / c.cost * 100)); $('rp').textContent = pc + '%'; $('rb').style.width = pc + '%'; $('rh').textContent = eur(Math.min(adjVal, c.cost)); }
+        else if ($('rh')) $('rh').textContent = eur(adjVal);
       });
       $('adj-ok').onclick = function () {
-        var v = +a.value, d = rN(v - homeAdj.est, 10), n = amt > 0 ? Math.round(Math.abs(d) / amt) : 0, nm = c ? c.g.n : 'Stoppen';
+        var v = adjVal, d = rN(v - homeAdj.est, 10), n = amt > 0 ? Math.round(Math.abs(d) / amt) : 0, nm = c ? c.g.n : 'Stoppen';
         S.on = { t: Date.now(), base: c ? v : 0, later: c ? P.later : v, sch: { d: d } }; homeAdj = null; render();
         toast(n < 1 ? 'Je zit op schema.' : (d > 0 ? 'Je loopt voor. ' + nm + ' komt ' + mnd(n) + ' eerder.' : 'Je route schuift mee. ' + nm + ' komt ' + mnd(n) + ' later.'));
       };
@@ -1241,7 +1331,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     var nk = keyNow(); if (navKey !== null && nk !== navKey && !back && !noPush) pushNav(); navKey = nk; noPush = false;
     settleOn(); prog(); (R[cur] || R.cover)();
     var hd = stage.querySelector('h1, h2'); if (hd && navKey !== lastFocusKey) { lastFocusKey = navKey; hd.setAttribute('tabindex', '-1'); if (focusReady) try { hd.focus({ preventScroll: true }); } catch (e) {} } focusReady = true; if (back) stage.firstChild.classList.add('back'); stage.firstChild.scrollTop = 0; save(); }
-  window.__kt13 = { S: S, life: life, laterAt: laterAt, route: route, goalList: goalList, go: go, brutoOf: brutoOf, REF: REF, reset: reset, initPath: initPath, firstStep: firstStep, shareText: shareText, render: render, progress: progress, save: save };
+  window.__kt13 = { S: S, life: life, laterAt: laterAt, route: route, goalList: goalList, go: go, brutoOf: brutoOf, REF: REF, reset: reset, initPath: initPath, firstStep: firstStep, shareText: shareText, render: render, progress: progress, save: save, finish: function () { S.done = true; if (!S.ageAt) S.ageAt = Date.now(); homeNew = true; go('home'); } };
   /* dag en nacht: drie standen op één knop. Automatisch volgt de telefoon, dag en nacht kies je zelf (Paul, 27 dec) */
   var THK = 'kt13-thema';
   function savedTheme() { try { var t = localStorage.getItem(THK); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; } }
