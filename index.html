@@ -1113,7 +1113,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     var hitOf = function (x) { return Rm.hits.filter(function (y) { return y.g.id === x.g.id; })[0]; };
     var ageOf = function (x) { var h = hitOf(x); return h ? 'op je ' + ord(Math.floor(h.a)) : 'nog niet rond'; };
     var strip = '<div class="rk"><span class="k">Mijn route</span><button type="button" class="cpy" id="sh">Kopieer</button></div><div class="strip flat" style="--n:' + SO.stops.length + '">' + stripHtml(SO.stops) + '</div>';
-    var links = '<p class="homelinks">' + (S.on ? '<button type="button" id="off">Hij staat niet meer aan</button>' : '') + '<button type="button" id="rs">Opnieuw beginnen</button></p>';
+    var links = '<p class="homelinks">' + (S.on ? '<button type="button" id="off">Mijn overboeking staat uit</button>' : '') + '<button type="button" id="rs">Opnieuw beginnen</button></p>';
     var html, canAsk = amt > 0 && S.over >= 0, c = P.cur;
     if (!S.on || !canAsk) {
       html = '<p class="kick">' + (homeNew ? 'Je overzicht' : 'Welkom terug') + '</p><h2>Jouw route <em>staat klaar.</em></h2><div class="end">' + strip + (capE ? '<p class="endcap">' + capE + '</p>' : '') +
