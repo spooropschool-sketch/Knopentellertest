@@ -309,11 +309,15 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .gl + .gl { margin-top: 4px; }
 .gl > i { display: grid; place-items: center; height: 1.35em; font-size: 1em; line-height: 1; }
 .gl svg.pasje { vertical-align: 0; }
-.inst { flex: none; width: 38px; height: 38px; margin-left: 10px; border-radius: 50%; display: grid; place-items: center; background: rgba(127,240,195,.14); border: 1.5px solid rgba(127,240,195,.55); }
-.inst svg { width: 21px; height: 21px; fill: none; stroke: var(--mint); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+/* installeren: hetzelfde als in de live app. Rond, gevuld, één stevig pijltje omlaag, twee rustige pulsen */
+.inst { position: relative; flex: none; width: 38px; height: 38px; margin-left: 10px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); border: 0; }
+.inst[hidden] { display: none; }
+.inst svg { width: 20px; height: 20px; fill: none; stroke: #0D3B2C; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
 .inst:active { transform: scale(.94); }
-.inst.pulse { animation: instp 1.9s ease-out 3; }
-@keyframes instp { 0% { box-shadow: 0 0 0 0 rgba(127,240,195,.6); } 100% { box-shadow: 0 0 0 13px rgba(127,240,195,0); } }
+.inst::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 2px solid var(--mint); opacity: 0; pointer-events: none; }
+.inst.pulse::after { animation: instPulse 1.6s ease-out .9s 2; }
+@keyframes instPulse { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.6); } }
+@media (prefers-reduced-motion: reduce) { .inst.pulse::after { animation: none; } }
 .strip::before { left: calc(50% / var(--n, 5)); right: calc(50% / var(--n, 5)); }
 #ins { margin: 2px 0 18px; padding: 16px 18px; border-width: 1.5px; font-size: 16.5px; line-height: 1.4; font-weight: 600; }
 #ins b { font-weight: 800; }
@@ -345,7 +349,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   <div class="top">
     <button class="back" id="back" aria-label="Terug" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="pbar" aria-hidden="true"><i id="pb"></i></div>
-    <button class="inst" id="inst" type="button" aria-label="Zet de app op je telefoon" title="Zet de app op je telefoon" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M12 7v7.2M9 11.4l3 3 3-3"/><path d="M10.4 18.4h3.2"/></svg></button>
+    <button class="inst" id="inst" type="button" aria-label="Zet de app op je telefoon" title="Zet de app op je telefoon" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7 10l5 5 5-5M5 20h14"/></svg></button>
     <button class="again" id="again" type="button" hidden>Opnieuw</button>
   </div>
   <div class="stage" id="stage"></div>
@@ -457,10 +461,14 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   function valToPos(v, mx) { return Math.round(1000 * Math.pow(Math.max(0, Math.min(v, mx)) / mx, 1 / KX)); }
   /* op je telefoon zetten */
   var deferredInstall = null;
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstall = e; });
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var canHost = /^https?:$/.test(location.protocol) && window.top === window;
+  function showInstall() { var b = document.getElementById('inst'); if (b) b.hidden = !(canHost && !isApp()); }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstall = e; showInstall(); });
+  window.addEventListener('appinstalled', function () { deferredInstall = null; var b = document.getElementById('inst'); if (b) b.hidden = true; });
   function isApp() { try { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } }
   function installSheet() {
-    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var ios = isIOS;
     var a = '<h4>Android</h4><p>Tik rechtsboven in je browser op de drie puntjes. Kies daarna <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.</p>';
     var i = '<h4>iPhone</h4><p>Open deze pagina in Safari. Tik onderaan op het deel-icoon. Kies daarna <b>Zet op beginscherm</b>.</p>';
     var d = document.createElement('div'); d.className = 'sheet';
@@ -471,7 +479,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   function bindInstall() {
     var b = document.getElementById('inst'); if (!b) return;
     b.onclick = function () {
-      if (deferredInstall) { var d = deferredInstall; deferredInstall = null; d.prompt(); return; }
+      if (deferredInstall) { var d = deferredInstall; deferredInstall = null; d.prompt(); if (d.userChoice) d.userChoice.then(function (c) { if (c && c.outcome !== 'accepted') deferredInstall = d; }); return; }
       installSheet();
     };
   }
@@ -957,7 +965,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   }
   function render(back) { prog(); (R[cur] || R.cover)(); if (back) stage.firstChild.classList.add('back'); stage.firstChild.scrollTop = 0; save(); }
   window.__kt13 = { S: S, life: life, laterAt: laterAt, route: route, goalList: goalList, go: go, brutoOf: brutoOf, REF: REF, reset: reset, initPath: initPath, firstStep: firstStep, shareText: shareText, render: render };
-  $('inst').hidden = isApp(); bindInstall();
+  showInstall(); bindInstall();
   render();
 })();
 </script>
