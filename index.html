@@ -421,6 +421,12 @@ h1:focus, h2:focus { outline: none; }
 .mrow { display: flex; align-items: center; width: 100%; min-height: 54px; text-align: left; font: 600 16px/1.2 var(--fb); color: var(--ink); border-bottom: 1px solid var(--line); }
 .mrow::after { content: "›"; margin-left: auto; color: var(--mut); font-size: 20px; }
 .sheet .soc { margin-top: 18px; }
+/* eigen iconen: vaste maat per vakje */
+svg.ico { display: block; flex: none; width: 1.3em; height: 1.3em; }
+.opt .ic svg.ico, .tile .ic svg.ico { width: 31px; height: 31px; }
+.stop .b svg.ico, .cps span svg.ico { width: 30px; height: 30px; }
+.cps span:last-child svg.ico { width: 36px; height: 36px; }
+.run .hd i svg.ico { width: 29px; height: 29px; }
 .foot .duo { display: flex; gap: 8px; }
 .foot .duo .btn { flex: 1; min-width: 0; padding-left: 8px; padding-right: 8px; }
 /* ===== rust tijdens het schuiven (Paul, 27 dec): niets verspringt van hoogte terwijl je een knop vasthoudt ===== */
@@ -547,35 +553,75 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     modaal: 50000,                           /* CPB, raming 2027 */
     duoRate: 0.027, duoYears: 35             /* DUO, rente 2027 voor terugbetalen in 35 jaar */
   };
+  /* eigen iconen in de stijl van het rijbewijs: pastel vlak, donkerder rand, een paar details. Geen standaard emoji (Paul, 27 dec) */
+  var IC = {
+    pin: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.4c-4.3 0-7.6 3.2-7.6 7.4 0 5.3 7.6 13.8 7.6 13.8s7.6-8.5 7.6-13.8c0-4.2-3.3-7.4-7.6-7.4z" fill="#FFB8A3" stroke="#D9694A" stroke-width="1.3"/><circle cx="14" cy="10.8" r="2.9" fill="#fff" stroke="#D9694A" stroke-width="1.1"/></svg>',
+    schild: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.3l8.4 3.1v6.5c0 5.4-3.5 9.4-8.4 11.8-4.9-2.4-8.4-6.4-8.4-11.8V6.4z" fill="#9EECCB" stroke="#2E9E78" stroke-width="1.3"/><path d="M10.2 13.8l2.8 2.8 5-5.6" fill="none" stroke="#17694E" stroke-width="1.9"/></svg>',
+    auto: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 18.2v-3.4c0-.7.4-1.2 1-1.4l2.2-.7 2.2-4.3c.4-.8 1.2-1.3 2.1-1.3h6.2c.8 0 1.6.4 2 1.1l2.9 4.5 2.2.7c.6.2 1 .8 1 1.4v3.4c0 .7-.6 1.3-1.3 1.3H4.9c-.7 0-1.3-.6-1.3-1.3z" fill="#A9CFF5" stroke="#4A88C7" stroke-width="1.3"/><path d="M9.4 12.6l1.6-3.2c.2-.3.5-.5.8-.5h1.9v3.7zM15.3 8.9h1.9c.3 0 .6.2.8.4l2.1 3.3h-4.8z" fill="#fff"/><circle cx="9" cy="19.6" r="2.7" fill="#295C91"/><circle cx="9" cy="19.6" r="1" fill="#fff"/><circle cx="19.2" cy="19.6" r="2.7" fill="#295C91"/><circle cx="19.2" cy="19.6" r="1" fill="#fff"/></svg>',
+    suv: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 3.6h9.2" fill="none" stroke="#8463C9" stroke-width="1.5"/><path d="M3.4 18.4v-6c0-.6.4-1.1.9-1.3l.9-.3 1.4-4.2c.3-.9 1.1-1.5 2-1.5h10.8c.9 0 1.7.6 2 1.4l1.5 4.3.9.3c.6.2 1 .7 1 1.3v6c0 .7-.6 1.3-1.3 1.3H4.7c-.7 0-1.3-.6-1.3-1.3z" fill="#CDB9F5" stroke="#8463C9" stroke-width="1.3"/><path d="M8 10.4l1-3c.1-.3.4-.5.7-.5h3.4v3.5zM14.9 6.9h3.4c.3 0 .6.2.7.5l1 3h-5.1z" fill="#fff"/><circle cx="8.8" cy="19.8" r="3.1" fill="#56399A"/><circle cx="8.8" cy="19.8" r="1.1" fill="#fff"/><circle cx="19.2" cy="19.8" r="3.1" fill="#56399A"/><circle cx="19.2" cy="19.8" r="1.1" fill="#fff"/></svg>',
+    fiets: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.6" cy="18.4" r="4.6" fill="#9EECCB" stroke="#2E9E78" stroke-width="1.3"/><circle cx="20.4" cy="18.4" r="4.6" fill="#9EECCB" stroke="#2E9E78" stroke-width="1.3"/><path d="M7.6 18.4l4-8.2h6.2l2.6 8.2M11.6 10.2l4.6 8.2H7.6M17.8 10.2l-.9-2.6h2.6M9.8 8h3.4" fill="none" stroke="#2E9E78" stroke-width="1.6"/></svg>',
+    vliegtuig: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(45 14 14)"><path d="M14 2.2c1.2 0 2.1 1.3 2.1 3.2v5.6l8.6 5.1v2.5l-8.6-2.4v5l2.8 2.1v2L14 24.2l-4.9 1.1v-2l2.8-2.1v-5l-8.6 2.4v-2.5l8.6-5.1V5.4c0-1.9.9-3.2 2.1-3.2z" fill="#A9CFF5" stroke="#4A88C7" stroke-width="1.2"/></g></svg>',
+    sleutel: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 13.4l9.8 9.8M19.2 19.2l2.6-2.6M22.2 22.2l2.2-2.2" fill="none" stroke="#C9962B" stroke-width="2.4"/><circle cx="9.6" cy="9.6" r="5.8" fill="#FFD98A" stroke="#C9962B" stroke-width="1.3"/><circle cx="8.4" cy="8.4" r="1.8" fill="#fff" stroke="#C9962B" stroke-width="1"/></svg>',
+    huis: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 13.2h15.6v10.2c0 .5-.4.9-.9.9H7.1c-.5 0-.9-.4-.9-.9z" fill="#9EECCB" stroke="#2E9E78" stroke-width="1.3"/><path d="M3.6 14.2L14 4.6l10.4 9.6" fill="none" stroke="#2E9E78" stroke-width="2.1"/><rect x="12" y="17.6" width="4" height="6.7" rx=".8" fill="#17694E"/><rect x="8" y="15.8" width="2.8" height="2.8" rx=".5" fill="#fff"/><rect x="17.2" y="15.8" width="2.8" height="2.8" rx=".5" fill="#fff"/></svg>',
+    groothuis: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 9V4.6" fill="none" stroke="#8463C9" stroke-width="2.2"/><path d="M4 14.4h20v9c0 .5-.4.9-.9.9H4.9c-.5 0-.9-.4-.9-.9z" fill="#CDB9F5" stroke="#8463C9" stroke-width="1.3"/><path d="M2.6 14.8l6.6-7 4.8 5 4.8-6.6 6.6 8.6" fill="none" stroke="#8463C9" stroke-width="2"/><rect x="11.8" y="18.2" width="4.4" height="6.1" rx=".8" fill="#56399A"/><rect x="6" y="16.8" width="3" height="3" rx=".5" fill="#fff"/><rect x="19" y="16.8" width="3" height="3" rx=".5" fill="#fff"/></svg>',
+    deur: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 24.4h17.2" fill="none" stroke="#D9694A" stroke-width="1.5"/><rect x="8" y="3.8" width="12" height="20.4" rx="1.6" fill="#FFB8A3" stroke="#D9694A" stroke-width="1.3"/><rect x="10.3" y="6.3" width="7.4" height="6" rx=".8" fill="#fff" opacity=".75"/><circle cx="17.3" cy="15.4" r="1.2" fill="#9C3F26"/></svg>',
+    flat: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3.8" width="14" height="20.4" rx="1.5" fill="#A9CFF5" stroke="#4A88C7" stroke-width="1.3"/><path d="M9.6 6.6h2.8v2.6H9.6zM15.6 6.6h2.8v2.6h-2.8zM9.6 10.9h2.8v2.6H9.6zM15.6 10.9h2.8v2.6h-2.8zM9.6 15.2h2.8v2.6H9.6zM15.6 15.2h2.8v2.6h-2.8z" fill="#fff"/><rect x="12.3" y="20" width="3.4" height="4.2" rx=".5" fill="#295C91"/></svg>',
+    persoon: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 24.2c0-5.6 2.7-9 6.6-9s6.6 3.4 6.6 9z" fill="#CDB9F5" stroke="#8463C9" stroke-width="1.3"/><circle cx="14" cy="8" r="3.8" fill="#CDB9F5" stroke="#8463C9" stroke-width="1.3"/></svg>',
+    samen: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 23.8c0-4.6 2.2-7.4 5.3-7.4s5.3 2.8 5.3 7.4z" fill="#C2577F" stroke="#8E2F57" stroke-width="1.2"/><circle cx="18.5" cy="10.6" r="3" fill="#C2577F" stroke="#8E2F57" stroke-width="1.2"/><path d="M4.2 23.8c0-4.6 2.2-7.4 5.3-7.4s5.3 2.8 5.3 7.4z" fill="#F7A8C4" stroke="#C2577F" stroke-width="1.3"/><circle cx="9.5" cy="10.6" r="3" fill="#F7A8C4" stroke="#C2577F" stroke-width="1.3"/></svg>',
+    geenkind: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="9.6" fill="#D5DAE8" stroke="#7C86A6" stroke-width="1.3"/><path d="M9.2 14h9.6" fill="none" stroke="#4C5677" stroke-width="2.3"/></svg>',
+    kind: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M8.8 23.8c0-4.2 2.1-6.8 5.2-6.8s5.2 2.6 5.2 6.8z" fill="#FFD98A" stroke="#C9962B" stroke-width="1.3"/><circle cx="14" cy="11" r="3.5" fill="#FFD98A" stroke="#C9962B" stroke-width="1.3"/><path d="M12.6 7.2c.2-1.5 2.6-1.5 2.8 0" fill="none" stroke="#C9962B" stroke-width="1.4"/></svg>',
+    kinderen: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M13.8 23.8c0-3.8 1.9-6.2 4.7-6.2s4.7 2.4 4.7 6.2z" fill="#C9962B" stroke="#8A6410" stroke-width="1.2"/><circle cx="18.5" cy="12.4" r="2.8" fill="#C9962B" stroke="#8A6410" stroke-width="1.2"/><path d="M4.8 23.8c0-3.8 1.9-6.2 4.7-6.2s4.7 2.4 4.7 6.2z" fill="#FFD98A" stroke="#C9962B" stroke-width="1.3"/><circle cx="9.5" cy="12.4" r="2.8" fill="#FFD98A" stroke="#C9962B" stroke-width="1.3"/></svg>',
+    pizza: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.6c5.6-3.2 12.4-3.2 18 0L14 24.8z" fill="#FFD98A" stroke="#C9962B" stroke-width="1.3"/><path d="M5 8.6c5.6-3.2 12.4-3.2 18 0" fill="none" stroke="#8A6410" stroke-width="2.4"/><circle cx="11.4" cy="11.8" r="1.6" fill="#D9694A"/><circle cx="16.6" cy="13" r="1.6" fill="#D9694A"/><circle cx="13.8" cy="17.6" r="1.4" fill="#D9694A"/></svg>',
+    ticket: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 9.4c0-.8.6-1.4 1.4-1.4h18c.8 0 1.4.6 1.4 1.4v2.4a2.3 2.3 0 0 0 0 4.4v2.4c0 .8-.6 1.4-1.4 1.4H5c-.8 0-1.4-.6-1.4-1.4v-2.4a2.3 2.3 0 0 0 0-4.4z" fill="#F7A8C4" stroke="#C2577F" stroke-width="1.3"/><path d="M18 9v10" fill="none" stroke="#C2577F" stroke-width="1.2" stroke-dasharray="1.6 2"/><path d="M10.6 10.6l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="#8E2F57"/></svg>',
+    glas: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M14 15.2v7.2M10.2 23.8h7.6" fill="none" stroke="#C9962B" stroke-width="1.7"/><path d="M9.2 4.4h9.6l-1 7.4c-.3 2-1.9 3.5-3.8 3.5s-3.5-1.5-3.8-3.5z" fill="#FFD98A" stroke="#C9962B" stroke-width="1.3"/><circle cx="12.6" cy="8.4" r=".9" fill="#fff"/><circle cx="15.4" cy="10.6" r=".9" fill="#fff"/><path d="M22 3.4l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z" fill="#C9962B"/></svg>',
+    das: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M11.4 3.8h5.2l1 3.4-1.6 2.2 2.4 9.8L14 24.4l-4.4-5.2L12 9.4l-1.6-2.2z" fill="#A9CFF5" stroke="#4A88C7" stroke-width="1.3"/><path d="M12 9.4h4" fill="none" stroke="#295C91" stroke-width="1.4"/></svg>',
+    raket: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M11.6 20.6c.3 2 1 3.4 2.4 4.8 1.4-1.4 2.1-2.8 2.4-4.8z" fill="#FFD46B"/><path d="M9 14.6l-3.4 3.6v3.4L9 19.4zM19 14.6l3.4 3.6v3.4L19 19.4z" fill="#D9694A"/><path d="M14 2.8c3.4 2.6 5 6.4 5 10.6v6H9v-6c0-4.2 1.6-8 5-10.6z" fill="#FFB8A3" stroke="#D9694A" stroke-width="1.3"/><circle cx="14" cy="11.2" r="2.3" fill="#fff" stroke="#D9694A" stroke-width="1.1"/></svg>',
+    vraag: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="10" fill="#CDB9F5" stroke="#8463C9" stroke-width="1.3"/><path d="M10.8 11.2c.2-1.8 1.5-2.9 3.3-2.9s3.1 1.1 3.1 2.8c0 2.4-3.1 2.5-3.1 4.9" fill="none" stroke="#56399A" stroke-width="2.1"/><circle cx="14.1" cy="19.6" r="1.3" fill="#56399A"/></svg>',
+    ster: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 3.2c1 5.4 3.4 7.8 8.8 8.8-5.4 1-7.8 3.4-8.8 8.8-1-5.4-3.4-7.8-8.8-8.8 5.4-1 7.8-3.4 8.8-8.8z" fill="#FFD98A" stroke="#C9962B" stroke-width="1.3"/><path d="M21.2 17c.4 2.2 1.4 3.2 3.6 3.6-2.2.4-3.2 1.4-3.6 3.6-.4-2.2-1.4-3.2-3.6-3.6 2.2-.4 3.2-1.4 3.6-3.6z" fill="#C9962B"/></svg>',
+    pomp: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24.2h14.2" fill="none" stroke="#D9694A" stroke-width="1.5"/><path d="M16.6 10.4l3.4 2.6v7.2a1.7 1.7 0 0 0 3.4 0V9.6l-2.6-2.6" fill="none" stroke="#D9694A" stroke-width="1.6"/><rect x="5.6" y="4.6" width="11" height="19.6" rx="1.6" fill="#FFB8A3" stroke="#D9694A" stroke-width="1.3"/><rect x="7.8" y="7" width="6.6" height="5" rx=".8" fill="#fff"/></svg>',
+    daling: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="5" width="20.4" height="18" rx="2.6" fill="#A9CFF5" stroke="#4A88C7" stroke-width="1.3"/><path d="M7.4 9.8l4.6 4.4 3.2-2.4 5.4 6.2" fill="none" stroke="#295C91" stroke-width="1.9"/><path d="M20.8 14v4.2h-4.2" fill="none" stroke="#295C91" stroke-width="1.9"/></svg>',
+    bon: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.8h14v20.6l-2.3-1.7-2.4 1.7-2.3-1.7-2.3 1.7-2.4-1.7L7 24.4z" fill="#CDB9F5" stroke="#8463C9" stroke-width="1.3"/><path d="M10.2 8.6h7.6M10.2 12.2h7.6M10.2 15.8h4.4" fill="none" stroke="#56399A" stroke-width="1.5"/></svg>',
+    tang: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M19.8 3.8a5.2 5.2 0 0 0-6.4 6.9l-9 9a2.3 2.3 0 0 0 3.3 3.3l9-9a5.2 5.2 0 0 0 6.9-6.4l-3.2 3.2-2.6-.7-.7-2.6z" fill="#D5DAE8" stroke="#7C86A6" stroke-width="1.3"/></svg>',
+    parkeer: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><rect x="4.4" y="4.4" width="19.2" height="19.2" rx="4.2" fill="#A9CFF5" stroke="#4A88C7" stroke-width="1.3"/><path d="M11 19.8V8.6h3.9a3.3 3.3 0 0 1 0 6.6H11" fill="none" stroke="#295C91" stroke-width="2.4"/></svg>',
+    bliksem: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 2.8L6.4 15.4h6l-1.6 9.8 9.6-13h-6.2z" fill="#FFD98A" stroke="#C9962B" stroke-width="1.3"/></svg>',
+    zorg: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><rect x="4.4" y="4.4" width="19.2" height="19.2" rx="5.2" fill="#F7A8C4" stroke="#C2577F" stroke-width="1.3"/><path d="M14 9v10M9 14h10" fill="none" stroke="#8E2F57" stroke-width="2.8"/></svg>',
+    signaal: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="18.6" width="3.8" height="5" rx="1" fill="#A9CFF5" stroke="#4A88C7" stroke-width="1.3"/><rect x="9.4" y="14.4" width="3.8" height="9.2" rx="1" fill="#A9CFF5" stroke="#4A88C7" stroke-width="1.3"/><rect x="14.8" y="10.2" width="3.8" height="13.4" rx="1" fill="#A9CFF5" stroke="#4A88C7" stroke-width="1.3"/><rect x="20.2" y="6" width="3.8" height="17.6" rx="1" fill="#A9CFF5" stroke="#4A88C7" stroke-width="1.3"/></svg>',
+    gemeente: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 12.6v8.4M11.6 12.6v8.4M16.4 12.6v8.4M21.4 12.6v8.4" fill="none" stroke="#7C86A6" stroke-width="2.3"/><path d="M3.8 10.8L14 4.4l10.2 6.4z" fill="#D5DAE8" stroke="#7C86A6" stroke-width="1.3"/><path d="M4 23.4h20" fill="none" stroke="#7C86A6" stroke-width="2.1"/></svg>',
+    eiland: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M3 24.8c1.8-1 3.6-1 5.4 0s3.6 1 5.4 0 3.6-1 5.4 0 3.6 1 5.4 0" fill="none" stroke="#4A88C7" stroke-width="1.5"/><path d="M4.4 22.4c2.2-3.4 5.4-5 9.6-5s7.4 1.6 9.6 5z" fill="#FFD98A" stroke="#C9962B" stroke-width="1.3"/><path d="M14.6 18c.3-3.6-.2-6.4-1.6-9.2" fill="none" stroke="#8A6410" stroke-width="1.9"/><path d="M13 8.8c-2.6-2-5.8-1.8-7.8.4 2.7-.4 5.1.2 7.8-.4zM13 8.8c.3-3.1 2.6-5 5.8-4.8-1.9 1.6-3.5 3.5-5.8 4.8zM13 8.8c3.1-.8 6 .2 7.4 2.9-2.5-1-4.9-1.9-7.4-2.9zM13 8.8c-2.1 1.4-3.1 3.7-2.7 6.4 1.3-2.1 2.3-4.1 2.7-6.4z" fill="#9EECCB" stroke="#2E9E78" stroke-width="1"/></svg>',
+    hoed: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 13.4v5.2c1.6 1.6 3.8 2.4 6.4 2.4s4.8-.8 6.4-2.4v-5.2" fill="#8463C9" stroke="#56399A" stroke-width="1.2"/><path d="M2.8 11.2L14 6l11.2 5.2L14 16.4z" fill="#CDB9F5" stroke="#8463C9" stroke-width="1.3"/><path d="M23.6 12v6" fill="none" stroke="#8463C9" stroke-width="1.5"/><circle cx="23.6" cy="19.6" r="1.4" fill="#8463C9"/></svg>',
+    tas: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 9.2V6.8c0-.8.6-1.4 1.4-1.4h4.4c.8 0 1.4.6 1.4 1.4v2.4" fill="none" stroke="#C9962B" stroke-width="1.6"/><rect x="3.8" y="9" width="20.4" height="14.2" rx="2.6" fill="#FFD98A" stroke="#C9962B" stroke-width="1.3"/><path d="M3.8 15.2h20.4" fill="none" stroke="#C9962B" stroke-width="1.2"/><rect x="12.2" y="13.6" width="3.6" height="3.2" rx=".7" fill="#8A6410"/></svg>',
+    kompas: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="10" fill="#A9CFF5" stroke="#4A88C7" stroke-width="1.3"/><path d="M18.2 9.8l-2.5 6-5.9 2.4 2.5-6z" fill="#fff" stroke="#295C91" stroke-width="1.2"/><circle cx="14" cy="14" r="1.1" fill="#295C91"/></svg>',
+    staven: '<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="14.6" width="4.6" height="8.8" rx="1" fill="#9EECCB" stroke="#2E9E78" stroke-width="1.3"/><rect x="11.7" y="9.6" width="4.6" height="13.8" rx="1" fill="#9EECCB" stroke="#2E9E78" stroke-width="1.3"/><rect x="18.4" y="4.8" width="4.6" height="18.6" rx="1" fill="#9EECCB" stroke="#2E9E78" stroke-width="1.3"/></svg>'
+  };
   var HOME = [
-    { id: 'studio', ic: '🚪', n: 'Klein huren', s: 'Studio of klein appartement', v: 900, buy: 0 },
-    { id: 'huur', ic: '🏢', n: 'Appartement huren', s: 'Vrije sector, nieuw contract', v: 1700, buy: 0 },
-    { id: 'koop', ic: '🏡', n: 'Koophuis', s: 'Starterswoning met hypotheek', v: 1600, buy: 1 },
-    { id: 'groot', ic: '🏘️', n: 'Groot koophuis', s: 'Ruim, tuin, goede buurt', v: 2500, buy: 1 }
+    { id: 'studio', ic: IC.deur, n: 'Klein huren', s: 'Studio of klein appartement', v: 900, buy: 0 },
+    { id: 'huur', ic: IC.flat, n: 'Appartement huren', s: 'Vrije sector, nieuw contract', v: 1700, buy: 0 },
+    { id: 'koop', ic: IC.huis, n: 'Koophuis', s: 'Starterswoning met hypotheek', v: 1600, buy: 1 },
+    { id: 'groot', ic: IC.groothuis, n: 'Groot koophuis', s: 'Ruim, tuin, goede buurt', v: 2500, buy: 1 }
   ];
   var WHO = [
-    { id: 'solo', ic: '🧍', n: 'Alleen', s: 'Je betaalt alles zelf', share: 1 },
-    { id: 'duo', ic: '👫', n: 'Samen', s: 'Wonen en vaste lasten deel je', share: 0.5 }
+    { id: 'solo', ic: IC.persoon, n: 'Alleen', s: 'Je betaalt alles zelf', share: 1 },
+    { id: 'duo', ic: IC.samen, n: 'Samen', s: 'Wonen en vaste lasten deel je', share: 0.5 }
   ];
   var MOVE = [
-    { id: 'fiets', ic: '🚲', n: 'Fiets en ov', s: 'Geen auto', v: 110, fix: 0 },
-    { id: 'auto', ic: '🚗', n: 'Kleine auto', s: 'Tweedehands, alles erbij', v: 400, fix: 1 },
-    { id: 'dik', ic: '🚙', n: 'Dikke auto', s: 'Nieuw of groot', v: 750, fix: 1 }
+    { id: 'fiets', ic: IC.fiets, n: 'Fiets en ov', s: 'Geen auto', v: 110, fix: 0 },
+    { id: 'auto', ic: IC.auto, n: 'Kleine auto', s: 'Tweedehands, alles erbij', v: 400, fix: 1 },
+    { id: 'dik', ic: IC.suv, n: 'Dikke auto', s: 'Nieuw of groot', v: 750, fix: 1 }
   ];
   var KIDS = [
-    { id: 'k0', ic: '🙅', n: 'Geen kinderen', s: '', v: 0 },
-    { id: 'k1', ic: '👶', n: 'Eén kind', s: 'Opvang, kleding, eten, sport', v: 650 },
-    { id: 'k2', ic: '👧', n: 'Twee kinderen', s: 'Samen, niet per kind', v: 1050 }
+    { id: 'k0', ic: IC.geenkind, n: 'Geen kinderen', s: '', v: 0 },
+    { id: 'k1', ic: IC.kind, n: 'Eén kind', s: 'Opvang, kleding, eten, sport', v: 650 },
+    { id: 'k2', ic: IC.kinderen, n: 'Twee kinderen', s: 'Samen, niet per kind', v: 1050 }
   ];
   var FUN = [
-    { id: 'f1', ic: '🍕', n: 'Rustig aan', s: 'Af en toe uit, één keer weg per jaar', v: 220 },
-    { id: 'f2', ic: '✈️', n: 'Lekker leven', s: 'Uit eten, festivals, twee keer weg', v: 480 },
-    { id: 'f3', ic: '🥂', n: 'Alles eruit', s: 'Vaak weg, mooie spullen, niet nadenken', v: 950 }
+    { id: 'f1', ic: IC.pizza, n: 'Rustig aan', s: 'Af en toe uit, één keer weg per jaar', v: 220 },
+    { id: 'f2', ic: IC.ticket, n: 'Lekker leven', s: 'Uit eten, festivals, twee keer weg', v: 480 },
+    { id: 'f3', ic: IC.glas, n: 'Alles eruit', s: 'Vaak weg, mooie spullen, niet nadenken', v: 950 }
   ];
   var WORK = [
-    { id: 'loon', ic: '👔', n: 'In loondienst', s: 'Je baas bouwt pensioen voor je op' },
-    { id: 'zzp', ic: '🚀', n: 'Eigen baas', s: 'Meer vrijheid. Je regelt alles zelf' },
-    { id: 'idk', ic: '🤷', n: 'Weet ik nog niet', s: 'Dan rekenen we met loondienst' }
+    { id: 'loon', ic: IC.das, n: 'In loondienst', s: 'Je baas bouwt pensioen voor je op' },
+    { id: 'zzp', ic: IC.raket, n: 'Eigen baas', s: 'Meer vrijheid. Je regelt alles zelf' },
+    { id: 'idk', ic: IC.vraag, n: 'Weet ik nog niet', s: 'Dan rekenen we met loondienst' }
   ];
   var PASJE = '<svg class="pasje" viewBox="0 0 28 20" width="27" height="19" aria-hidden="true"><rect x=".8" y=".8" width="26.4" height="18.4" rx="3.2" fill="#F7A8C4" stroke="#C2577F" stroke-width="1.2"/><rect x="3.4" y="3.8" width="7.4" height="9.4" rx="1.3" fill="#fff"/><circle cx="7.1" cy="7.3" r="1.9" fill="#C2577F"/><path d="M4.2 12.8c.5-2.2 5.3-2.2 5.8 0z" fill="#C2577F"/><path d="M13.2 5.2h10.6M13.2 8.5h10.6M13.2 11.8h6.4" stroke="#8E2F57" stroke-width="1.5" stroke-linecap="round"/><path d="M4 16.2h20" stroke="#8E2F57" stroke-width="1.1" stroke-linecap="round" opacity=".55"/></svg>';
   /* hoe een doel in een zin past: 'Dan kun je 2 maanden eerder op jezelf wonen' */
@@ -584,13 +630,13 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   function eerder(dy) { var m = Math.max(1, Math.round(dy * 12)); return (m >= 24 ? Math.round(m / 12) + ' jaar' : m + (m === 1 ? ' maand' : ' maanden')) + ' eerder'; }
   /* doelen: de punten op de route. v = richtbedrag, zie blad met bronnen */
   var GOALS = [
-    { id: 'buf', k: 'buffer', ic: '🛡️', n: 'Buffer', s: 'Geld achter de hand voor als er iets kapotgaat' },
+    { id: 'buf', k: 'buffer', ic: IC.schild, em: '🛡️', n: 'Buffer', s: 'Geld achter de hand voor als er iets kapotgaat' },
     { id: 'rij', k: 'rijbewijs', ic: PASJE, em: '🚘', n: 'Rijbewijs', s: 'Lessen en examens, gemiddeld', v: 3600 },
-    { id: 'auto', k: 'auto', ic: '🚗', n: 'Eerste auto', s: 'Tweedehands, met wat reserve', v: 6000 },
-    { id: 'reis', k: 'reis', ic: '✈️', n: 'Verre reis', s: 'Een maand weg, ver weg', v: 5000 },
-    { id: 'uit', k: 'wonen', ic: '🔑', n: 'Op mezelf wonen', s: 'Borg, verhuizen en inrichten', v: 3500 },
-    { id: 'huis', k: 'koophuis', ic: '🏡', n: 'Eigen geld voor een koophuis', s: 'Wat starters gemiddeld meenemen', v: 45000 },
-    { id: 'vrij', k: 'doel', ic: '✨', n: 'Iets anders', s: 'Kies zelf een bedrag' }
+    { id: 'auto', k: 'auto', ic: IC.auto, em: '🚗', n: 'Eerste auto', s: 'Tweedehands, met wat reserve', v: 6000 },
+    { id: 'reis', k: 'reis', ic: IC.vliegtuig, em: '✈️', n: 'Verre reis', s: 'Een maand weg, ver weg', v: 5000 },
+    { id: 'uit', k: 'wonen', ic: IC.sleutel, em: '🔑', n: 'Op mezelf wonen', s: 'Borg, verhuizen en inrichten', v: 3500 },
+    { id: 'huis', k: 'koophuis', ic: IC.huis, em: '🏡', n: 'Eigen geld voor een koophuis', s: 'Wat starters gemiddeld meenemen', v: 45000 },
+    { id: 'vrij', k: 'doel', ic: IC.ster, em: '✨', n: 'Iets anders', s: 'Kies zelf een bedrag' }
   ];
   /* bruto per jaar → netto per maand, grof (2026, één verdiener, vakantiegeld uitgesmeerd) */
   var TAX = [[0, 0], [15000, 1250], [20000, 1720], [25000, 2050], [30000, 2330], [35000, 2600], [40000, 2860], [45000, 3110], [50000, 3350], [60000, 3830], [70000, 4300], [80000, 4750], [90000, 5180], [100000, 5600], [120000, 6430], [150000, 7680], [200000, 9750], [300000, 13900]];
@@ -609,10 +655,10 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   /* stap 2: zelf ontdekken. Vakjes open tikken, het bedrag loopt op. Geen goed of fout. */
   var Q = [
     { q: 'Een kleine auto.', e: 'Wat zit daar allemaal in?', s: 'Tik de vakjes open en kijk wat het samen wordt.',
-      items: [{ ic: '⛽', n: 'Benzine', d: 'wat je bij de pomp ziet', v: 100 }, { ic: '📉', n: 'Minder waard', d: 'elke maand een beetje', v: 110 }, { ic: '🛡️', n: 'Verzekering', d: '', v: 60 }, { ic: '🧾', n: 'Wegenbelasting', d: '', v: 30 }, { ic: '🔧', n: 'Onderhoud en apk', d: '', v: 70 }, { ic: '🅿️', n: 'Banden, parkeren, wassen', d: '', v: 30 }],
+      items: [{ ic: IC.pomp, n: 'Benzine', d: 'wat je bij de pomp ziet', v: 100 }, { ic: IC.daling, n: 'Minder waard', d: 'elke maand een beetje', v: 110 }, { ic: IC.schild, n: 'Verzekering', d: '', v: 60 }, { ic: IC.bon, n: 'Wegenbelasting', d: '', v: 30 }, { ic: IC.tang, n: 'Onderhoud en apk', d: '', v: 70 }, { ic: IC.parkeer, n: 'Banden, parkeren, wassen', d: '', v: 30 }],
       t: '± € 400 per maand', v: 'Dat weet jij nu. De meeste mensen niet.', l: 'De benzine is maar een kwart. De rest zie je niet bij de pomp. Het hoort er wel bij.', src: 'Totaal: Nibud, € 340 tot € 675 per maand. De verdeling is een schatting.' },
     { q: 'Wonen is meer dan huur.', e: 'Wat komt er nog bij?', s: 'Tik de vakjes open. Voor één persoon, per maand.',
-      items: [{ ic: '⚡', n: 'Energie en water', d: '', v: 190 }, { ic: '🩺', n: 'Zorgverzekering', d: 'premie en eigen risico', v: 190 }, { ic: '📶', n: 'Internet en telefoon', d: '', v: 80 }, { ic: '🏛️', n: 'Gemeente en waterschap', d: 'afval, riool, water', v: 70 }, { ic: '🛡️', n: 'Verzekeringen', d: 'aansprakelijkheid en inboedel', v: 30 }],
+      items: [{ ic: IC.bliksem, n: 'Energie en water', d: '', v: 190 }, { ic: IC.zorg, n: 'Zorgverzekering', d: 'premie en eigen risico', v: 190 }, { ic: IC.signaal, n: 'Internet en telefoon', d: '', v: 80 }, { ic: IC.gemeente, n: 'Gemeente en waterschap', d: 'afval, riool, water', v: 70 }, { ic: IC.schild, n: 'Verzekeringen', d: 'aansprakelijkheid en inboedel', v: 30 }],
       t: '± € 560 per maand', v: 'Dit heten vaste lasten. Nu ken je ze allemaal.', l: 'Ze komen elke maand terug, wat je ook doet. Onthouden hoeft niet: ze staan straks vanzelf op je prijskaartje.', src: 'Richtbedragen op basis van Nibud-cijfers, 2026.' }
   ];
 
@@ -803,9 +849,9 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   function nslider(k, lab, sub) { return '<div class="sl"><div class="hd"><span>' + lab + '</span><b id="' + k + '-v">' + eur(S[k]) + '</b></div><input type="range" id="' + k + '" min="0" max="1000" step="1" value="' + valToPos(S[k], MX[k]) + '" aria-label="' + esc(lab) + '" aria-valuetext="' + eur(S[k]) + '">' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div>'; }
   function bindN(k, cb) { var el = $(k); fill(el); el._val = S[k]; el.addEventListener('input', function () { fill(el); S[k] = el._exact != null ? el._exact : posToVal(+el.value, MX[k]); el._exact = null; el._val = S[k]; $(k + '-v').textContent = eur(S[k]); el.setAttribute('aria-valuetext', eur(S[k])); cb(); }); }
   function stopsOf(Rm) {
-    var stops = [{ ic: '📍', big: String(S.age), sub: 'nu' }], miss = [];
+    var stops = [{ ic: IC.pin, big: String(S.age), sub: 'nu' }], miss = [];
     goalList().forEach(function (x) { var got = isGot(x.g.id), h = Rm.hits.filter(function (y) { return y.g.id === x.g.id; })[0]; if (!h && !got) miss.push(x.g); stops.push({ ic: x.g.ic, big: h && !got ? String(Math.floor(h.a)) : '', sub: x.g.k, off: !h && !got, got: got, id: x.g.id }); });
-    stops.push({ ic: '🏝️', big: Rm.free ? String(Rm.free) : '', sub: 'stoppen', end: 1, off: !Rm.free, id: 'free' });
+    stops.push({ ic: IC.eiland, big: Rm.free ? String(Rm.free) : '', sub: 'stoppen', end: 1, off: !Rm.free, id: 'free' });
     return { stops: stops, miss: miss };
   }
   function stripHtml(stops, prev) {
@@ -825,7 +871,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     var W = 'M22 99 C 50 99, 60 84, 61 66 S 66 30, 86 17';
     scr('<div class="scene" aria-hidden="true"><svg class="cpath" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="' + W + '"/><path d="' + W + '"/></svg>' +
       '<img class="held" src="held.webp" alt="" width="420" height="720">' +
-      '<div class="cps"><span style="left:51.6%;top:89.2%">' + PASJE + '</span><span style="left:60.7%;top:69.7%">✈️</span><span style="left:64.8%;top:43.7%">🔑</span><span style="left:73.4%;top:28.1%">🏡</span><span style="left:86%;top:17%">🏝️</span></div></div>' +
+      '<div class="cps"><span style="left:51.6%;top:89.2%">' + PASJE + '</span><span style="left:60.7%;top:69.7%">' + IC.vliegtuig + '</span><span style="left:64.8%;top:43.7%">' + IC.sleutel + '</span><span style="left:73.4%;top:28.1%">' + IC.huis + '</span><span style="left:86%;top:17%">' + IC.eiland + '</span></div></div>' +
       '<h1>Wat kost het leven dat <em>jij</em> wilt?</h1>' +
       '<p class="lead">In een paar minuten zie je wanneer je rijbewijs, reis of eigen plek haalbaar is.</p>', 'cover');
     setFoot('<button class="btn" id="n">Laat zien</button><button type="button" class="codelink" id="cd">Ik heb een code</button>');
@@ -841,7 +887,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     $('n').onclick = function () { go('where'); };
   };
   R.where = function () {
-    var W = [{ id: 'studie', ic: '🎓', n: 'Ik zit op school of studeer', s: 'Mbo, hbo, uni of middelbare school' }, { id: 'start', ic: '💼', n: 'Ik werk net', s: 'Eerste echte baan, of werken en leren' }, { id: 'tussen', ic: '🧭', n: 'Ik zit ertussenin', s: 'Tussenjaar, zoekend, even geen school of vast werk' }, { id: 'ken', ic: '📊', n: 'Ik werk al een tijd', s: 'En ik ken mijn cijfers' }];
+    var W = [{ id: 'studie', ic: IC.hoed, n: 'Ik zit op school of studeer', s: 'Mbo, hbo, uni of middelbare school' }, { id: 'start', ic: IC.tas, n: 'Ik werk net', s: 'Eerste echte baan, of werken en leren' }, { id: 'tussen', ic: IC.kompas, n: 'Ik zit ertussenin', s: 'Tussenjaar, zoekend, even geen school of vast werk' }, { id: 'ken', ic: IC.staven, n: 'Ik werk al een tijd', s: 'En ik ken mijn cijfers' }];
     function gl() { return S.where === 'tussen' ? 'Vast werk vanaf ongeveer' : 'Klaar met school of studie op'; }
     var el = scr('<p class="kick">Even kennismaken</p><h2>Waar sta je nu?</h2><div class="opts" id="w">' + W.map(function (o) { return optHtml(o, S.where === o.id); }).join('') + '</div>' +
       '<div style="height:12px"></div><div class="step"><span class="lab">Hoe oud ben je?</span><div class="ctl"><button type="button" data-d="-1" aria-label="Jonger">−</button><b id="age">' + S.age + '</b><button type="button" data-d="1" aria-label="Ouder">+</button></div></div>' +
@@ -1058,7 +1104,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     s += '<path class="mid" d="' + pth(mid, 'v') + '"/>';
     [30, 40, 50, 60, 70].forEach(function (a) { if (a > a0 + 3 && a < a1 - 2) s += '<text x="' + x(a).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + a + '</text>'; });
     s += '<text x="' + L + '" y="' + (H - 8) + '">' + a0 + ' jaar</text>';
-    if (fr) { var pv = mid.filter(function (p) { return p.a === fr; })[0].v; s += '<circle class="dot" cx="' + x(fr).toFixed(1) + '" cy="' + y(pv).toFixed(1) + '" r="5.5"/><text class="em" text-anchor="middle" x="' + x(fr).toFixed(1) + '" y="' + (y(pv) - 12).toFixed(1) + '">🏝️</text>'; }
+    if (fr) { var pv = mid.filter(function (p) { return p.a === fr; })[0].v; s += '<circle class="dot" cx="' + x(fr).toFixed(1) + '" cy="' + y(pv).toFixed(1) + '" r="5.5"/>' + IC.eiland.replace('<svg class="ico"', '<svg x="' + (x(fr) - 10).toFixed(1) + '" y="' + (y(pv) - 28).toFixed(1) + '" width="20" height="20"') + ''; }
     return s + '</svg>';
   }
   function solve(target) {
@@ -1136,7 +1182,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   function shareText() {
     var A = life(), Rm = route(REF.rMid), F = firstStep(Rm);
     return 'Mijn route van Knopenteller\n' + 'Het leven dat ik wil kost ± ' + eur(A.tot) + ' per maand (± ' + eur(A.bruto) + ' bruto per jaar).\n' +
-      Rm.hits.map(function (h) { return (h.g.em || h.g.ic) + ' ' + h.g.n + ': op mijn ' + ord(Math.floor(h.a)) + '\n'; }).join('') +
+      Rm.hits.map(function (h) { return (h.g.em || '•') + ' ' + h.g.n + ': op mijn ' + ord(Math.floor(h.a)) + '\n'; }).join('') +
       (Rm.free ? '🏝️ Stoppen wanneer ik wil: op mijn ' + ord(Rm.free) + '\n' : '') + (F.txt ? 'Eerste stap: ' + F.txt + '.\n' : '') + 'Wat kost jouw leven? ' + (/github\.io$|^test\./.test(location.hostname) ? location.host + location.pathname.replace(/\/$/, '') : 'knopentellen.nl');
   }
   R.end = function () {
@@ -1295,7 +1341,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       var tail = homeAdj ? '<div class="adj"><div class="hd2"><span>Hoeveel staat er nu?</span><b id="adj-v">' + eur(rN(pot, 50)) + '</b></div><input type="range" id="adj" min="0" max="' + maxAdj + '" step="50" value="' + Math.min(maxAdj, rN(pot, 50)) + '" aria-label="Hoeveel staat er nu?"><button type="button" class="btn ghost" id="adj-ok" style="margin-top:12px">Klaar</button></div>'
         : schH + (P.months > 0 ? '<p class="nt">' + est + '</p>' : '');
       var run = c ? '<div class="run"><div class="hd"><i aria-hidden="true">' + c.g.ic + '</i><div><b>' + c.g.n + '</b><small>' + (left && left < 12 ? 'nog ' + mnd(left) : ageOf(c) + (left ? ' · nog ' + mnd(left) : '')) + '</small></div><b id="rp">' + pct + '%</b></div><div class="bar"><u id="rb" style="width:' + pct + '%"></u></div><div class="am"><span><b id="rh">' + eur(P.have) + '</b> van ' + eur(c.cost) + '</span>' + (homeAdj ? '' : chk) + '</div>' + tail + '</div>'
-        : '<div class="run"><div class="hd"><i aria-hidden="true">🏝️</i><div><b>Alles gaat nu naar later</b><small>' + (Rm.free ? 'stoppen op je ' + ord(Rm.free) : 'stoppen is nog niet rond') + '</small></div></div><div class="am" style="margin-top:14px"><span><b id="rh">' + eur(P.later) + '</b> voor later</span>' + (homeAdj ? '' : chk) + '</div>' + tail + '</div>';
+        : '<div class="run"><div class="hd"><i aria-hidden="true">' + IC.eiland + '</i><div><b>Alles gaat nu naar later</b><small>' + (Rm.free ? 'stoppen op je ' + ord(Rm.free) : 'stoppen is nog niet rond') + '</small></div></div><div class="am" style="margin-top:14px"><span><b id="rh">' + eur(P.later) + '</b> voor later</span>' + (homeAdj ? '' : chk) + '</div>' + tail + '</div>';
       var hasG = goalList().length > 0;
       html = '<p class="kick">' + (c ? (gotN ? 'Je volgende doel loopt' : 'Je eerste doel loopt') : (hasG ? 'Je doelen zijn binnen' : 'Je eerste stap loopt')) + '</p><h2>' + (c ? (HOMEH[c.g.id] || HOMEH.vrij) : (hasG ? 'Je doelen zijn <em>binnen.</em>' : 'Je geld voor later <em>groeit.</em>')) + '</h2><div class="end">' + strip + run + '</div>' + links;
     }
