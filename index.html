@@ -427,6 +427,59 @@ svg.ico { display: block; flex: none; width: 1.3em; height: 1.3em; }
 .stop .b svg.ico, .cps span svg.ico { width: 30px; height: 30px; }
 .cps span:last-child svg.ico { width: 36px; height: 36px; }
 .run .hd i svg.ico { width: 29px; height: 29px; }
+/* rust (Paul, 27 dec): lucht tussen de blokken, uitklapvakken en onthullen bij scrollen */
+.rvon .rv { opacity: 0; transform: translateY(20px); }
+.rvon .rv.in { opacity: 1; transform: none; transition: opacity .55s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.calm { display: grid; gap: 26px; margin-top: 28px; }
+.calm > * { margin-top: 0 !important; min-width: 0; }
+.calm .kick { margin: 0 0 12px; }
+.dds { display: grid; gap: 8px; }
+.dds .kick { margin-bottom: 4px; }
+.dd { border-radius: 18px; background: var(--card); }
+:root[data-theme="light"] .dd { box-shadow: 0 6px 18px rgba(14,20,51,.07); }
+.dd-h { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 16px; min-height: 62px; text-align: left; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; border-radius: 18px; }
+.dd-h span { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.dd-h b { font: 700 15.5px/1.25 var(--fb); color: var(--ink); }
+.dd-h small { font-size: 13.5px; line-height: 1.3; color: var(--mut); }
+.dd-h svg { flex: none; width: 20px; height: 20px; color: var(--mint); transition: transform .3s ease; }
+.dd.open .dd-h svg { transform: rotate(180deg); }
+.dd-b { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2,.7,.2,1); }
+.dd.open .dd-b { grid-template-rows: 1fr; }
+.dd-b > div { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s .4s; }
+.dd.open .dd-b > div { visibility: visible; transition-delay: 0s; }
+.dd-i { padding: 2px 16px 16px; }
+.dd-i p { margin: 0; font-size: 14.5px; color: var(--ink2); }
+.dd .lad i, .dd .tax i { transform: scaleX(0); transform-origin: left center; transition: transform .7s cubic-bezier(.2,.7,.2,1) .1s; }
+.dd.open .lad i, .dd.open .tax i { transform: none; }
+.dd.open .lad > div:nth-child(2) i { transition-delay: .18s; } .dd.open .lad > div:nth-child(3) i { transition-delay: .26s; }
+.dd.open .lad > div:nth-child(4) i { transition-delay: .34s; } .dd.open .lad > div:nth-child(5) i { transition-delay: .42s; }
+.dd.open .tax .b { transition-delay: .55s; }
+/* later: de uitleg als beeld */
+.mean .mh { margin: 2px 0 16px; font: 600 17px/1.35 var(--fb); color: var(--ink); }
+.mean .mh b { color: var(--gold); } .mean .mh b.m { color: var(--mint); }
+.mbar { display: flex; gap: 3px; height: 24px; border-radius: 12px; overflow: hidden; }
+.mbar i { display: block; min-width: 4px; transform-origin: left center; }
+.mbar .a, .mleg .a i, .tl .a { background: var(--mint); }
+.mbar .p, .mleg .p i { background: color-mix(in srgb, var(--mint) 50%, var(--card2)); }
+.mbar .z, .mleg .z i, .tl .z { background: var(--gold); }
+.rvon .rv .mbar i { transform: scaleX(0); }
+.rvon .rv.in .mbar i { transform: none; transition: transform .55s cubic-bezier(.2,.7,.2,1) .25s; }
+.rvon .rv.in .mbar .p { transition-delay: .6s; } .rvon .rv.in .mbar .z { transition-delay: .9s; }
+.mleg { display: grid; gap: 10px; margin-top: 16px; }
+.mleg > div { display: grid; grid-template-columns: 12px 1fr auto; gap: 10px; align-items: center; font-size: 14.5px; color: var(--ink2); }
+.mleg i { display: block; width: 12px; height: 12px; border-radius: 4px; }
+.mleg b { font: 700 14.5px/1.1 var(--fm); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mleg .z span { color: var(--ink); font-weight: 700; } .mleg .z b { color: var(--gold); font-size: 17px; }
+.tl, .tl-x { display: grid; grid-template-columns: 2fr 3fr; gap: 4px; }
+.tl { height: 104px; margin-top: 8px; }
+.tl-c { display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; min-width: 0; }
+.tl .blk { display: flex; align-items: center; justify-content: center; border-radius: 10px; transform-origin: center bottom; min-height: 6px; }
+.tl .blk span { font: 700 12.5px/1.1 var(--fb); color: var(--bg); letter-spacing: .02em; }
+.rvon .rv .tl .blk { transform: scaleY(0); }
+.rvon .rv.in .tl .blk { transform: none; transition: transform .6s cubic-bezier(.2,.7,.2,1) .25s; }
+.rvon .rv.in .tl .tl-c:last-child .a { transition-delay: .7s; } .rvon .rv.in .tl .tl-c:last-child .z { transition-delay: 1.05s; }
+.tl-x { margin: 7px 0 14px; font-size: 12.5px; color: var(--mut); }
+.tl-x span { text-align: center; }
 .foot .duo { display: flex; gap: 8px; }
 .foot .duo .btn { flex: 1; min-width: 0; padding-left: 8px; padding-right: 8px; }
 /* ===== rust tijdens het schuiven (Paul, 27 dec): niets verspringt van hoogte terwijl je een knop vasthoudt ===== */
@@ -802,7 +855,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     document.querySelector('.top').classList.toggle('home', cur === 'cover' || home0);
     $('inst').classList.toggle('pulse', cur === 'cover' || cur === 'end');
   }
-  function go(id, back) {
+  function go(id, back) { ddOpen = {};
     homeAdj = null;
     if (!back) hist.push({ id: cur, qi: S.qi, ls: S.lifeStep });
     cur = id; render(back);
@@ -1021,12 +1074,49 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     if (h) tryIt('home', h.id, h.n); if (m) tryIt('move', m.id, m.n); if (f) tryIt('fun', f.id, f.n);
     return out.sort(function (a, b) { return a.d - b.d; }).slice(0, 3);
   }
+  /* rust (Paul, 27 dec): uitleg zit in uitklapvakken en wat onder de vouw staat komt pas in beeld als je erbij bent */
+  var ddOpen = {}, rvIO = null;
+  function dd(k, title, sub, body) {
+    var on = !!ddOpen[k];
+    return '<div class="dd' + (on ? ' open' : '') + '" data-k="' + k + '"><button type="button" class="dd-h" aria-expanded="' + on + '" aria-controls="dd-' + k + '"><span><b>' + title + '</b><small>' + sub + '</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-b" id="dd-' + k + '"><div><div class="dd-i">' + body + '</div></div></div></div>';
+  }
+  function bindDd(root) {
+    [].forEach.call(root.querySelectorAll('.dd-h'), function (b) {
+      b.onclick = function () {
+        var d = b.parentNode, on = !d.classList.contains('open'); d.classList.toggle('open', on); b.setAttribute('aria-expanded', on); ddOpen[d.dataset.k] = on;
+        if (on) setTimeout(function () { if (d.isConnected && d.scrollIntoView) d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 400);
+      };
+    });
+  }
+  function countUp(e, still) {
+    if (still || !window.requestAnimationFrame) return;
+    [].forEach.call(e.querySelectorAll('[data-n]'), function (b) {
+      var n = +b.dataset.n, t0 = 0; b.textContent = eur(0);
+      setTimeout(function () { requestAnimationFrame(function st(t) { if (!t0) t0 = t; var q = Math.min(1, (t - t0) / 800), z = 1 - Math.pow(1 - q, 3); b.textContent = eur(q < 1 ? r10(n * z) : n); if (q < 1 && b.isConnected) requestAnimationFrame(st); }); }, +b.dataset.dl || 0);
+    });
+  }
+  function reveal(root) {
+    var sc = stage.firstChild, list = (root || sc).querySelectorAll('.rv:not(.in)'); if (!list.length) return;
+    function show(e) { if (e.classList.contains('in')) return; e.classList.add('in'); countUp(e); }
+    if (!RVON) { [].forEach.call(list, function (e) { e.classList.add('in'); }); return; }
+    if (!rvIO || rvIO.root !== sc) {
+      if (rvIO) rvIO.disconnect();
+      rvIO = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { rvIO.unobserve(x.target); show(x.target); } }); }, { root: sc, rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      var all = function () { [].forEach.call(sc.querySelectorAll('.rv:not(.in)'), show); };
+      sc.addEventListener('scroll', function () { if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 8) all(); }, { passive: true });
+      setTimeout(function () { if (sc.isConnected && sc.scrollHeight <= sc.clientHeight + 8) all(); }, 500);
+    }
+    [].forEach.call(list, function (e) { rvIO.observe(e); });
+  }
+  var RVON = 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (RVON) document.documentElement.classList.add('rvon');
   function ladder(A) {
     var rows = [['Minimumloon, voltijds', REF.wml], ['Startsalaris hbo, gemiddeld', REF.hbo], ['Modaal: wat de meeste mensen verdienen', REF.modaal], ['Twee keer modaal', 2 * REF.modaal], [A.sh < 1 ? 'Jouw deel van dit leven' : 'Dit leven', A.bruto, 1]];
     rows.sort(function (a, b) { return a[1] - b[1] || (a[2] ? -1 : 1); });
     var mx = Math.max(110000, A.bruto);
     var txt = A.bruto <= REF.wml ? 'Dit leven past bij een voltijdbaan rond het minimumloon.' : (A.bruto <= REF.hbo * 1.03 ? 'Dit zit rond een startsalaris. Dichterbij dan je misschien dacht.' : (A.bruto <= REF.modaal * 1.05 ? 'Dit zit rond modaal. Daar kom je meestal in een paar jaar werken.' : (A.bruto <= 2 * REF.modaal ? 'Dit is meer dan modaal. Daar groei je in jaren naartoe, of je doet het samen.' : 'Dit is meer dan twee keer modaal. Dat begint niemand mee: het is iets om naartoe te groeien, of je kiest anders.')));
-    return '<div class="card" style="margin-top:10px"><h3>Waar zit dat?</h3><div class="lad">' + rows.map(function (r) { return '<div' + (r[2] ? ' class="me"' : '') + '><span>' + r[0] + '</span><b>' + eur(r[1]) + '</b><i style="width:' + Math.max(4, r[1] / mx * 100).toFixed(0) + '%"></i></div>'; }).join('') + '</div><p>' + txt + '</p><p class="src">' + T('bruto', 'Bruto') + ' per jaar, met vakantiegeld. Rijksoverheid, hbo-monitor en CPB.</p></div>';
+    var short = A.bruto <= REF.wml ? 'Rond het minimumloon' : (A.bruto <= REF.hbo * 1.03 ? 'Rond een startsalaris' : (A.bruto <= REF.modaal * 1.05 ? 'Rond modaal' : (A.bruto <= 2 * REF.modaal ? 'Meer dan modaal' : 'Meer dan twee keer modaal')));
+    return dd('lad', 'Waar zit dat?', short, '<div class="lad">' + rows.map(function (r) { return '<div' + (r[2] ? ' class="me"' : '') + '><span>' + r[0] + '</span><b>' + eur(r[1]) + '</b><i style="width:' + Math.max(4, r[1] / mx * 100).toFixed(0) + '%"></i></div>'; }).join('') + '</div><p>' + txt + '</p><p class="src">' + T('bruto', 'Bruto') + ' per jaar, met vakantiegeld. Rijksoverheid, hbo-monitor en CPB.</p>');
   }
   R.bon = function () {
     var A = life(), net = A.tot * 12, taxp = Math.max(0, Math.min(60, (A.bruto - net) / A.bruto * 100));
@@ -1037,10 +1127,11 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     else msg = 'Jij had ' + eur(g) + ' in je hoofd. <b>Daar zit je vlakbij.</b> Goed gevoel voor geld.';
     var T = tweaks(A);
     var el = scr('<p class="kick">Je prijskaartje</p><h2>Dit kost <em>jouw</em> leven.</h2>' + bonHtml(A) +
-      '<div class="cmp"><div><span>Netto per maand</span><b>' + eur(A.tot) + '</b></div><div class="hi"><span>Bruto per jaar</span><b>± ' + eur(A.bruto) + '</b></div></div>' +
-      '<div class="ins">' + msg + '</div>' + ladder(A) +
-      (T.length || S.undo ? '<p class="kick" style="margin-top:16px">Wat scheelt het meest?</p><div class="tw" id="tw">' + T.map(function (t, i) { return '<button type="button" data-i="' + i + '">' + t.lab + '<b>' + eur(t.d) + '</b></button>'; }).join('') + (S.undo ? '<button type="button" data-u="1">↩ Zet terug</button>' : '') + '</div>' : '') +
-      '<div class="card" style="margin-top:14px"><h3>Waarom bruto meer is</h3><div class="tax"><i class="n" style="width:' + (100 - taxp).toFixed(0) + '%"></i><i class="b" style="width:' + taxp.toFixed(0) + '%"></i></div><div class="leg"><span style="--c:var(--mint)">voor jou</span><span style="--c:var(--coral)">belasting en premies ± ' + taxp.toFixed(0) + '%</span></div><p style="margin-top:8px">Van elke euro die je baas betaalt, gaat eerst een deel naar belasting. Wat overblijft is <b>netto</b>: dat komt op je rekening.</p></div>');
+      '<div class="calm"><div class="cmp rv"><div><span>Netto per maand</span><b>' + eur(A.tot) + '</b></div><div class="hi"><span>Bruto per jaar</span><b>± ' + eur(A.bruto) + '</b></div></div>' +
+      '<div class="ins rv">' + msg + '</div>' +
+      (T.length || S.undo ? '<div class="rv"><p class="kick">Wat scheelt het meest?</p><div class="tw" id="tw">' + T.map(function (t, i) { return '<button type="button" data-i="' + i + '">' + t.lab + '<b>' + eur(t.d) + '</b></button>'; }).join('') + (S.undo ? '<button type="button" data-u="1">↩ Zet terug</button>' : '') + '</div></div>' : '') +
+      '<div class="dds rv"><p class="kick">Meer weten</p>' + ladder(A) + dd('tax', 'Waarom bruto meer is', '± ' + taxp.toFixed(0) + '% gaat naar belasting en premies', '<div class="tax"><i class="n" style="width:' + (100 - taxp).toFixed(0) + '%"></i><i class="b" style="width:' + taxp.toFixed(0) + '%"></i></div><div class="leg"><span style="--c:var(--mint)">voor jou</span><span style="--c:var(--coral)">belasting en premies ± ' + taxp.toFixed(0) + '%</span></div><p style="margin-top:8px">Van elke euro die je baas betaalt, gaat eerst een deel naar belasting. Wat overblijft is <b>netto</b>: dat komt op je rekening.</p>') + '</div></div>');
+    bindDd(el); reveal(el);
     setFoot('<button class="btn" id="n">En wat wil je eerst?</button><button class="btn ghost" id="e">Pas mijn leven aan</button>');
     var tw = el.querySelector('#tw');
     if (tw) tw.onclick = function (e) {
@@ -1077,14 +1168,23 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       h += '<div class="ln min' + (S.aow ? '' : ' x') + '" style="animation-delay:' + (d += 90) + 'ms"><span>' + T('aow', 'AOW') + ' van de staat<small>' + (S.aow ? (X.A.sh < 1 ? 'jouw deel als je samenwoont' : 'als je alleen woont') : 'jij rekent zonder') + '</small></span><b>− ' + eur(S.aow ? X.aow : (X.A.sh < 1 ? REF.aowPair : REF.aowAlone)) + '</b></div>';
       h += '<div class="ln min" style="animation-delay:' + (d += 90) + 'ms"><span>' + T('pensioen', 'Pensioen') + ' via je werk<small>' + (S.work === 'zzp' ? 'als eigen baas regel je dit zelf' : 'bouwt je baas voor je op, bij het salaris van dit leven') + '</small></span><b>− ' + eur(X.pen) + '</b></div>';
       h += '<div class="sep"></div><div class="tot self"><span>Zelf regelen</span><b>' + eur(X.gap) + '</b></div><div class="rng">per maand, vanaf je ' + ord(REF.aowAge) + '</div></div></div>';
-      h += '<div class="card" style="margin-top:14px"><h3>Wat dit betekent</h3><p>' + (X.gap < 20 ? 'Vanaf je ' + ord(REF.aowAge) + ' dekken AOW en pensioen dit leven. <b>Daar hoef je zelf niets voor te doen</b>, behalve werken.' : (X.gap > X.tot * 0.6 ? 'Vanaf je ' + ord(REF.aowAge) + ' regel je het grootste deel zelf: <b>' + eur(X.gap) + ' per maand</b>.' : 'Vanaf je ' + ord(REF.aowAge) + ' komt het grootste deel vanzelf. Alleen die <b>' + eur(X.gap) + ' per maand</b> regel je zelf.')) + ' Wil je <b>eerder</b> stoppen? Dan betaal je de jaren tot je AOW helemaal zelf. Hoe dat uitpakt zie je op je route.</p></div>';
+      var self = X.gap < 20 ? 0 : X.gap, aw = S.aow ? X.aow : 0, auto = aw + X.pen, sum = Math.max(1, auto + self), ps = Math.round(self / sum * 100);
+      var head = X.gap < 20 ? 'Vanaf je ' + ord(REF.aowAge) + ' dekken AOW en pensioen dit leven. <b class="m">Daar hoef je zelf niets voor te doen</b>, behalve werken.' : (X.gap > X.tot * 0.6 ? 'Vanaf je ' + ord(REF.aowAge) + ' regel je <b>het grootste deel zelf</b>.' : 'Vanaf je ' + ord(REF.aowAge) + ' komt <b class="m">het grootste deel vanzelf</b>. De rest regel je zelf.');
+      h += '<div class="card mean rv" style="margin-top:26px"><h3>Wat dit betekent</h3><p class="mh">' + head + '</p>' +
+        '<div class="mbar" role="img" aria-label="Verdeling van wat je per maand nodig hebt">' + (aw ? '<i class="a" style="flex:' + aw + '"></i>' : '') + (X.pen ? '<i class="p" style="flex:' + X.pen + '"></i>' : '') + (self ? '<i class="z" style="flex:' + self + '"></i>' : '') + '</div>' +
+        '<div class="mleg"><div class="a"><i></i><span>AOW van de staat</span><b>' + eur(aw) + '</b></div><div class="p"><i></i><span>Pensioen via je werk</span><b>' + eur(X.pen) + '</b></div><div class="z"><i></i><span>Zelf regelen</span><b data-n="' + self + '" data-dl="900">' + eur(self) + '</b></div></div></div>';
+      h += '<div class="card mean rv" style="margin-top:14px"><h3>Wil je eerder stoppen?</h3>' +
+        '<div class="tl" aria-hidden="true"><div class="tl-c"><div class="blk z" style="height:100%"><span>alles zelf</span></div></div><div class="tl-c">' + (ps ? '<div class="blk z" style="height:' + ps + '%">' + (ps >= 26 ? '<span>zelf</span>' : '') + '</div>' : '') + (ps < 100 ? '<div class="blk a" style="height:' + (100 - ps) + '%">' + (100 - ps >= 26 ? '<span>komt vanzelf</span>' : '') + '</div>' : '') + '</div></div>' +
+        '<div class="tl-x" aria-hidden="true"><span>tot je ' + ord(REF.aowAge) + '</span><span>vanaf je ' + ord(REF.aowAge) + '</span></div>' +
+        '<p>De jaren tot je AOW betaal je <b>helemaal zelf</b>. Hoe dat uitpakt zie je op je route.</p></div>';
       return h;
     }
     var el = scr('<p class="kick">Stap 5 · het laatste punt</p><h2>En ooit: stoppen wanneer <em>jij</em> wilt.</h2><p class="lead">Als je stopt met werken heb je minder nodig. Je krijgt dan ook elke maand geld: AOW van de staat en pensioen via je werk.</p>' +
       '<div id="lb">' + html() + '</div>' +
       '<p class="small" style="margin-top:14px">Denk je dat de AOW er dan niet meer is? <button type="button" class="link" id="aow">' + (S.aow ? 'Reken zonder AOW' : 'Reken weer met AOW') + '</button></p>');
+    reveal(el);
     setFoot('<button class="btn" id="n">Laat mijn route zien</button>');
-    $('aow').onclick = function () { S.aow = S.aow ? 0 : 1; this.textContent = S.aow ? 'Reken zonder AOW' : 'Reken weer met AOW'; $('lb').innerHTML = html(); save(); };
+    $('aow').onclick = function () { S.aow = S.aow ? 0 : 1; this.textContent = S.aow ? 'Reken zonder AOW' : 'Reken weer met AOW'; $('lb').innerHTML = html(); reveal($('lb')); save(); };
     $('n').onclick = function () { go('path'); };
   };
   /* grafiek: je geld voor later tegen wat je nodig hebt om te stoppen */
