@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0A0E1A">
+<title>Knopenteller testversie 13 onderkant</title>
+<style>
+/* Knopenteller · onderkant (jongeren) · testversie 13 · conceptversie, alleen Nederland.
+   Eén bewuste look: nacht, met je route en je doelen als punten daarop. Geen licht thema. */
+@font-face { font-family: "Bric"; src: url("fonts/bricolage-grotesque-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Bric"; src: url("fonts/bricolage-grotesque-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "InterK"; src: url("fonts/inter-400.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "InterK"; src: url("fonts/inter-600.woff") format("woff"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "InterK"; src: url("fonts/inter-700.woff") format("woff"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "MonoK"; src: url("fonts/space-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "MonoK"; src: url("fonts/space-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --bg: #0A0E1A; --bg2: #121830; --card: #161D36; --card2: #1E2747; --line: #2A3560;
+  --ink: #F4F1E8; --ink2: #C9CEDF; --mut: #8C95B5;
+  --mint: #7FF0C3; --mint-d: #0D3B2C; --coral: #FF7A59; --gold: #FFD46B; --paper: #FBF7EC; --paper-ink: #1B1B1F; --paper-mut: #6C6A66;
+  --fd: "Bric", "InterK", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fb: "InterK", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fm: "MonoK", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.45 var(--fb); overflow: hidden; }
+i { font-style: normal; }
+a.btn { text-decoration: none; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 8px; }
+[hidden] { display: none !important; }
+
+/* de lucht: sterren, horizon en gloed, achter alles */
+.sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  background: radial-gradient(120% 70% at 50% 108%, #24306A 0%, #131A3A 38%, var(--bg) 72%); }
+.sky i { position: absolute; border-radius: 50%; background: #fff; opacity: .7; animation: tw 4s ease-in-out infinite; }
+.sky .glow { position: absolute; left: 50%; bottom: -34vh; width: 150vw; height: 60vh; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(127,240,195,.20), rgba(127,240,195,0)); }
+@keyframes tw { 0%, 100% { opacity: .25; } 50% { opacity: .9; } }
+
+.app { position: relative; z-index: 1; height: 100dvh; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+.top { flex: none; display: flex; align-items: center; gap: 10px; height: 52px; }
+.top .back { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.06); }
+.top .back svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.top .back[disabled] { opacity: 0; pointer-events: none; }
+.segs { flex: 1; display: flex; gap: 4px; }
+.segs i { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.14); overflow: hidden; }
+.segs i.done { background: var(--mint); }
+.segs i.cur { background: linear-gradient(90deg, var(--mint) 55%, rgba(255,255,255,.14) 55%); }
+.tag { font: 700 10.5px/1 var(--fb); letter-spacing: .12em; text-transform: uppercase; color: var(--mut); white-space: nowrap; }
+
+.stage { flex: 1 1 auto; min-height: 0; position: relative; }
+.scr { position: absolute; inset: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: 6px 0 14px; scrollbar-width: none;
+  animation: in .42s cubic-bezier(.2,.8,.2,1) both; }
+.scr::-webkit-scrollbar { display: none; }
+.scr > * { flex-shrink: 0; }
+.scr.back { animation-name: inb; }
+@keyframes in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes inb { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
+.foot { flex: none; padding: 10px 0 14px; display: flex; flex-direction: column; gap: 8px; }
+
+.kick { font: 700 12px/1.2 var(--fb); letter-spacing: .14em; text-transform: uppercase; color: var(--mint); margin: 6px 0 10px; }
+h1 { font: 800 clamp(34px, 10.2vw, 46px)/1.02 var(--fd); letter-spacing: -.02em; margin: 0 0 12px; text-wrap: balance; }
+h2 { font: 800 clamp(27px, 8vw, 34px)/1.06 var(--fd); letter-spacing: -.015em; margin: 0 0 10px; text-wrap: balance; }
+h1 em, h2 em { font-style: normal; color: var(--mint); }
+.lead { font-size: 17px; line-height: 1.45; color: var(--ink2); margin: 0 0 14px; max-width: 34ch; }
+.small { font-size: 13.5px; color: var(--mut); line-height: 1.45; margin: 0; }
+.spacer { flex: 1 1 auto; min-height: 10px; }
+
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 58px; padding: 14px 20px; border-radius: 18px;
+  background: var(--mint); color: #06231A; font: 800 18px/1.1 var(--fd); letter-spacing: -.005em; transition: transform .12s ease, opacity .2s; }
+.btn:active { transform: scale(.975); }
+.btn[disabled] { opacity: .35; pointer-events: none; }
+.btn.ghost { background: rgba(255,255,255,.07); color: var(--ink); font-weight: 700; min-height: 50px; font-size: 16px; }
+.btn.gold { background: var(--gold); color: #2A1E00; }
+.link { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+
+/* keuzes */
+.opts { display: grid; gap: 10px; }
+.opts.two { grid-template-columns: 1fr 1fr; }
+.opt { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px 16px; min-height: 64px; border-radius: 18px;
+  background: var(--card); border: 2px solid transparent; transition: transform .12s ease, border-color .15s, background .15s; }
+.opt:active { transform: scale(.98); }
+.opt .ic { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--card2); font-size: 22px; line-height: 1; }
+.opt b { display: block; font: 700 17px/1.2 var(--fd); }
+.opt span { display: block; font-size: 13.5px; color: var(--mut); line-height: 1.3; margin-top: 2px; }
+.opt .pr { margin-left: auto; flex: none; font: 700 14px/1 var(--fm); color: var(--ink2); white-space: nowrap; }
+.opt.on { border-color: var(--mint); background: #14263A; }
+.opt.on .pr { color: var(--mint); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 12px 16px; border-radius: 99px; background: var(--card); border: 2px solid transparent; font: 700 16px/1 var(--fd); min-height: 46px; }
+.chip.on { border-color: var(--mint); background: #14263A; color: var(--mint); }
+
+/* teller met min en plus */
+.step { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 18px; background: var(--card); }
+.step .lab { font-size: 15px; color: var(--ink2); }
+.step .ctl { display: flex; align-items: center; gap: 10px; }
+.step .ctl button { width: 44px; height: 44px; border-radius: 50%; background: var(--card2); font: 700 24px/1 var(--fd); }
+.step .ctl b { min-width: 2.2ch; text-align: center; font: 800 30px/1 var(--fd); font-variant-numeric: tabular-nums; }
+
+/* schuif */
+.sl { padding: 14px 16px 12px; border-radius: 18px; background: var(--card); }
+.sl .hd { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.sl .hd span { font-size: 15px; color: var(--ink2); }
+.sl .hd b { font: 800 26px/1 var(--fd); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sl .sub { font-size: 12.5px; color: var(--mut); margin-top: 6px; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; background: none; margin: 6px 0 0; }
+input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--mint) var(--p, 0%), rgba(255,255,255,.14) var(--p, 0%)); }
+input[type=range]::-moz-range-track { height: 8px; border-radius: 8px; background: rgba(255,255,255,.14); }
+input[type=range]::-moz-range-progress { height: 8px; border-radius: 8px; background: var(--mint); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -11px; border-radius: 50%; background: var(--ink); border: 6px solid var(--mint); box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--ink); border: 6px solid var(--mint); }
+
+.card { padding: 16px; border-radius: 20px; background: var(--card); }
+.card + .card, .sl + .sl, .sl + .card, .card + .sl, .step + .step, .step + .sl { margin-top: 10px; }
+.card h3 { margin: 0 0 6px; font: 700 12px/1.2 var(--fb); letter-spacing: .12em; text-transform: uppercase; color: var(--mint); }
+.card p { margin: 0; font-size: 15px; color: var(--ink2); }
+.card p b { color: var(--ink); }
+
+/* nu: de balk */
+.nowbar { display: flex; height: 44px; border-radius: 14px; overflow: hidden; background: var(--card2); margin: 12px 0 8px; }
+.nowbar i { display: flex; align-items: center; justify-content: center; min-width: 0; font: 700 12.5px/1 var(--fm); font-style: normal; color: #06231A; transition: flex-basis .35s cubic-bezier(.2,.8,.2,1); overflow: hidden; white-space: nowrap; }
+.nowbar .u { background: var(--coral); } .nowbar .o { background: var(--mint); }
+.rows { display: grid; gap: 6px; margin-top: 10px; }
+.row { display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: var(--ink2); }
+.row .t { flex: none; font: 700 10px/1 var(--fb); letter-spacing: .1em; padding: 5px 7px; border-radius: 6px; }
+.row .t.v { background: rgba(255,122,89,.18); color: var(--coral); } .row .t.k { background: rgba(127,240,195,.16); color: var(--mint); }
+.row b { white-space: nowrap; margin-left: auto; font: 700 14px/1 var(--fm); color: var(--ink); }
+
+/* raad eens */
+.guess { text-align: center; padding: 18px 16px; border-radius: 22px; background: var(--card); }
+.guess .big { font: 800 54px/1 var(--fd); letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin: 6px 0 2px; }
+.guess .per { font-size: 13.5px; color: var(--mut); }
+.reveal { margin-top: 12px; padding: 16px; border-radius: 20px; background: linear-gradient(160deg, #15324A, #132540); border: 1.5px solid rgba(127,240,195,.35); animation: pop .5s cubic-bezier(.2,1.3,.3,1) both; }
+@keyframes pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+.reveal .ans { font: 800 34px/1.05 var(--fd); color: var(--mint); }
+.reveal .verd { font: 700 14px/1.3 var(--fb); color: var(--gold); margin: 6px 0 8px; }
+.reveal p { margin: 0; font-size: 15px; color: var(--ink2); }
+.dots { display: flex; gap: 6px; justify-content: center; margin: 2px 0 12px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.2); } .dots i.on { background: var(--mint); }
+
+/* de bon */
+.bonwrap { position: relative; margin: 4px 6px 0; filter: drop-shadow(0 18px 30px rgba(0,0,0,.5)); }
+.bon { background: var(--paper); color: var(--paper-ink); font: 400 13.5px/1.5 var(--fm); padding: 18px 16px 22px; border-radius: 6px 6px 0 0;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, radial-gradient(circle at 8px 0, #000 7px, transparent 7.5px) bottom left / 16px 10px repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, radial-gradient(circle at 8px 0, #000 7px, transparent 7.5px) bottom left / 16px 10px repeat-x; }
+.bon .hd { text-align: center; padding-bottom: 10px; border-bottom: 1.5px dashed #B9B4A6; margin-bottom: 10px; }
+.bon .hd b { display: block; font: 800 20px/1.1 var(--fd); letter-spacing: -.01em; }
+.bon .hd span { font-size: 11.5px; color: var(--paper-mut); letter-spacing: .06em; text-transform: uppercase; }
+.bon .ln { display: flex; gap: 8px; align-items: baseline; animation: prt .3s ease both; }
+@keyframes prt { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.bon .ln span { flex: 1; min-width: 0; } .bon .ln b { font-weight: 700; white-space: nowrap; }
+.bon .ln.x span, .bon .ln.x b { text-decoration: line-through; color: #A9A498; }
+.bon .ln.min b { color: #0B7A52; }
+.bon .ln small { display: block; font-size: 11px; color: var(--paper-mut); line-height: 1.35; }
+.bon .grp { margin: 10px 0 2px; font: 700 11px/1 var(--fb); letter-spacing: .12em; text-transform: uppercase; color: var(--paper-mut); display: flex; justify-content: space-between; }
+.bon .sep { border-top: 1.5px dashed #B9B4A6; margin: 10px 0; }
+.bon .tot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.bon .tot span { font: 700 12px/1.2 var(--fb); letter-spacing: .08em; text-transform: uppercase; }
+.bon .tot b { font: 800 30px/1 var(--fd); letter-spacing: -.02em; }
+.bon .tot.self b { color: #A46A00; }
+.bon .rng { text-align: right; font-size: 11.5px; color: var(--paper-mut); }
+.bon .bar { font-size: 22px; letter-spacing: 2px; text-align: center; margin-top: 12px; color: #2a2a2a; overflow: hidden; white-space: nowrap; height: 26px; }
+.mini { position: sticky; bottom: 0; margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-radius: 16px; background: var(--paper); color: var(--paper-ink); font-family: var(--fm); }
+.mini span { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--paper-mut); }
+.mini b { font: 800 24px/1 var(--fd); }
+
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.cmp > div { padding: 14px; border-radius: 18px; background: var(--card); }
+.cmp span { display: block; font-size: 12px; color: var(--mut); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.cmp b { display: block; font: 800 25px/1.1 var(--fd); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.cmp .hi b { color: var(--mint); }
+.tax { display: flex; height: 16px; border-radius: 8px; overflow: hidden; margin: 10px 0 6px; background: var(--card2); }
+.tax i { display: block; } .tax .n { background: var(--mint); } .tax .b { background: var(--coral); }
+.leg { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--ink2); }
+.leg span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--c); }
+
+/* het pad */
+.path { position: relative; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #0C1330 0%, #17224E 70%, #22306A 100%); border: 1px solid var(--line); }
+.path svg { display: block; width: 100%; height: auto; }
+.path .band { fill: rgba(127,240,195,.14); }
+.path .mid { fill: none; stroke: var(--mint); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.path .sav { fill: none; stroke: #D8DDF2; stroke-width: 1.8; stroke-dasharray: 2 5; stroke-linecap: round; }
+.path .alt { fill: none; stroke: var(--gold); stroke-width: 2; stroke-dasharray: 6 5; stroke-linecap: round; }
+.path .need { stroke: rgba(255,212,107,.55); stroke-width: 1.2; stroke-dasharray: 3 5; }
+.path text { font: 600 10.5px var(--fb); fill: #B9C1E0; }
+.path text.st { font: 700 11px var(--fm); fill: var(--ink); }
+.path text.go { font: 700 11px var(--fb); fill: var(--gold); }
+.path .dot { fill: var(--ink); stroke: var(--mint); stroke-width: 3; }
+.path .star { fill: var(--gold); filter: drop-shadow(0 0 8px rgba(255,212,107,.9)); transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
+.path .star.hit { animation: hit 1s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+@keyframes hit { 0%, 100% { transform: scale(1.1) rotate(0deg); } 50% { transform: scale(1.45) rotate(18deg); } }
+.pin { position: sticky; top: -6px; z-index: 5; padding: 6px 0 10px; background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 88%, rgba(10,14,26,0) 100%); }
+.route { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 12px 2px 6px; }
+.route { margin: 8px 2px 6px !important; }
+.route b { font: 800 26px/1 var(--fd); color: var(--mint); } .route.hit b { color: var(--gold); }
+.route span { font-size: 14px; color: var(--ink2); text-align: right; }
+.prog { height: 10px; border-radius: 10px; background: rgba(255,255,255,.12); overflow: hidden; }
+.prog i { display: block; height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--mint), var(--gold)); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+.stn { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 8px; margin-top: 12px; }
+.stn div { padding: 10px 12px; border-radius: 14px; background: var(--card); }
+.stn span { display: block; font-size: 12px; color: var(--mut); } .stn b { display: block; font: 700 15.5px/1.2 var(--fm); margin-top: 3px; }
+.ins { margin-top: 10px; padding: 14px 16px; border-radius: 18px; background: rgba(255,212,107,.10); border: 1px solid rgba(255,212,107,.35); font-size: 15px; color: var(--ink); }
+.ins b { color: var(--gold); }
+.leg2 { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 2px 0; font-size: 12.5px; color: var(--mut); }
+.leg2 span { display: inline-flex; align-items: center; gap: 6px; }
+.leg2 i { display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--mint); } .leg2 i.s { border-top: 2px dotted #D8DDF2; } .leg2 i.b { height: 8px; border: 0; background: rgba(127,240,195,.25); border-radius: 2px; }
+
+/* eindkaart */
+.end { border-radius: 26px; padding: 20px 18px; background: linear-gradient(165deg, #1B2A5E 0%, #121A3C 60%, #0F1430 100%); border: 1px solid var(--line); position: relative; overflow: hidden; }
+.end .k { font: 700 11px/1 var(--fb); letter-spacing: .14em; text-transform: uppercase; color: var(--mint); }
+.end h3 { font: 800 27px/1.08 var(--fd); margin: 8px 0 14px; text-wrap: balance; }
+.end dl { margin: 0; display: grid; gap: 10px; }
+.end dt { font-size: 12px; color: var(--mut); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.end dd { margin: 2px 0 0; font: 700 17px/1.35 var(--fd); }
+.end dd small { display: block; font: 400 13.5px/1.4 var(--fb); color: var(--ink2); margin-top: 2px; }
+.end .first { margin-top: 14px; padding: 14px; border-radius: 16px; background: var(--mint); color: #06231A; }
+.end .first span { font: 700 11px/1 var(--fb); letter-spacing: .12em; text-transform: uppercase; }
+.end .first b { display: block; font: 800 22px/1.1 var(--fd); margin-top: 6px; }
+.end .first small { display: block; font-size: 13.5px; margin-top: 4px; }
+
+/* omslag */
+.cover { justify-content: flex-end; }
+.cover .bigstar { position: absolute; top: 7%; right: 4%; font-size: 76px; color: var(--gold); filter: drop-shadow(0 0 26px rgba(255,212,107,.85)); animation: pulse 3s ease-in-out infinite; }
+.cover .cpath { position: absolute; inset: 0 0 34% 0; width: 100%; height: 66%; pointer-events: none; }
+.cover .cpath path { fill: none; stroke: var(--mint); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 12; vector-effect: non-scaling-stroke; opacity: .85; animation: dash 2.2s linear infinite; }
+.cover .cpath path.g { stroke: rgba(127,240,195,.18); stroke-width: 22; stroke-dasharray: none; animation: none; }
+@keyframes dash { to { stroke-dashoffset: -28; } }
+.cover .knoop { width: 46px; height: 46px; margin-bottom: 16px; }
+.brand { display: flex; align-items: center; gap: 8px; font: 700 15px/1 var(--fd); color: var(--ink2); }
+.brand svg { width: 22px; height: 22px; }
+
+/* blad met bronnen */
+.sheet { position: fixed; inset: 0; z-index: 20; background: rgba(4,6,14,.72); display: flex; align-items: flex-end; justify-content: center; }
+.sheet > div { width: 100%; max-width: 480px; max-height: 86dvh; overflow-y: auto; background: var(--bg2); border-radius: 26px 26px 0 0; padding: 20px max(18px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); animation: in .35s ease both; }
+.sheet h3 { font: 800 24px/1.1 var(--fd); margin: 0 0 10px; }
+.sheet h4 { font: 700 12px/1.2 var(--fb); letter-spacing: .12em; text-transform: uppercase; color: var(--mint); margin: 16px 0 6px; }
+.sheet p, .sheet li { font-size: 14.5px; color: var(--ink2); line-height: 1.5; margin: 0 0 6px; }
+.sheet ul { margin: 0; padding-left: 18px; }
+.toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 30; padding: 10px 16px; border-radius: 99px; background: var(--ink); color: #111; font: 700 14px/1 var(--fb); animation: pop .3s ease both; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .001s !important; transition-duration: .001s !important; } }
+@media (min-height: 760px) { .scr { padding-top: 14px; } }
+
+/* ===== ronde 2: route met doelen in plaats van de ster ===== */
+.pbar { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.14); overflow: hidden; }
+.pbar i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--mint); transition: width .35s cubic-bezier(.2,.8,.2,1); }
+.again { font: 700 10.5px/1 var(--fb); letter-spacing: .12em; text-transform: uppercase; color: var(--mut); padding: 12px 0 12px 6px; white-space: nowrap; }
+.cover .cps { position: absolute; inset: 0 0 34% 0; pointer-events: none; }
+.cps span { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; display: grid; place-items: center; background: var(--card2); border: 2px solid var(--line); font-size: 22px; line-height: 1; box-shadow: 0 8px 18px rgba(0,0,0,.45); animation: pop .5s cubic-bezier(.2,1.3,.3,1) both; }
+.cps span:nth-child(2) { animation-delay: .12s; } .cps span:nth-child(3) { animation-delay: .24s; } .cps span:nth-child(4) { animation-delay: .36s; }
+.cps span:last-child { animation-delay: .5s; width: 56px; height: 56px; margin: -28px 0 0 -28px; font-size: 27px; border-color: var(--gold); box-shadow: 0 0 26px rgba(255,212,107,.55); }
+.strip { position: relative; display: flex; justify-content: space-between; align-items: flex-start; padding: 12px 4px 8px; border-radius: 22px; background: linear-gradient(180deg, #0C1330 0%, #17224E 100%); border: 1px solid var(--line); }
+.strip::before { content: ""; position: absolute; left: 36px; right: 36px; top: 35px; border-top: 3px dotted rgba(127,240,195,.6); }
+.stop { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.stop .b { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--card2); border: 2px solid var(--line); font-size: 21px; line-height: 1; }
+.stop.last .b { border-color: var(--gold); box-shadow: 0 0 18px rgba(255,212,107,.45); }
+.stop.off .b { opacity: .45; }
+.stop span { font: 700 10.5px/1 var(--fb); color: var(--ink2); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.stop b { font: 800 19px/1 var(--fd); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stop b small { font: 600 11px/1 var(--fb); color: var(--mut); letter-spacing: 0; }
+.stop.last b, .stop.last span { color: var(--gold); } .stop.off b { font: 700 11.5px/1.6 var(--fb); color: var(--mut); }
+.stop b.bump { animation: bump .4s ease; }
+@keyframes bump { 40% { transform: scale(1.35); color: var(--mint); } }
+.rl { display: grid; gap: 8px; margin-top: 4px; }
+.rl > div { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--card); }
+.rl .ic { flex: none; width: 30px; text-align: center; font-size: 22px; line-height: 1; }
+.rl .tx { flex: 1; min-width: 0; } .rl .tx b { display: block; font: 700 15.5px/1.2 var(--fd); } .rl .tx span { display: block; font-size: 12.5px; color: var(--mut); margin-top: 2px; line-height: 1.3; }
+.rl .wh { flex: none; text-align: right; } .rl .wh b { display: block; font: 800 16.5px/1 var(--fd); color: var(--mint); white-space: nowrap; } .rl .wh span { display: block; font-size: 12px; color: var(--mut); margin-top: 4px; white-space: nowrap; }
+.rl .fin { background: rgba(255,212,107,.10); border: 1px solid rgba(255,212,107,.35); } .rl .fin .wh b { color: var(--gold); }
+.lad { display: grid; gap: 8px; margin: 4px 0 10px; }
+.lad > div { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; align-items: baseline; font-size: 13.5px; color: var(--ink2); }
+.lad b { font: 700 13px/1.3 var(--fm); color: var(--ink); white-space: nowrap; }
+.lad i { grid-column: 1 / -1; display: block; height: 8px; border-radius: 8px; background: rgba(255,255,255,.22); }
+.lad .me span { color: var(--mint); font-weight: 700; } .lad .me b { color: var(--mint); } .lad .me i { background: var(--mint); }
+.tw { display: flex; flex-wrap: wrap; gap: 8px; }
+.tw button { padding: 11px 14px; border-radius: 99px; background: var(--card); border: 1.5px solid var(--line); font: 600 14.5px/1.2 var(--fb); min-height: 44px; }
+.tw button b { font: 700 13.5px/1 var(--fm); color: var(--mint); margin-left: 8px; white-space: nowrap; }
+.mini .mr { display: flex; align-items: baseline; gap: 8px; text-transform: none; letter-spacing: 0; }
+.mini .dl { font: 700 13px/1 var(--fm); color: #B4411F; } .mini .dl.neg { color: #0B7A52; }
+.src { font-size: 11.5px !important; color: var(--mut) !important; margin-top: 8px !important; }
+.card.help { border: 1px solid rgba(255,122,89,.45); background: rgba(255,122,89,.10); margin-top: 10px; }
+.card .path { margin-top: 4px; }
+.path .needl { fill: none; stroke: var(--gold); stroke-width: 2; stroke-dasharray: 5 5; stroke-linecap: round; }
+.path text.em { font-size: 17px; }
+.leg2 i.n { border-top: 2px dashed var(--gold); }
+/* prijskaartje: label met een gaatje en een touwtje, in plaats van een kassabon */
+.bonwrap { margin: 34px 6px 0; }
+.bonwrap::before { content: ""; position: absolute; left: 50%; top: -28px; width: 30px; height: 52px; margin-left: -15px; border: 2px solid rgba(240,235,220,.6); border-radius: 50%; }
+.bon { position: relative; padding: 46px 16px 20px; border-radius: 0 0 16px 16px;
+  -webkit-mask: linear-gradient(135deg, transparent 26px, #000 26.5px) top left / 51% 100% no-repeat, linear-gradient(225deg, transparent 26px, #000 26.5px) top right / 51% 100% no-repeat;
+          mask: linear-gradient(135deg, transparent 26px, #000 26.5px) top left / 51% 100% no-repeat, linear-gradient(225deg, transparent 26px, #000 26.5px) top right / 51% 100% no-repeat; }
+.bon::before { content: ""; position: absolute; left: 50%; top: 13px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #0B1026; box-shadow: 0 0 0 3px #D8D1BC; }
+.gl { display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; align-items: start; }
+.gl + .gl { margin-top: 4px; }
+.gl > i { display: grid; place-items: center; height: 1.35em; font-size: 1em; line-height: 1; }
+.gl svg.pasje { vertical-align: 0; }
+svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
+.cps span:first-child svg.pasje { width: 29px; height: 21px; }
+.opt[aria-pressed="true"] .ic { background: var(--mint-d); }
+.sum { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 16px 18px; border-radius: 24px; background: var(--card); margin-top: 12px; }
+.sum span { font-size: 14px; color: var(--mut); }
+.sum b { font: 800 42px/1 var(--fd); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--mint); }
+.sum i { flex-basis: 100%; font-size: 12.5px; color: var(--mut); }
+.tiles { display: grid; gap: 8px; margin-top: 10px; }
+.tile { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px; border-radius: 18px; text-align: left; background: var(--card); border: 1.5px dashed rgba(255,255,255,.28); transition: background .2s, border-color .2s, transform .12s; }
+.tile:active { transform: scale(.985); }
+.tile .ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--card2); font-size: 21px; line-height: 1; }
+.tile .nm { flex: 1; min-width: 0; font: 700 15.5px/1.2 var(--fd); }
+.tile .nm small { display: block; font: 400 12.5px/1.3 var(--fb); color: var(--mut); margin-top: 2px; }
+.tile .am { flex: none; font: 700 14px/1 var(--fm); color: var(--mut); white-space: nowrap; }
+.tile.on { border-style: solid; border-color: rgba(127,240,195,.55); background: rgba(127,240,195,.09); }
+.tile.on .am { color: var(--mint); animation: pop .3s cubic-bezier(.2,1.3,.3,1) both; }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="glow"></div></div>
+<div class="app">
+  <div class="top">
+    <button class="back" id="back" aria-label="Terug" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="pbar" aria-hidden="true"><i id="pb"></i></div>
+    <button class="again" id="again" type="button" hidden>Opnieuw</button>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  /* ================= Richtbedragen (Nederland, geld van nu, per maand) =================
+     Afgeronde richtbedragen, geen norm. Herkomst staat in het blad "Waar komen de bedragen vandaan?". */
+  var REF = {
+    aowAlone: 1610, aowPair: 1105,          /* SVB, netto met loonheffingskorting, januari 2027 */
+    aowAge: 70,                              /* schatting voor wie nu rond de 20 is; schuift mee met de levensverwachting */
+    endAge: 92,
+    energy: 190, town: 70, net: 80, ins: 30, care: 190, food: 330, clothes: 100, buffer: 100,
+    paidHome: 350,                           /* afgelost koophuis: onderhoud en lasten, schatting */
+    rSave: 0.005, rLow: 0.025, rMid: 0.04, rHigh: 0.055, rDraw: 0.015,
+    wml: 31000,                              /* minimumloon 1 januari 2027, € 15,29 per uur, 36 uur, met vakantiegeld */
+    hbo: 42500,                              /* hbo-monitor 2026: gemiddeld € 3.279 bruto per maand, met vakantiegeld */
+    modaal: 50000,                           /* CPB, raming 2027 */
+    duoRate: 0.027, duoYears: 35             /* DUO, rente 2027 voor terugbetalen in 35 jaar */
+  };
+  var HOME = [
+    { id: 'studio', ic: '🚪', n: 'Klein huren', s: 'Studio of klein appartement', v: 900, buy: 0 },
+    { id: 'huur', ic: '🏢', n: 'Appartement huren', s: 'Vrije sector, nieuw contract', v: 1700, buy: 0 },
+    { id: 'koop', ic: '🏡', n: 'Koophuis', s: 'Starterswoning met hypotheek', v: 1600, buy: 1 },
+    { id: 'groot', ic: '🏘️', n: 'Groot koophuis', s: 'Ruim, tuin, goede buurt', v: 2500, buy: 1 }
+  ];
+  var WHO = [
+    { id: 'solo', ic: '🧍', n: 'Alleen', s: 'Je betaalt alles zelf', share: 1 },
+    { id: 'duo', ic: '👫', n: 'Samen', s: 'Wonen en vaste lasten deel je', share: 0.5 }
+  ];
+  var MOVE = [
+    { id: 'fiets', ic: '🚲', n: 'Fiets en ov', s: 'Geen auto', v: 110, fix: 0 },
+    { id: 'auto', ic: '🚗', n: 'Kleine auto', s: 'Tweedehands, alles erbij', v: 400, fix: 1 },
+    { id: 'dik', ic: '🚙', n: 'Dikke auto', s: 'Nieuw of groot', v: 750, fix: 1 }
+  ];
+  var KIDS = [
+    { id: 'k0', ic: '🙅', n: 'Geen kinderen', s: '', v: 0 },
+    { id: 'k1', ic: '👶', n: 'Eén kind', s: 'Opvang, kleding, eten, sport', v: 650 },
+    { id: 'k2', ic: '👧', n: 'Twee kinderen', s: 'Samen, niet per kind', v: 1050 }
+  ];
+  var FUN = [
+    { id: 'f1', ic: '🍕', n: 'Rustig aan', s: 'Af en toe uit, één keer weg per jaar', v: 220 },
+    { id: 'f2', ic: '✈️', n: 'Lekker leven', s: 'Uit eten, festivals, twee keer weg', v: 480 },
+    { id: 'f3', ic: '🥂', n: 'Alles eruit', s: 'Vaak weg, mooie spullen, niet nadenken', v: 950 }
+  ];
+  var WORK = [
+    { id: 'loon', ic: '👔', n: 'In loondienst', s: 'Je baas bouwt pensioen voor je op' },
+    { id: 'zzp', ic: '🚀', n: 'Eigen baas', s: 'Meer vrijheid. Je regelt alles zelf' },
+    { id: 'idk', ic: '🤷', n: 'Weet ik nog niet', s: 'Dan rekenen we met loondienst' }
+  ];
+  var PASJE = '<svg class="pasje" viewBox="0 0 28 20" width="27" height="19" aria-hidden="true"><rect x=".8" y=".8" width="26.4" height="18.4" rx="3.2" fill="#F7A8C4" stroke="#C2577F" stroke-width="1.2"/><rect x="3.4" y="3.8" width="7.4" height="9.4" rx="1.3" fill="#fff"/><circle cx="7.1" cy="7.3" r="1.9" fill="#C2577F"/><path d="M4.2 12.8c.5-2.2 5.3-2.2 5.8 0z" fill="#C2577F"/><path d="M13.2 5.2h10.6M13.2 8.5h10.6M13.2 11.8h6.4" stroke="#8E2F57" stroke-width="1.5" stroke-linecap="round"/><path d="M4 16.2h20" stroke="#8E2F57" stroke-width="1.1" stroke-linecap="round" opacity=".55"/></svg>';
+  /* hoe een doel in een zin past: 'Dan kun je 2 maanden eerder op jezelf wonen' */
+  var ZIN = { buf: ['heb je', 'je buffer'], rij: ['heb je', 'je rijbewijs'], auto: ['heb je', 'je eerste auto'], reis: ['kun je', 'op reis'], uit: ['kun je', 'op jezelf wonen'], huis: ['heb je', 'het eigen geld voor je koophuis'], vrij: ['heb je', 'je eigen doel bij elkaar'] };
+  function zin(g, mid) { var z = ZIN[g.id] || ['heb je', 'dit doel']; return z[0] + ' ' + mid + ' ' + z[1]; }
+  function eerder(dy) { var m = Math.max(1, Math.round(dy * 12)); return (m >= 24 ? Math.round(m / 12) + ' jaar' : m + (m === 1 ? ' maand' : ' maanden')) + ' eerder'; }
+  /* doelen: de punten op de route. v = richtbedrag, zie blad met bronnen */
+  var GOALS = [
+    { id: 'buf', k: 'buffer', ic: '🛡️', n: 'Buffer', s: 'Geld achter de hand voor als er iets kapotgaat' },
+    { id: 'rij', k: 'rijbewijs', ic: PASJE, em: '🚘', n: 'Rijbewijs', s: 'Lessen en examens, gemiddeld', v: 3600 },
+    { id: 'auto', k: 'auto', ic: '🚗', n: 'Eerste auto', s: 'Tweedehands, met wat reserve', v: 6000 },
+    { id: 'reis', k: 'reis', ic: '✈️', n: 'Verre reis', s: 'Een maand weg, ver weg', v: 5000 },
+    { id: 'uit', k: 'wonen', ic: '🔑', n: 'Op mezelf wonen', s: 'Borg, verhuizen en inrichten', v: 3500 },
+    { id: 'huis', k: 'koophuis', ic: '🏡', n: 'Eigen geld voor een koophuis', s: 'Wat starters gemiddeld meenemen', v: 45000 },
+    { id: 'vrij', k: 'doel', ic: '✨', n: 'Iets anders', s: 'Kies zelf een bedrag' }
+  ];
+  /* bruto per jaar → netto per maand, grof (2026, één verdiener, vakantiegeld uitgesmeerd) */
+  var TAX = [[0, 0], [15000, 1250], [20000, 1720], [25000, 2050], [30000, 2330], [35000, 2600], [40000, 2860], [45000, 3110], [50000, 3350], [60000, 3830], [70000, 4300], [80000, 4750], [90000, 5180], [100000, 5600], [120000, 6430], [150000, 7680], [200000, 9750], [300000, 13900]];
+  var TRADE = [[10, 'één koffie to go per week'], [25, 'één keer bezorgen minder'], [50, 'twee keer bezorgen minder'], [75, 'één avond stappen minder'], [100, 'één dagje weg per maand'], [150, 'een weekendje weg per kwartaal'], [250, 'een citytrip per kwartaal'], [100000, 'een flink stuk van je vrije geld']];
+
+  var S = {
+    guess: null, where: null, age: 19, grad: 22, thuis: null,
+    inc: 1400, over: 100, debt: 0,
+    home: null, who: null, move: null, kids: null, fun: null, work: null,
+    goals: [], own: 2500, aow: 1,
+    m1: null, m2: null, m3: null,
+    quiz: [[], []], qi: 0, lifeStep: 0, undo: null
+  };
+  var DEF = JSON.stringify(S), KEY = 'kt13-onderkant-3';
+  /* stap 2: zelf ontdekken. Vakjes open tikken, het bedrag loopt op. Geen goed of fout. */
+  var Q = [
+    { q: 'Een kleine auto.', e: 'Wat zit daar allemaal in?', s: 'Tik de vakjes open en kijk wat het samen wordt.',
+      items: [{ ic: '⛽', n: 'Benzine', d: 'wat je bij de pomp ziet', v: 100 }, { ic: '📉', n: 'Minder waard', d: 'elke maand een beetje', v: 110 }, { ic: '🛡️', n: 'Verzekering', d: '', v: 60 }, { ic: '🧾', n: 'Wegenbelasting', d: '', v: 30 }, { ic: '🔧', n: 'Onderhoud en apk', d: '', v: 70 }, { ic: '🅿️', n: 'Banden, parkeren, wassen', d: '', v: 30 }],
+      t: '± € 400 per maand', v: 'Dat weet jij nu. De meeste mensen niet.', l: 'De benzine is maar een kwart. De rest zie je niet bij de pomp. Het hoort er wel bij.', src: 'Totaal: Nibud, € 340 tot € 675 per maand. De verdeling is een schatting.' },
+    { q: 'Wonen is meer dan huur.', e: 'Wat komt er nog bij?', s: 'Tik de vakjes open. Voor één persoon, per maand.',
+      items: [{ ic: '⚡', n: 'Energie en water', d: '', v: 190 }, { ic: '🩺', n: 'Zorgverzekering', d: 'premie en eigen risico', v: 190 }, { ic: '📶', n: 'Internet en telefoon', d: '', v: 80 }, { ic: '🏛️', n: 'Gemeente en waterschap', d: 'afval, riool, water', v: 70 }, { ic: '🛡️', n: 'Verzekeringen', d: 'aansprakelijkheid en inboedel', v: 30 }],
+      t: '± € 560 per maand', v: 'Dit heten vaste lasten. Nu ken je ze allemaal.', l: 'Ze komen elke maand terug, wat je ook doet. Onthouden hoeft niet: ze staan straks vanzelf op je prijskaartje.', src: 'Richtbedragen op basis van Nibud-cijfers, 2026.' }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), foot = $('foot');
+  function eur(n) { n = Math.round(n); return (n < 0 ? '− ' : '') + '€ ' + Math.abs(n).toLocaleString('nl-NL'); }
+  function ord(n) { return n + ((n === 1 || n === 8 || n >= 20) ? 'ste' : 'de'); }
+  function r10(n) { return Math.round(n / 10) * 10; }
+  function rN(n, k) { return Math.round(n / k) * k; }
+  function big(n) { n = Math.max(0, n); return n >= 1000000 ? '€ ' + (Math.round(n / 10000) / 100).toLocaleString('nl-NL') + ' mln' : (n >= 10000 ? eur(rN(n, 1000)) : eur(rN(n, 100))); }
+  function kk(n) { return n >= 1000000 ? '€ ' + (Math.round(n / 100000) / 10).toLocaleString('nl-NL') + ' mln' : '€ ' + Math.round(n / 1000) + 'k'; }
+  function pick(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function brutoOf(netM) { for (var i = 1; i < TAX.length; i++) if (netM <= TAX[i][1]) { var a = TAX[i - 1], b = TAX[i]; return a[0] + (b[0] - a[0]) * (netM - a[1]) / (b[1] - a[1]); } return TAX[TAX.length - 1][0]; }
+  function ann(n, r) { return n <= 0 ? 0 : (r ? (1 - Math.pow(1 + r, -n)) / r : n); }
+  function dur(y) { var m = Math.round(y * 12); if (m < 1) return 'nu al'; if (m < 12) return 'over ' + m + (m === 1 ? ' maand' : ' maanden'); if (m < 36) return 'over ' + (Math.round(y * 2) / 2).toLocaleString('nl-NL') + ' jaar'; return 'over ' + Math.round(y) + ' jaar'; }
+
+  /* ================= Rekenwerk ================= */
+  function stu() { return S.where === 'studie' || S.where === 'tussen'; }
+  function startWork() { return stu() ? Math.max(S.age, S.grad) : S.age; }
+  function settle() { return Math.max(30, startWork() + 5); }
+  function duoPay(d) { var r = REF.duoRate / 12, n = REF.duoYears * 12; return d * r / (1 - Math.pow(1 + r, -n)); }
+  function life(partial) {
+    var h = pick(HOME, S.home) || HOME[1], w = pick(WHO, S.who) || WHO[0], m = pick(MOVE, S.move) || (partial ? null : MOVE[0]), k = pick(KIDS, S.kids) || KIDS[0], f = pick(FUN, S.fun) || (partial ? null : FUN[1]), sh = w.share;
+    var L = [
+      { n: h.n, v: h.v * sh, fix: 1, key: 'home', d: sh < 1 ? 'jouw helft' : '' },
+      { n: 'Energie en water', v: REF.energy * sh, fix: 1, auto: 1 },
+      { n: 'Gemeente en waterschap', v: REF.town * sh, fix: 1, auto: 1 },
+      { n: 'Internet en telefoon', v: sh < 1 ? 60 : REF.net, fix: 1, auto: 1 },
+      { n: 'Verzekeringen', v: REF.ins, fix: 1, auto: 1 },
+      { n: 'Zorgverzekering', v: REF.care, fix: 1, auto: 1, d: 'premie en eigen risico' }
+    ];
+    if (m) L.push({ n: m.n, v: m.v, fix: m.fix, key: 'move' });
+    if (k.v) L.push({ n: k.n, v: k.v * sh, fix: 1, key: 'kids', d: sh < 1 ? 'jouw helft' : '' });
+    if (S.debt) L.push({ n: 'Studieschuld aflossen', v: duoPay(S.debt), fix: 1, key: 'duo', d: 'DUO, 35 jaar lang' });
+    L.push({ n: 'Boodschappen', v: REF.food, fix: 0, auto: 1 });
+    L.push({ n: 'Kleding en verzorging', v: REF.clothes, fix: 0, auto: 1 });
+    if (f) L.push({ n: f.n, v: f.v, fix: 0, key: 'fun', d: 'vrije tijd' });
+    L.push({ n: 'Onverwacht', v: REF.buffer, fix: 0, auto: 1, d: 'kapotte telefoon, tandarts' });
+    var tot = 0, fix = 0; L.forEach(function (x) { x.v = r10(x.v); tot += x.v; if (x.fix) fix += x.v; });
+    return { L: L, tot: tot, fix: fix, free: tot - fix, bruto: rN(brutoOf(tot), 1000), h: h, w: w, m: m, k: k, f: f, sh: sh };
+  }
+  /* later, als je op leeftijd a stopt met werken */
+  function laterAt(a, A) {
+    A = A || life(); var sh = A.sh, L = [], tot = 0;
+    A.L.forEach(function (x) {
+      var y = { n: x.n, v: x.v, was: x.v };
+      if (x.key === 'home' && A.h.buy) { y.v = r10(REF.paidHome * sh); y.note = 'hypotheek afgelost'; }
+      if (x.key === 'kids') { y.v = 0; y.note = 'de deur uit'; }
+      if (x.key === 'duo') { y.v = 0; y.note = 'afgelost'; }
+      L.push(y); tot += y.v;
+    });
+    var aow = S.aow ? (sh < 1 ? REF.aowPair : REF.aowAlone) : 0;
+    var yrs = Math.max(0, Math.min(45, a - startWork())) / 45;
+    var pen = S.work === 'zzp' ? 0 : r10(Math.max(0, 0.70 * A.bruto * 0.8 - (sh < 1 ? 14000 : 20400)) * 0.78 / 12 * yrs);
+    var gap = Math.max(0, tot - aow - pen);
+    var n1 = Math.max(0, REF.aowAge - a), n2 = Math.max(0, REF.endAge - Math.max(a, REF.aowAge)), rd = REF.rDraw;
+    var pot = tot * 12 * ann(n1, rd) + gap * 12 * ann(n2, rd) / Math.pow(1 + rd, n1);
+    return { L: L, tot: tot, aow: aow, pen: pen, gap: gap, pot: pot, n1: n1, A: A };
+  }
+  function goalCost(g) {
+    if (g.id === 'buf') return Math.max(1000, rN(2 * Math.max(0, S.inc - Math.max(0, S.over)), 500));
+    if (g.id === 'huis') return S.who === 'duo' ? 22500 : 45000;
+    if (g.id === 'vrij') return S.own;
+    return g.v;
+  }
+  function goalList() { return S.goals.map(function (id) { var g = pick(GOALS, id); return g ? { g: g, cost: goalCost(g) } : null; }).filter(Boolean).sort(function (a, b) { return a.cost - b.cost; }); }
+  function mAt(age, o) { o = o || S; return age < startWork() ? (o.m1 || 0) : (age < settle() ? (o.m2 || 0) : (o.m3 || 0)); }
+  /* de route: eerst je doelen (sparen), daarna alles naar later (beleggen, rendement r) */
+  function route(r, o) {
+    var A = life(), G = goalList(), gi = 0, sp = 0, lp = 0, pts = [], hits = [], free = null, a0 = S.age, months = (75 - a0) * 12;
+    for (var t = 0; t <= months; t++) {
+      var a = a0 + t / 12, ai = Math.floor(a + 1e-9);
+      if (t % 12 === 0) { var nd = laterAt(ai, A).pot; pts.push({ a: ai, v: lp, need: nd }); if (free === null && ai > a0 && lp >= nd - 1) free = ai; }
+      var c = mAt(ai, o);
+      if (gi < G.length) {
+        sp = sp * (1 + REF.rSave / 12) + c;
+        while (gi < G.length && sp >= G[gi].cost) { hits.push({ g: G[gi].g, cost: G[gi].cost, a: a + 1 / 12 }); sp -= G[gi].cost; gi++; }
+        if (gi >= G.length) { lp += sp; sp = 0; }
+      } else lp = lp * (1 + r / 12) + c;
+    }
+    var at70 = null;
+    if (free === null) { var X = laterAt(REF.aowAge, A), p70 = 0; pts.forEach(function (p) { if (p.a === REF.aowAge) p70 = p.v; }); at70 = { have: r10(X.aow + X.pen + p70 / (12 * ann(REF.endAge - REF.aowAge, REF.rDraw))), need: X.tot }; }
+    return { pts: pts, hits: hits, miss: G.slice(gi), free: free, at70: at70, A: A };
+  }
+  function initPath() {
+    if (S.m1 !== null) return;
+    var st = stu();
+    S.m1 = st && S.over > 0 ? Math.min(300, rN(S.over * 0.5, 10)) : 0;
+    S.m2 = st ? 150 : (S.over > 0 ? Math.min(800, Math.max(25, rN(S.over * 0.5, 25))) : (S.over < 0 ? 0 : 100));
+    S.m3 = Math.min(1500, Math.max(S.m2, rN(life().tot * 0.1, 25)));
+  }
+
+  /* ================= Bewaren ================= */
+  var cur = 'cover', hist = [];
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ S: S, cur: cur, hist: hist })); } catch (e) {} }
+  (function () { try { var d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.S && d.cur) { for (var k in S) if (d.S[k] !== undefined) S[k] = d.S[k]; cur = d.cur; hist = d.hist || []; } } catch (e) {} })();
+  function reset() { var d = JSON.parse(DEF); for (var k in d) S[k] = d[k]; cur = 'cover'; hist = []; try { localStorage.removeItem(KEY); } catch (e) {} render(true); }
+
+  var KNOOP = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#7FF0C3"/><circle cx="24" cy="24" r="15.5" fill="none" stroke="#0D3B2C" stroke-width="2.2" opacity=".55"/><g fill="#0D3B2C"><circle cx="18.5" cy="18.5" r="2.7"/><circle cx="29.5" cy="18.5" r="2.7"/><circle cx="18.5" cy="29.5" r="2.7"/><circle cx="29.5" cy="29.5" r="2.7"/></g></svg>';
+
+  /* ================= Schermen ================= */
+  var ORDER = ['cover', 'guess', 'where', 'now', 'quiz', 'life', 'bon', 'goals', 'later', 'path', 'end'];
+  function prog() {
+    var i = Math.max(0, ORDER.indexOf(cur)), f = 0;
+    if (cur === 'quiz') f = S.qi / Q.length; if (cur === 'life') f = S.lifeStep / LIFE.length;
+    $('pb').style.width = Math.min(100, (i + f) / (ORDER.length - 1) * 100) + '%';
+    $('back').disabled = !hist.length && !(cur === 'quiz' && S.qi > 0) && !(cur === 'life' && S.lifeStep > 0);
+    $('again').hidden = cur === 'cover';
+  }
+  function go(id, back) {
+    if (!back) hist.push({ id: cur, qi: S.qi, ls: S.lifeStep });
+    cur = id; render(back);
+  }
+  $('back').addEventListener('click', function () {
+    if (cur === 'quiz' && S.qi > 0) { S.qi--; return render(true); }
+    if (cur === 'life' && S.lifeStep > 0) { S.lifeStep--; return render(true); }
+    var p = hist.pop(); if (!p) return; cur = p.id; S.qi = p.qi; S.lifeStep = p.ls; render(true);
+  });
+  $('again').addEventListener('click', reset);
+  function scr(html, cls) { stage.innerHTML = '<section class="scr ' + (cls || '') + '">' + html + '</section>'; return stage.firstChild; }
+  function setFoot(html) { foot.innerHTML = html || ''; }
+  function slider(id, lab, min, max, st, val, fmt, sub) {
+    return '<div class="sl"><div class="hd"><span>' + lab + '</span><b id="' + id + '-v">' + fmt(val) + '</b></div><input type="range" id="' + id + '" min="' + min + '" max="' + max + '" step="' + st + '" value="' + val + '" aria-label="' + esc(lab) + '">' + (sub ? '<div class="sub" id="' + id + '-s">' + sub + '</div>' : '') + '</div>';
+  }
+  function fill(el) { el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); }
+  function bindSlider(id, fmt, cb) {
+    var el = $(id); fill(el);
+    el.addEventListener('input', function () { fill(el); $(id + '-v').textContent = fmt(+el.value); cb(+el.value); });
+  }
+  function optHtml(o, on, price) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-id="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '"><i class="ic" aria-hidden="true">' + o.ic + '</i><div><b>' + o.n + '</b>' + (o.s ? '<span>' + o.s + '</span>' : '') + '</div>' + (price ? '<i class="pr">' + price + '</i>' : '') + '</button>'; }
+  function chipRow(id, items, cur2) { return '<div class="chips" id="' + id + '">' + items.map(function (x) { return '<button type="button" class="chip' + (cur2 === x[0] ? ' on' : '') + '" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
+  function onChips(el, id, cb) { el.querySelector('#' + id).addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; [].forEach.call(this.querySelectorAll('.chip'), function (c) { c.classList.toggle('on', c === b); }); cb(b.dataset.v); }); }
+
+  var R = {};
+  R.cover = function () {
+    scr('<svg class="cpath" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M10 104 C 22 78, 52 70, 58 52 S 70 26, 86 17"/><path d="M10 104 C 22 78, 52 70, 58 52 S 70 26, 86 17"/></svg>' +
+      '<div class="cps" aria-hidden="true"><span style="left:21%;top:80%">' + PASJE + '</span><span style="left:43%;top:68%">✈️</span><span style="left:58%;top:51%">🔑</span><span style="left:68%;top:33%">🏡</span><span style="left:86%;top:17%">🏝️</span></div><div class="spacer"></div>' +
+      '<div class="knoop">' + KNOOP + '</div><p class="kick">Knopenteller · voor als je net begint</p>' +
+      '<h1>Wat kost het leven dat <em>jij</em> wilt?</h1>' +
+      '<p class="lead">En wanneer kun je je rijbewijs, je reis of je eigen plek betalen? In vier minuten zie je het.</p>' +
+      '<p class="small">Testversie. Je hoeft niets op te zoeken. Alles blijft op je telefoon.</p>', 'cover');
+    setFoot('<button class="btn" id="n">Laat zien</button>');
+    $('n').onclick = function () { go('guess'); };
+  };
+  R.guess = function () {
+    var G = [[30000, '€ 30.000'], [40000, '€ 40.000'], [60000, '€ 60.000'], [100000, 'Een ton'], [150000, '€ 150.000 of meer'], [0, 'Nog geen bedrag']];
+    var el = scr('<p class="kick">Even vooraf</p><h2>Heb je al een bedrag in je hoofd voor een goed leven?</h2>' +
+      '<p class="lead">Per jaar, gewoon je gevoel. Nog geen bedrag is ook prima: daar is dit voor.</p>' + chipRow('g', G, S.guess));
+    setFoot('<button class="btn" id="n"' + (S.guess === null ? ' disabled' : '') + '>Verder</button>');
+    onChips(el, 'g', function (v) { S.guess = +v; $('n').disabled = false; });
+    $('n').onclick = function () { go('where'); };
+  };
+  R.where = function () {
+    var W = [{ id: 'studie', ic: '🎓', n: 'Ik zit op school of studeer', s: 'Mbo, hbo, uni of middelbare school' }, { id: 'start', ic: '💼', n: 'Ik werk net', s: 'Eerste echte baan, of werken en leren' }, { id: 'tussen', ic: '🧭', n: 'Ik zit ertussenin', s: 'Tussenjaar, zoekend, even geen school of vast werk' }, { id: 'ken', ic: '📊', n: 'Ik werk al een tijd', s: 'En ik ken mijn cijfers' }];
+    function gl() { return S.where === 'tussen' ? 'Vast werk vanaf ongeveer' : 'Klaar met school of studie op'; }
+    var el = scr('<p class="kick">Even kennismaken</p><h2>Waar sta je nu?</h2><div class="opts" id="w">' + W.map(function (o) { return optHtml(o, S.where === o.id); }).join('') + '</div>' +
+      '<div style="height:12px"></div><div class="step"><span class="lab">Hoe oud ben je?</span><div class="ctl"><button type="button" data-d="-1" aria-label="Jonger">−</button><b id="age">' + S.age + '</b><button type="button" data-d="1" aria-label="Ouder">+</button></div></div>' +
+      '<div class="step" id="gradrow"' + (stu() ? '' : ' hidden') + '><span class="lab" id="gradlab">' + gl() + '</span><div class="ctl"><button type="button" data-g="-1" aria-label="Eerder">−</button><b id="grad">' + S.grad + '</b><button type="button" data-g="1" aria-label="Later">+</button></div></div>' +
+      '<p class="kick" style="margin-top:16px">Waar woon je?</p>' + chipRow('th', [[1, 'Bij mijn ouders'], [0, 'Op mezelf of op kamers']], S.thuis));
+    function ok() { $('n').disabled = !(S.where && S.thuis !== null); }
+    setFoot('<button class="btn" id="n">Verder</button>'); ok();
+    el.addEventListener('click', function (e) {
+      var o = e.target.closest('.opt'), b = e.target.closest('[data-d],[data-g]');
+      if (o) { S.where = o.dataset.id; [].forEach.call(el.querySelectorAll('.opt'), function (c) { c.classList.toggle('on', c === o); }); $('gradrow').hidden = !stu(); $('gradlab').textContent = gl(); if (S.where === 'tussen' && S.grad > S.age + 3) S.grad = S.age + 1; S.m1 = S.m2 = S.m3 = null; }
+      if (b && b.dataset.d) { S.age = Math.max(16, Math.min(32, S.age + +b.dataset.d)); if (S.grad < S.age) S.grad = S.age; if (S.grad > S.age + 10) S.grad = S.age + 10; }
+      if (b && b.dataset.g) S.grad = Math.max(S.age, Math.min(S.age + 10, S.grad + +b.dataset.g));
+      $('age').textContent = S.age; $('grad').textContent = S.grad; ok();
+    });
+    onChips(el, 'th', function (v) { S.thuis = +v; if (S.thuis === 0) S.goals = S.goals.filter(function (g) { return g !== 'uit'; }); ok(); });
+    $('n').onclick = function () { go(S.where === 'ken' ? 'bridge' : 'now'); };
+  };
+  R.bridge = function () {
+    scr('<div class="spacer"></div><p class="kick">Dan heb je meer aan dit</p><h2>De volledige Knopenteller rekent met <em>jouw</em> cijfers.</h2>' +
+      '<p class="lead">Je vult in wat je verdient, opzij zet en opbouwt. Je ziet per maand wat je later te besteden hebt.</p>' +
+      '<p class="small">Liever eerst het grote plaatje? Dan kun je hier gewoon verder.</p><div class="spacer"></div>');
+    setFoot('<a class="btn" href="https://countingbuttons.com/nl/" target="_blank" rel="noopener">Naar de volledige Knopenteller</a><button class="btn ghost" id="n">Toch hier verder</button>');
+    $('n').onclick = function () { S.where = 'start'; go('now'); };
+  };
+  R.now = function () {
+    var st = stu(), fo = function (v) { return v < 0 ? eur(-v) + ' tekort' : eur(v); };
+    var rows = S.thuis ? '<p>Alles wat <b>elke maand terugkomt</b>, of je wilt of niet. Woon je thuis, dan heb je er nog maar een paar:</p><div class="rows"><div class="row"><span class="t v">VAST</span>Zorgverzekering, vanaf je 18de<b>± € 160</b></div><div class="row"><span class="t v">VAST</span>Telefoon en abonnementen<b>± € 50</b></div><div class="row"><span class="t k">KIES JE</span>Uitgaan, kleding, leuke dingen<b>verschilt</b></div></div><p style="margin-top:10px">Straks komen daar huur, energie en boodschappen bij. Dat zie je zo.</p>'
+      : (st ? '<p>Alles wat <b>elke maand terugkomt</b>, of je wilt of niet. Zo ziet het er voor een student op kamers meestal uit:</p><div class="rows"><div class="row"><span class="t v">VAST</span>Huur<b>± € 560</b></div><div class="row"><span class="t v">VAST</span>Zorgverzekering<b>± € 160</b></div><div class="row"><span class="t v">VAST</span>Telefoon en abonnementen<b>± € 50</b></div><div class="row"><span class="t k">KIES JE</span>Boodschappen<b>± € 240</b></div><div class="row"><span class="t k">KIES JE</span>Uitgaan, kleding, leuke dingen<b>± € 200</b></div></div>'
+        : '<p>Alles wat <b>elke maand terugkomt</b>, of je wilt of niet. Zo ziet het er in een eigen studio ongeveer uit:</p><div class="rows"><div class="row"><span class="t v">VAST</span>Huur<b>± € 900</b></div><div class="row"><span class="t v">VAST</span>Energie, water en gemeente<b>± € 260</b></div><div class="row"><span class="t v">VAST</span>Zorgverzekering<b>± € 190</b></div><div class="row"><span class="t v">VAST</span>Internet, telefoon, verzekeringen<b>± € 110</b></div><div class="row"><span class="t k">KIES JE</span>Boodschappen en leuke dingen<b>verschilt</b></div></div>');
+    var el = scr('<p class="kick">Stap 1 · nu</p><h2>Eerst even <em>nu.</em></h2><p class="lead">Schatten mag. Niemand kijkt mee.</p>' +
+      slider('inc', 'Wat komt er per maand binnen?', 0, 4000, 50, S.inc, eur, st ? 'Alles bij elkaar: bijbaan, studiefinanciering, lening, ouders.' : 'Wat er op je rekening komt.') +
+      slider('over', 'Wat hou je aan het eind van de maand over?', -400, Math.max(50, S.inc), 10, Math.min(S.over, S.inc), fo, 'Kom je tekort? Schuif naar links.') +
+      '<div class="card"><h3>Jouw maand</h3><div class="nowbar"><i class="u" id="nb-u"></i><i class="o" id="nb-o"></i></div><p id="nb-t"></p></div>' +
+      '<div class="card help" id="help" hidden><h3>Je staat er niet alleen voor</h3><p>Meer dan de helft van de jongeren komt moeilijk rond. <b>Geldfit</b> denkt gratis en anoniem met je mee: via geldfit.nl, WhatsApp of 0800-8115.</p></div>' +
+      '<p class="kick" style="margin-top:16px">' + (st ? 'Leen je bij DUO?' : 'Heb je een studieschuld?') + '</p>' + chipRow('duo', [[0, 'Nee'], [10000, '± € 10.000'], [25000, '± € 25.000'], [50000, '± € 50.000']], S.debt) +
+      '<p class="small" style="margin-top:8px">' + (st ? 'Wat denk je dat het aan het eind is? Schatten mag.' : 'Schatten mag.') + ' Gemiddeld is een studieschuld ± € 18.000.</p>' +
+      '<div class="card" style="margin-top:14px"><h3>Wat zijn vaste lasten?</h3>' + rows + '</div>');
+    setFoot('<button class="btn" id="n">Check. En straks?</button>');
+    function paint() {
+      var o = S.over, u = Math.max(0, S.inc - o), pu = o < 0 || !S.inc ? 100 : u / S.inc * 100;
+      $('nb-u').style.flexBasis = pu + '%'; $('nb-o').style.flexBasis = (100 - pu) + '%';
+      $('nb-u').textContent = pu > 22 ? 'uit ' + eur(u) : ''; $('nb-o').textContent = (100 - pu) > 18 ? 'over ' + eur(o) : '';
+      $('help').hidden = !(o < 0);
+      $('nb-t').innerHTML = o < 0 ? 'Je geeft ongeveer <b>' + eur(u) + '</b> uit en komt <b>' + eur(-o) + '</b> tekort. Dat hebben meer jongeren dan je denkt. Het is op te lossen.'
+        : (S.inc ? 'Je geeft nu ongeveer <b>' + eur(u) + '</b> per maand uit' + (o > 0 ? ' en houdt <b>' + eur(o) + '</b> over.' : '. Er blijft niets over. Dat is op jouw leeftijd heel normaal.') : 'Nog geen inkomen? Ook goed. Dan kijken we vooral naar straks.');
+    }
+    bindSlider('inc', eur, function (v) { S.inc = v; var o = $('over'); o.max = Math.max(50, v); if (S.over > v) { S.over = v; o.value = v; } o.dispatchEvent(new Event('input')); S.m1 = S.m2 = S.m3 = null; paint(); });
+    bindSlider('over', fo, function (v) { S.over = Math.min(v, S.inc); S.m1 = S.m2 = S.m3 = null; paint(); });
+    onChips(el, 'duo', function (v) { S.debt = +v; });
+    paint();
+    $('n').onclick = function () { S.qi = 0; go('quiz'); };
+  };
+  function countTo(el, from, to) {
+    var t0 = null;
+    function f(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 380), v = from + (to - from) * (1 - Math.pow(1 - k, 3)); el.textContent = eur(k < 1 ? Math.round(v / 10) * 10 : to); if (k < 1) requestAnimationFrame(f); }
+    requestAnimationFrame(f);
+  }
+  R.quiz = function () {
+    var q = Q[S.qi], N = q.items.length; if (!Array.isArray(S.quiz[S.qi])) S.quiz[S.qi] = [];
+    var open = S.quiz[S.qi];
+    function sum() { return open.reduce(function (t, i) { return t + q.items[i].v; }, 0); }
+    function isOpen(i) { return open.indexOf(i) >= 0; }
+    var el = scr('<p class="kick">Stap 2 · kijk wat erin zit</p><div class="dots">' + Q.map(function (_, i) { return '<i class="' + (i <= S.qi ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+      '<h2>' + q.q + ' <em>' + q.e + '</em></h2><p class="lead">' + q.s + '</p>' +
+      '<div class="sum"><span>Samen per maand</span><b id="qt">' + eur(sum()) + '</b><i id="qn"></i></div>' +
+      '<div class="tiles" id="tl">' + q.items.map(function (it, i) { var on = isOpen(i); return '<button type="button" class="tile' + (on ? ' on' : '') + '" data-i="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '"><i class="ic" aria-hidden="true">' + it.ic + '</i><span class="nm">' + it.n + (it.d ? '<small>' + it.d + '</small>' : '') + '</span><b class="am">' + (on ? '+ ' + eur(it.v) : '€ ?') + '</b></button>'; }).join('') + '</div><div id="rv"></div>');
+    function status() { $('qn').textContent = open.length === N ? 'Alles open' : open.length + ' van ' + N + ' open'; }
+    function here() { return cur === 'quiz' && Q[S.qi] === q && stage.firstChild === el; }
+    function done() {
+      if (!here()) return;
+      $('rv').innerHTML = '<div class="reveal"><div class="ans">' + q.t + '</div><div class="verd">' + q.v + '</div><p>' + q.l + '</p><p class="src">' + q.src + '</p></div>';
+      setFoot('<button class="btn" id="n">' + (S.qi < Q.length - 1 ? 'Volgende' : 'Nu jouw leven') + '</button>');
+      $('n').onclick = function () { if (S.qi < Q.length - 1) { S.qi++; render(); } else { S.lifeStep = 0; go('life'); } };
+      setTimeout(function () { if (here()) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }); }, 60);
+    }
+    function openTile(i) {
+      if (!here() || isOpen(i)) return; var was = sum(); open.push(i);
+      var b = el.querySelector('.tile[data-i="' + i + '"]'); b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); b.querySelector('.am').textContent = '+ ' + eur(q.items[i].v);
+      countTo($('qt'), was, sum()); status(); save();
+      if (open.length === N) setTimeout(done, 480);
+    }
+    $('tl').onclick = function (e) { var b = e.target.closest('.tile'); if (b) openTile(+b.dataset.i); };
+    status();
+    if (open.length === N) done();
+    else {
+      setFoot('<button class="btn gold" id="all">Open alles</button>');
+      $('all').onclick = function () { this.disabled = true; var k = 0; q.items.forEach(function (_, i) { if (!isOpen(i)) setTimeout(function () { openTile(i); }, (k++) * 170); }); };
+    }
+  };
+  var LIFE = [
+    { k: 'home', list: HOME, h: 'Waar woon je <em>rond je 35ste?</em>', s: 'Kies wat je voor je ziet. Je kunt het straks nog aanpassen.' },
+    { k: 'who', list: WHO, h: 'Alleen of <em>samen?</em>', s: 'Samen deel je de huur of hypotheek en de vaste lasten.' },
+    { k: 'move', list: MOVE, h: 'Hoe kom je <em>ergens?</em>', s: '' },
+    { k: 'kids', list: KIDS, h: 'Kinderen <em>in beeld?</em>', s: 'Geen goed of fout. Het gaat om het plaatje.' },
+    { k: 'fun', list: FUN, h: 'En het <em>leuke</em> deel?', s: "Uit eten, vakantie, hobby's, spullen." },
+    { k: 'work', list: WORK, h: 'En je <em>werk?</em>', s: 'Dit kost niets extra. Het telt straks mee voor later.' }
+  ];
+  R.life = function () {
+    var st = LIFE[S.lifeStep], anySel = S[st.k] !== null;
+    function tot() { return S.home ? life(true).tot : 0; }
+    var el = scr('<p class="kick">Stap 3 · bouw je leven</p><div class="dots">' + LIFE.map(function (_, i) { return '<i class="' + (i <= S.lifeStep ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+      '<h2>' + st.h + '</h2>' + (st.s ? '<p class="lead">' + st.s + '</p>' : '') +
+      '<div class="opts" id="o">' + st.list.map(function (o) { var pr = o.v === undefined ? '' : (o.v ? eur(st.k === 'home' || st.k === 'kids' ? o.v * (S.who === 'duo' && S.lifeStep > 1 ? 0.5 : 1) : o.v) : '€ 0'); return optHtml(o, S[st.k] === o.id, pr); }).join('') + '</div>' +
+      (st.k === 'home' ? '<div style="height:10px"></div><div class="card"><h3>Komt er altijd bij</h3><p>Bij elk huis horen <b>energie, water, gemeentebelasting, internet en verzekeringen</b>. Die zetten we vanzelf op je prijskaartje, samen met je boodschappen.</p></div>' : '') +
+      '<div class="spacer"></div><div class="mini"><span>Prijskaartje</span><span class="mr"><i class="dl" id="dl"></i><b id="mt">' + eur(tot()) + '</b></span></div>');
+    setFoot('<button class="btn" id="n"' + (anySel ? '' : ' disabled') + '>' + (S.lifeStep < LIFE.length - 1 ? 'Verder' : 'Laat mijn prijskaartje zien') + '</button>');
+    $('o').onclick = function (e) {
+      var o = e.target.closest('.opt'); if (!o) return; var was = tot(); S[st.k] = o.dataset.id; S.undo = null;
+      [].forEach.call(el.querySelectorAll('.opt'), function (c) { c.classList.toggle('on', c === o); c.setAttribute('aria-pressed', c === o ? 'true' : 'false'); });
+      var now = tot(), d = now - was, dl = $('dl'); $('mt').textContent = eur(now); $('n').disabled = false;
+      dl.textContent = was && d ? (d > 0 ? '+ ' + eur(d) : eur(d)) : ''; dl.className = 'dl' + (d < 0 ? ' neg' : ''); save();
+    };
+    $('n').onclick = function () { if (S.lifeStep < LIFE.length - 1) { S.lifeStep++; render(); } else go('bon'); };
+  };
+  function bonHtml(A) {
+    var h = '<div class="bonwrap"><div class="bon"><div class="hd"><b>JOUW LEVEN</b><span>rond je 35ste · per maand · geld van nu</span></div>', d = 0;
+    function ln(x) { d += 70; return '<div class="ln" style="animation-delay:' + d + 'ms"><span>' + x.n + (x.d ? '<small>' + x.d + '</small>' : '') + '</span><b>' + eur(x.v) + '</b></div>'; }
+    h += '<div class="grp"><span>Vast · komt elke maand terug</span></div>' + A.L.filter(function (x) { return x.fix; }).map(ln).join('');
+    h += '<div class="ln" style="animation-delay:' + (d += 70) + 'ms"><span><b>Vaste lasten</b></span><b>' + eur(A.fix) + '</b></div>';
+    h += '<div class="grp"><span>Vrij · hier kies je zelf</span></div>' + A.L.filter(function (x) { return !x.fix; }).map(ln).join('');
+    h += '<div class="sep"></div><div class="tot"><span>Totaal netto</span><b>' + eur(A.tot) + '</b></div><div class="rng">ergens tussen ' + eur(rN(A.tot * 0.9, 50)) + ' en ' + eur(rN(A.tot * 1.1, 50)) + '</div><div class="bar" aria-hidden="true">▌▍▌▏▍▌▌▏▍▎▌▍▏▌▍▌▎▍▌▏▌▍</div></div></div>';
+    return h;
+  }
+  /* wat scheelt het meest: één stap goedkoper per onderdeel */
+  function tweaks(A) {
+    var out = [];
+    function tryIt(k, id, lab) { var old = S[k]; S[k] = id; var d = life().tot - A.tot; S[k] = old; if (d <= -30) out.push({ k: k, id: id, d: d, lab: lab }); }
+    function lower(list, curId) { var c = pick(list, curId), best = null; if (!c) return null; list.forEach(function (o) { if (o.v < c.v && (!best || o.v > best.v)) best = o; }); return best; }
+    if (S.who === 'solo') tryIt('who', 'duo', 'Samen wonen');
+    var h = lower(HOME, S.home), m = lower(MOVE, S.move), f = lower(FUN, S.fun);
+    if (h) tryIt('home', h.id, h.n); if (m) tryIt('move', m.id, m.n); if (f) tryIt('fun', f.id, f.n);
+    return out.sort(function (a, b) { return a.d - b.d; }).slice(0, 3);
+  }
+  function ladder(A) {
+    var rows = [['Minimumloon, voltijds', REF.wml], ['Startsalaris hbo, gemiddeld', REF.hbo], ['Modaal: wat de meeste mensen verdienen', REF.modaal], ['Twee keer modaal', 2 * REF.modaal], [A.sh < 1 ? 'Jouw deel van dit leven' : 'Dit leven', A.bruto, 1]];
+    rows.sort(function (a, b) { return a[1] - b[1] || (a[2] ? -1 : 1); });
+    var mx = Math.max(110000, A.bruto);
+    var txt = A.bruto <= REF.wml ? 'Dit leven past bij een voltijdbaan rond het minimumloon.' : (A.bruto <= REF.hbo * 1.03 ? 'Dit zit rond een startsalaris. Dichterbij dan je misschien dacht.' : (A.bruto <= REF.modaal * 1.05 ? 'Dit zit rond modaal. Daar kom je meestal in een paar jaar werken.' : (A.bruto <= 2 * REF.modaal ? 'Dit is meer dan modaal. Daar groei je in jaren naartoe, of je doet het samen.' : 'Dit is meer dan twee keer modaal. Dat begint niemand mee: het is iets om naartoe te groeien, of je kiest anders.')));
+    return '<div class="card" style="margin-top:10px"><h3>Waar zit dat?</h3><div class="lad">' + rows.map(function (r) { return '<div' + (r[2] ? ' class="me"' : '') + '><span>' + r[0] + '</span><b>' + eur(r[1]) + '</b><i style="width:' + Math.max(4, r[1] / mx * 100).toFixed(0) + '%"></i></div>'; }).join('') + '</div><p>' + txt + '</p><p class="src">Bruto per jaar, met vakantiegeld. Rijksoverheid, hbo-monitor en CPB.</p></div>';
+  }
+  R.bon = function () {
+    var A = life(), net = A.tot * 12, taxp = Math.max(0, Math.min(60, (A.bruto - net) / A.bruto * 100));
+    var g = S.guess, msg;
+    if (!g) msg = 'Je had nog geen bedrag. <b>Nu heb je er een dat van jou is.</b>';
+    else if (A.bruto < g * 0.9) msg = 'Jij had ' + eur(g) + ' in je hoofd. Dit leven kan al met <b>± ' + eur(A.bruto) + '</b>. Dat geeft ruimte.';
+    else if (A.bruto > g * 1.1) msg = 'Jij had ' + eur(g) + ' in je hoofd. Dit leven komt uit op <b>± ' + eur(A.bruto) + '</b>. Nu weet je waar je naartoe werkt.';
+    else msg = 'Jij had ' + eur(g) + ' in je hoofd. <b>Daar zit je vlakbij.</b> Goed gevoel voor geld.';
+    var T = tweaks(A);
+    var el = scr('<p class="kick">Je prijskaartje</p><h2>Dit kost <em>jouw</em> leven.</h2>' + bonHtml(A) +
+      '<div class="cmp"><div><span>Netto per maand</span><b>' + eur(A.tot) + '</b></div><div class="hi"><span>Bruto per jaar</span><b>± ' + eur(A.bruto) + '</b></div></div>' +
+      '<div class="ins">' + msg + '</div>' + ladder(A) +
+      (T.length || S.undo ? '<p class="kick" style="margin-top:16px">Wat scheelt het meest?</p><div class="tw" id="tw">' + T.map(function (t, i) { return '<button type="button" data-i="' + i + '">' + t.lab + '<b>' + eur(t.d) + '</b></button>'; }).join('') + (S.undo ? '<button type="button" data-u="1">↩ Zet terug</button>' : '') + '</div>' : '') +
+      '<div class="card" style="margin-top:14px"><h3>Waarom bruto meer is</h3><div class="tax"><i class="n" style="width:' + (100 - taxp).toFixed(0) + '%"></i><i class="b" style="width:' + taxp.toFixed(0) + '%"></i></div><div class="leg"><span style="--c:var(--mint)">voor jou</span><span style="--c:var(--coral)">belasting en premies ± ' + taxp.toFixed(0) + '%</span></div><p style="margin-top:8px">Van elke euro die je baas betaalt, gaat eerst een deel naar belasting. Wat overblijft is <b>netto</b>: dat komt op je rekening.</p></div>');
+    setFoot('<button class="btn" id="n">En wat wil je eerst?</button><button class="btn ghost" id="e">Pas mijn leven aan</button>');
+    var tw = el.querySelector('#tw');
+    if (tw) tw.onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.u) { S[S.undo.k] = S.undo.old; S.undo = null; } else { var t = T[+b.dataset.i]; S.undo = { k: t.k, old: S[t.k] }; S[t.k] = t.id; }
+      render();
+    };
+    $('n').onclick = function () { go('goals'); };
+    $('e').onclick = function () { S.lifeStep = 0; go('life'); };
+  };
+  R.goals = function () {
+    var list = GOALS.filter(function (g) { return !(g.id === 'uit' && S.thuis === 0); });
+    function html() { return list.map(function (g) { var on = S.goals.indexOf(g.id) >= 0; return optHtml(g, on, eur(goalCost(g))); }).join(''); }
+    var el = scr('<p class="kick">Stap 4 · eerst dit</p><h2>Wat wil je <em>eerst?</em></h2><p class="lead">Kies er maximaal drie. Dit worden de punten op je route.</p>' +
+      '<div class="opts" id="o">' + html() + '</div>' +
+      '<div id="ownbox"' + (S.goals.indexOf('vrij') >= 0 ? '' : ' hidden') + ' style="margin-top:10px">' + slider('own', 'Iets anders: hoeveel?', 250, 25000, 250, S.own, eur, 'Een opleiding, een bruiloft, je eigen bedrijf, een camper.') + '</div>' +
+      '<p class="small" style="margin-top:12px">' + (S.who === 'duo' ? 'Het koophuis is jouw helft. ' : '') + 'Richtbedragen. Het goedkoopste doel komt eerst op je route.</p>');
+    function ft() { setFoot('<button class="btn" id="n">' + (S.goals.length ? 'Verder' : 'Verder zonder doelen') + '</button>'); $('n').onclick = function () { go('later'); }; }
+    ft();
+    $('o').onclick = function (e) {
+      var o = e.target.closest('.opt'); if (!o) return; var id = o.dataset.id, i = S.goals.indexOf(id);
+      if (i >= 0) S.goals.splice(i, 1); else { if (S.goals.length >= 3) { toast('Maximaal drie. Tik er eerst een uit.'); return; } S.goals.push(id); }
+      $('o').innerHTML = html(); $('ownbox').hidden = S.goals.indexOf('vrij') < 0; ft(); save();
+    };
+    bindSlider('own', eur, function (v) { S.own = v; $('o').innerHTML = html(); });
+  };
+  R.later = function () {
+    function html() {
+      var X = laterAt(REF.aowAge), d = 0, h = '<div class="bonwrap"><div class="bon"><div class="hd"><b>LATER</b><span>als je niet meer werkt · per maand · geld van nu</span></div>';
+      X.L.forEach(function (x) { if (x.v === x.was) return; d += 90; h += '<div class="ln x" style="animation-delay:' + d + 'ms"><span>' + x.n + '</span><b>' + eur(x.was) + '</b></div><div class="ln" style="animation-delay:' + (d + 40) + 'ms"><span><small>' + x.note + '</small></span><b>' + eur(x.v) + '</b></div>'; });
+      h += '<div class="ln" style="animation-delay:' + (d += 90) + 'ms"><span>De rest van je leven<small>blijft hetzelfde</small></span><b>' + eur(X.L.filter(function (x) { return x.v === x.was; }).reduce(function (s, x) { return s + x.v; }, 0)) + '</b></div>';
+      h += '<div class="sep"></div><div class="ln" style="animation-delay:' + (d += 90) + 'ms"><span><b>Nodig per maand</b></span><b>' + eur(X.tot) + '</b></div>';
+      h += '<div class="grp"><span>Dit krijg je vanaf ± ' + REF.aowAge + '</span></div>';
+      h += '<div class="ln min' + (S.aow ? '' : ' x') + '" style="animation-delay:' + (d += 90) + 'ms"><span>AOW van de staat<small>' + (S.aow ? (X.A.sh < 1 ? 'jouw deel als je samenwoont' : 'als je alleen woont') : 'jij rekent zonder') + '</small></span><b>− ' + eur(S.aow ? X.aow : (X.A.sh < 1 ? REF.aowPair : REF.aowAlone)) + '</b></div>';
+      h += '<div class="ln min" style="animation-delay:' + (d += 90) + 'ms"><span>Pensioen via je werk<small>' + (S.work === 'zzp' ? 'als eigen baas regel je dit zelf' : 'bouwt je baas voor je op, bij het salaris van dit leven') + '</small></span><b>− ' + eur(X.pen) + '</b></div>';
+      h += '<div class="sep"></div><div class="tot self"><span>Zelf regelen</span><b>' + eur(X.gap) + '</b></div><div class="rng">per maand, vanaf je ' + ord(REF.aowAge) + '</div></div></div>';
+      h += '<div class="card" style="margin-top:14px"><h3>Wat dit betekent</h3><p>' + (X.gap < 20 ? 'Vanaf je ' + ord(REF.aowAge) + ' dekken AOW en pensioen dit leven. <b>Daar hoef je zelf niets voor te doen</b>, behalve werken.' : (X.gap > X.tot * 0.6 ? 'Vanaf je ' + ord(REF.aowAge) + ' regel je het grootste deel zelf: <b>' + eur(X.gap) + ' per maand</b>.' : 'Vanaf je ' + ord(REF.aowAge) + ' komt het grootste deel vanzelf. Alleen die <b>' + eur(X.gap) + ' per maand</b> regel je zelf.')) + ' Wil je <b>eerder</b> stoppen? Dan betaal je de jaren tot je AOW helemaal zelf. Hoe dat uitpakt zie je op je route.</p></div>';
+      return h;
+    }
+    var el = scr('<p class="kick">Stap 5 · het laatste punt</p><h2>En ooit: stoppen wanneer <em>jij</em> wilt.</h2><p class="lead">Als je stopt met werken heb je minder nodig. Je krijgt dan ook elke maand geld: AOW van de staat en pensioen via je werk.</p>' +
+      '<div id="lb">' + html() + '</div>' +
+      '<p class="small" style="margin-top:14px">Denk je dat de AOW er dan niet meer is? <button type="button" class="link" id="aow">' + (S.aow ? 'Reken zonder AOW' : 'Reken weer met AOW') + '</button></p>');
+    setFoot('<button class="btn" id="n">Laat mijn route zien</button>');
+    $('aow').onclick = function () { S.aow = S.aow ? 0 : 1; this.textContent = S.aow ? 'Reken zonder AOW' : 'Reken weer met AOW'; $('lb').innerHTML = html(); save(); };
+    $('n').onclick = function () { go('path'); };
+  };
+  /* grafiek: je geld voor later tegen wat je nodig hebt om te stoppen */
+  function chart(Rm, Rl, Rh) {
+    var W = 340, H = 190, L = 12, Rr = 18, T = 26, B = 26, a0 = S.age, a1 = Math.min(75, Math.max(60, (Rm.free || 70) + 4));
+    function cut(R2) { return R2.pts.filter(function (p) { return p.a <= a1; }); }
+    var mid = cut(Rm), lo = cut(Rl), hi = cut(Rh), fr = Rm.free;
+    var ref = fr ? mid.filter(function (p) { return p.a === fr; })[0].need : mid[mid.length - 1].need;
+    var top = Math.max(ref * 1.35, hi[hi.length - 1].v * 1.05, 5000);
+    var x = function (a) { return L + (W - L - Rr) * (a - a0) / Math.max(1, a1 - a0); }, y = function (v) { return H - B - (H - T - B) * Math.min(v, top) / top; };
+    var pth = function (arr, k) { return arr.map(function (p, i) { return (i ? 'L' : 'M') + x(p.a).toFixed(1) + ' ' + y(p[k]).toFixed(1); }).join(' '); };
+    var band = 'M' + hi.map(function (p) { return x(p.a).toFixed(1) + ' ' + y(p.v).toFixed(1); }).join(' L') + ' L' + lo.slice().reverse().map(function (p) { return x(p.a).toFixed(1) + ' ' + y(p.v).toFixed(1); }).join(' L') + ' Z';
+    var nd = mid.filter(function (p) { return p.need <= top; });
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Je geld voor later, tegen wat je nodig hebt om te stoppen">';
+    s += '<path class="band" d="' + band + '"/>';
+    if (nd.length > 1) s += '<path class="needl" d="' + pth(nd, 'need') + '"/><text class="go" text-anchor="' + (x(nd[0].a) > W - 140 ? 'end' : 'start') + '" x="' + (x(nd[0].a) > W - 140 ? x(nd[0].a) - 8 : x(nd[0].a) + 4).toFixed(1) + '" y="' + Math.max(12, y(nd[0].need) + (x(nd[0].a) > W - 140 ? 4 : -6)).toFixed(1) + '">genoeg om te stoppen</text>';
+    s += '<path class="mid" d="' + pth(mid, 'v') + '"/>';
+    [30, 40, 50, 60, 70].forEach(function (a) { if (a > a0 + 3 && a < a1 - 2) s += '<text x="' + x(a).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + a + '</text>'; });
+    s += '<text x="' + L + '" y="' + (H - 8) + '">' + a0 + ' jaar</text>';
+    if (fr) { var pv = mid.filter(function (p) { return p.a === fr; })[0].v; s += '<circle class="dot" cx="' + x(fr).toFixed(1) + '" cy="' + y(pv).toFixed(1) + '" r="5.5"/><text class="em" text-anchor="middle" x="' + x(fr).toFixed(1) + '" y="' + (y(pv) - 12).toFixed(1) + '">🏝️</text>'; }
+    return s + '</svg>';
+  }
+  function solve(target) {
+    var b2 = S.m2, b3 = S.m3, lo = 0, hi = 1, ok = null;
+    function set(u) { S.m2 = Math.min(800, Math.ceil((b2 + (800 - b2) * u) / 25) * 25); S.m3 = Math.min(1500, Math.ceil((b3 + (1500 - b3) * u) / 25) * 25); }
+    function reach(u) { set(u); var f = route(REF.rMid).free; return f !== null && f <= target; }
+    if (reach(0)) { set(0); return { ok: 1, same: 1 }; }
+    if (!reach(1)) { set(1); return { ok: 0, free: route(REF.rMid).free }; }
+    for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; if (reach(m)) { hi = m; ok = m; } else lo = m; }
+    set(ok === null ? 1 : hi); return { ok: 1 };
+  }
+  R.path = function () {
+    initPath();
+    var st = stu(), g = startWork(), se = settle(), prev = {};
+    var el = scr('<p class="kick">Stap 6 · je route</p><h2>Dit is <em>jouw</em> route.</h2>' +
+      '<div class="pin"><div class="strip" id="strip"></div></div>' +
+      '<p class="small" id="cap" style="margin-top:10px"></p>' +
+      '<p class="kick" style="margin-top:18px">Draai aan de knoppen</p><div class="ins" id="ins" style="margin-top:0"></div>' +
+      (st ? slider('m1', S.where === 'tussen' ? 'Nu al opzij' : 'Nu, tijdens je opleiding', 0, 300, 10, S.m1, eur, 'Tot je ' + ord(g) + '. ' + (S.over > 0 ? 'Je houdt nu ' + eur(S.over) + ' over.' : (S.over < 0 ? 'Je komt nu tekort: laat deze gerust op € 0.' : 'Je houdt nu niets over: € 0 is ook goed.'))) : '') +
+      slider('m2', st ? 'Met je eerste baan' : 'Nu, met je eerste baan', 0, 800, 25, S.m2, eur, 'Tot je ' + ord(se) + '. ' + (!st && S.over > 0 ? 'Je houdt nu ' + eur(S.over) + ' over. ' : '') + 'Startsalarissen: van ± € 2.400 bruto per maand (minimumloon, voltijds) tot ± € 3.300 (hbo, gemiddeld).') +
+      slider('m3', 'Daarna, als je gesetteld bent', 0, 1500, 25, S.m3, eur, 'Van je ' + ord(se) + ' tot je stopt. Staat nu op ongeveer een tiende van wat je leven kost.') +
+      '<p class="kick" style="margin-top:18px">Eerder stoppen? Tik een leeftijd</p><div class="chips" id="sv">' + [55, 60, 65].map(function (a) { return '<button type="button" class="chip" data-a="' + a + '">' + a + '</button>'; }).join('') + '</div><p class="small" style="margin-top:8px">De knoppen draaien dan zelf naar wat daarvoor nodig is.</p>' +
+      '<div class="card" style="margin-top:16px"><h3>Je geld voor later</h3><div class="path" id="pc"></div><div class="leg2"><span><i></i>jouw pot, middenweg</span><span><i class="b"></i>kan mee- of tegenvallen</span><span><i class="n"></i>genoeg om te stoppen</span></div><p style="margin-top:10px">Hoe later je stopt, hoe minder je nodig hebt. Waar de lijnen elkaar raken, wordt werken een keuze.</p></div>' +
+      '<div class="card"><h3>Sparen of beleggen?</h3><p>Voor je doelen van de komende jaren reken ik met <b>sparen</b>: dat geld moet er gewoon zijn. Voor later reken ik met <b>beleggen</b>: gemiddeld 4% per jaar boven de inflatie, met jaren waarin het daalt. Dat kan alleen met geld dat je lang niet nodig hebt.</p></div>' +
+      '<div class="card"><h3>Geen snel-rijk-verhaal</h3><p>Hier zit geen truc in. Wat het werk doet is <b>tijd</b>. En een bedrag dat je volhoudt zonder dat je leven er saai van wordt.</p></div>' +
+      '<p class="small" style="margin-top:10px">Alles per maand, in geld van nu. Begin klein en schuif mee met je salaris.</p>');
+    setFoot('<button class="btn" id="n">Mijn eerste stap</button>');
+    function paint() {
+      var Rm = route(REF.rMid), Rl = route(REF.rLow), Rh = route(REF.rHigh), G = goalList();
+      var stops = [{ ic: '📍', big: String(S.age), sub: 'nu' }], miss = [];
+      G.forEach(function (x) { var h = Rm.hits.filter(function (y) { return y.g.id === x.g.id; })[0]; if (!h) miss.push(x.g); stops.push({ ic: x.g.ic, big: h ? String(Math.floor(h.a)) : '', sub: x.g.k, off: !h, id: x.g.id }); });
+      stops.push({ ic: '🏝️', big: Rm.free ? String(Rm.free) : '', sub: 'stoppen', end: 1, off: !Rm.free, id: 'free' });
+      $('strip').innerHTML = stops.map(function (s2) { var ch = s2.id && prev[s2.id] !== undefined && prev[s2.id] !== s2.big; if (s2.id) prev[s2.id] = s2.big; return '<div class="stop' + (s2.end ? ' last' : '') + (s2.off ? ' off' : '') + '"><i class="b" aria-hidden="true">' + s2.ic + '</i><span>' + s2.sub + '</span><b' + (ch ? ' class="bump"' : '') + '>' + (s2.big ? s2.big + '<small> jaar</small>' : 'nog niet') + '</b></div>'; }).join('');
+      var fl = Rl.free, fh = Rh.free, cap = '';
+      if (miss.length) cap += 'Met deze bedragen ' + zin(miss[0], 'nog niet') + '. Draai een knop omhoog. ';
+      if (!Rm.free) cap += 'Stoppen is nog niet rond: vanaf je ' + ord(REF.aowAge) + ' heb je ' + eur(Rm.at70.have) + ' van de ' + eur(Rm.at70.need) + ' per maand.';
+      else if (fh && fl && fh !== fl) cap += 'Stoppen kan ergens tussen je ' + ord(fh) + ' en je ' + ord(fl) + '. Beleggen kan mee- en tegenvallen.';
+      else if (Rm.free === REF.aowAge) cap += 'Vanaf je ' + ord(REF.aowAge) + ' dekken AOW en pensioen je leven.';
+      $('cap').textContent = cap; $('cap').hidden = !cap;
+      /* één duwtje: wat doet € 50 erbij in de fase waarin je nu zit */
+      var key = st ? 'm1' : 'm2', o2 = { m1: S.m1, m2: S.m2, m3: S.m3 }; o2[key] += 50; var Ra = route(REF.rMid, o2), txt = '';
+      var h0 = Rm.hits[0], h1 = Ra.hits[0];
+      if (G.length && h1 && (!h0 || h0.a - h1.a > 0.12)) txt = '<b>€ 50 per maand erbij, nu al?</b> Dan ' + zin(G[0].g, '<b>' + (h0 ? eerder(h0.a - h1.a) : 'op je ' + ord(Math.floor(h1.a))) + '</b>') + '.';
+      else if (Rm.free && Ra.free && Ra.free < Rm.free) txt = '<b>€ 50 per maand erbij, nu al?</b> Dan kun je <b>' + (Rm.free - Ra.free) + ' jaar eerder</b> stoppen. Je legt er zelf maar een klein deel van in: tijd doet de rest.';
+      else { var per = Math.pow(1 + REF.rMid, 65 - S.age); txt = 'Elke euro die je nu voor later weglegt, is op je 65ste ongeveer <b>€ ' + per.toFixed(1).replace('.', ',') + '</b> waard. Tijd doet het werk, niet het bedrag.'; }
+      if (S.m1 + S.m2 + S.m3 === 0) txt = 'Alles staat op € 0. Dat mag. Draai er één open en kijk wat er op je route gebeurt.';
+      $('ins').innerHTML = txt;
+      $('pc').innerHTML = chart(Rm, Rl, Rh);
+      [].forEach.call(el.querySelectorAll('#sv .chip'), function (c) { c.classList.toggle('on', Rm.free !== null && Rm.free <= +c.dataset.a); });
+    }
+    function sync() { ['m1', 'm2', 'm3'].forEach(function (k) { var e2 = $(k); if (e2) { e2.value = S[k]; fill(e2); $(k + '-v').textContent = eur(S[k]); } }); }
+    if (st) bindSlider('m1', eur, function (v) { S.m1 = v; paint(); });
+    bindSlider('m2', eur, function (v) { S.m2 = v; paint(); });
+    bindSlider('m3', eur, function (v) { S.m3 = v; paint(); });
+    el.querySelector('#sv').onclick = function (e) {
+      var c = e.target.closest('.chip'); if (!c) return; var t = +c.dataset.a, r = solve(t); sync(); paint(); save();
+      toast(r.same ? 'Dat haal je al met deze route.' : (r.ok ? 'Zo haal je ' + t + '. Kijk naar je knoppen.' : (r.free ? t + ' lukt niet met dit leven. Met alles open: ' + r.free + '.' : t + ' lukt niet met dit leven, ook niet met alles open.')));
+    };
+    paint();
+    $('n').onclick = function () { go('end'); };
+  };
+  function firstStep(Rm) {
+    var st = stu(), g = startWork(), G = goalList(), h = Rm.hits[0], tr = '', amt = st && S.m1 > 0 ? S.m1 : (st ? 0 : S.m2);
+    for (var i = 0; i < TRADE.length; i++) if (amt <= TRADE[i][0]) { tr = TRADE[i][1]; break; }
+    var goal = h ? ' Daarmee ' + zin(h.g, 'op je ' + ord(Math.floor(h.a))) + '.' : '';
+    if (S.over < 0) return { t: 'Eerst rondkomen', s: 'Dat is stap één. Je hoeft het niet alleen te doen. Geldfit denkt gratis en anoniem mee: geldfit.nl of 0800-8115.', txt: 'eerst rondkomen' };
+    if (amt > 0) return { t: eur(amt) + ' per maand, vanaf nu', s: 'Dat is ongeveer ' + tr + '. Schrijf het automatisch over naar je spaarrekening, op de dag dat je geld binnenkomt.' + goal, txt: eur(amt) + ' per maand, vanaf nu' };
+    if (st && S.m2 > 0) return { t: 'Zet een aparte spaarrekening klaar', s: 'Dat kost niets en kan vandaag. Op je ' + ord(g) + ', bij je eerste salaris, gaat er ' + eur(S.m2) + ' per maand naartoe.' + goal, txt: eur(S.m2) + ' per maand vanaf mijn eerste salaris' };
+    return { t: 'Kies een bedrag dat je niet mist', s: 'Ga terug en draai aan de knoppen. € 25 is ook een begin.', txt: '' };
+  }
+  function shareText() {
+    var A = life(), Rm = route(REF.rMid), F = firstStep(Rm);
+    return 'Mijn route van Knopenteller\n' + 'Het leven dat ik wil kost ± ' + eur(A.tot) + ' per maand (± ' + eur(A.bruto) + ' bruto per jaar).\n' +
+      Rm.hits.map(function (h) { return (h.g.em || h.g.ic) + ' ' + h.g.n + ': op mijn ' + ord(Math.floor(h.a)) + '\n'; }).join('') +
+      (Rm.free ? '🏝️ Stoppen wanneer ik wil: op mijn ' + ord(Rm.free) + '\n' : '') + (F.txt ? 'Eerste stap: ' + F.txt + '.\n' : '') + 'Wat kost jouw leven? ' + (/github\.io$/.test(location.hostname) ? location.origin + location.pathname : 'knopentellen.nl');
+  }
+  R.end = function () {
+    initPath();
+    var A = life(), Rm = route(REF.rMid), Rl = route(REF.rLow), Rh = route(REF.rHigh), F = firstStep(Rm), G = goalList(), m3 = S.m3 || 0;
+    var goals = G.map(function (x) { var h = Rm.hits.filter(function (y) { return y.g.id === x.g.id; })[0]; return '<span class="gl"><i aria-hidden="true">' + x.g.ic + '</i><span>' + x.g.n + (h ? ' · op mijn ' + ord(Math.floor(h.a)) : ' · nog niet op de route') + '</span></span>'; });
+    var withSave = rN(brutoOf(A.tot + m3), 1000);
+    scr('<p class="kick">Klaar</p><h2>Je hebt nu wat de meeste mensen <em>nooit</em> uitrekenen.</h2>' +
+      '<div class="end"><span class="k">Mijn route</span><h3>' + (Rm.hits.length ? 'Eerst ' + Rm.hits[0].g.n.toLowerCase() + ', op mijn ' + ord(Math.floor(Rm.hits[0].a)) + '.' : (Rm.free ? 'Stoppen kan op mijn ' + ord(Rm.free) + '.' : 'Ik weet wat mijn leven kost.')) + '</h3><dl>' +
+      '<div><dt>Het leven dat ik wil</dt><dd>' + eur(A.tot) + ' per maand<small>± ' + eur(A.bruto) + ' bruto per jaar · waarvan ' + eur(A.fix) + ' vaste lasten' + (m3 > 0 ? ' · met mijn route erbij ± ' + eur(withSave) : '') + '</small></dd></div>' +
+      (goals.length ? '<div><dt>Mijn doelen</dt><dd>' + goals.join('') + '</dd></div>' : '') +
+      '<div><dt>Stoppen wanneer ik wil</dt><dd>' + (Rm.free ? 'Op mijn ' + ord(Rm.free) : 'Nog niet rond') + '<small>' + (Rm.free ? (Rh.free && Rl.free && Rh.free !== Rl.free ? 'ergens tussen ' + Rh.free + ' en ' + Rl.free + ', want beleggen kan mee- en tegenvallen' : (Rm.free === REF.aowAge ? 'dan dekken AOW en pensioen dit leven' : 'met dit leven en deze route')) : 'vanaf mijn ' + ord(REF.aowAge) + ' heb ik ' + eur(Rm.at70.have) + ' van de ' + eur(Rm.at70.need) + ' per maand') + '</small></dd></div></dl>' +
+      '<div class="first"><span>Eerste stap</span><b>' + F.t + '</b><small>' + F.s + '</small></div></div>' +
+      '<div class="card" style="margin-top:12px"><h3>Laat dit thuis zien</h3><p>Vraag je ouders wat hún leven kostte toen ze 35 waren. En of ze weten wanneer zij kunnen stoppen. Voor hen is er de volledige <a class="link" href="https://countingbuttons.com/nl/" target="_blank" rel="noopener">Knopenteller</a>.</p></div>' +
+      '<div class="card"><h3>Als je je cijfers kent</h3><p>Heb je straks een baan en een loonstrook? Dan rekent de volledige Knopenteller het precies door, met je eigen bedragen.</p></div>' +
+      '<p class="small" style="margin-top:12px">Geen advies, wel inzicht. Dit zijn richtbedragen en schattingen. <button type="button" class="link" id="src">Waar komen de bedragen vandaan?</button></p>');
+    setFoot('<button class="btn" id="sh">Kopieer mijn route</button><button class="btn ghost" id="re">Draai nog eens aan de knoppen</button>');
+    $('re').onclick = function () { hist.pop(); cur = 'path'; render(true); };
+    $('src').onclick = sheet;
+    $('sh').onclick = function () {
+      var t = shareText(), ok = function () { toast('Gekopieerd. Plak hem in een chat.'); };
+      try { navigator.clipboard.writeText(t).then(ok, function () { fallbackCopy(t); }); } catch (e) { fallbackCopy(t); }
+    };
+  };
+  function fallbackCopy(t) {
+    var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:0;top:0;opacity:0'; document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); toast(ok ? 'Gekopieerd. Plak hem in een chat.' : 'Kopiëren lukt hier niet.');
+  }
+  function toast(t) { var o = document.querySelector('.toast'); if (o) o.remove(); var d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
+  function sheet() {
+    var d = document.createElement('div'); d.className = 'sheet';
+    d.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Waar komen de bedragen vandaan?"><h3>Waar komen de bedragen vandaan?</h3>' +
+      '<p>Dit is een conceptversie. Alle bedragen zijn afgeronde richtbedragen voor Nederland, in geld van nu. Jouw situatie kan flink afwijken.</p>' +
+      '<h4>Kosten van je leven</h4><ul><li>Auto: het Nibud noemt € 340 tot € 675 per maand voor een eigen auto. De verdeling over benzine, verzekering en de rest is een eigen schatting.</li><li>Huur vrije sector: NVM en VGM NL, gemiddeld rond € 1.650 tot € 1.900 bij een nieuw contract (2025 en 2026).</li><li>Kinderen: Nibud-richtlijn, ongeveer 15% van het besteedbaar inkomen voor één kind en 25% voor twee.</li><li>Zorgverzekering: gemiddelde basispremie € 157 per maand plus eigen risico (2026).</li><li>Boodschappen, energie en verzekeringen: bandbreedtes op basis van Nibud-cijfers (2026).</li><li>Student op kamers: Nibud Studentenonderzoek, gemiddelde huur € 561.</li><li>Studieschuld: gemiddeld € 18.200 (begin 2025). Aflossen in 35 jaar tegen 2,70% rente (DUO, 2027) is ongeveer € 37 per maand per € 10.000. DUO kijkt ook naar je inkomen.</li><li>Koophuis, vrije tijd, kleding en onverwacht: eigen schattingen, nog na te lopen.</li></ul>' +
+      '<h4>Wat mensen verdienen</h4><ul><li>Minimumloon: € 15,29 per uur vanaf 1 januari 2027 (Rijksoverheid). Bij 36 uur en met vakantiegeld is dat ongeveer € 31.000 per jaar.</li><li>Startsalaris hbo: gemiddeld € 3.279 bruto per maand (hbo-monitor 2026).</li><li>Modaal: € 50.000 bruto per jaar, raming van het CPB voor 2027.</li></ul>' +
+      '<h4>Je doelen</h4><ul><li>Rijbewijs: gemiddeld € 3.625 in de eerste helft van 2026 (CBR).</li><li>Eigen geld voor een koophuis: starters namen begin 2026 gemiddeld ongeveer € 47.800 mee.</li><li>Buffer: twee maanden van wat je nu uitgeeft, minstens € 1.000. Eigen vuistregel.</li><li>Eerste auto, verre reis en op jezelf wonen: eigen schattingen.</li></ul>' +
+      '<h4>Later</h4><ul><li>AOW: SVB, januari 2027. Netto € 1.612,57 alleenstaand en € 1.104,96 per persoon samenwonend, met loonheffingskorting.</li><li>AOW-leeftijd: we rekenen met 70 voor wie nu rond de 20 is. Die leeftijd schuift mee met de levensverwachting.</li><li>Pensioen via werk: grove schatting (ongeveer 70% van je gemiddelde loon, min de AOW). Je echte pensioen hangt af van je werkgever en je loopbaan.</li><li>We rekenen tot je 92ste.</li></ul>' +
+      '<h4>Bruto en netto</h4><p>Een grove omrekening voor één verdiener in 2026, zonder toeslagen of hypotheekrenteaftrek.</p>' +
+      '<h4>Je route</h4><ul><li>Eerst gaan je bedragen naar je doelen, het goedkoopste eerst. Daarvoor rekenen we met sparen: 0,5% per jaar boven de inflatie.</li><li>Daarna gaat alles naar later. Daarvoor rekenen we met beleggen: 4% per jaar boven de inflatie als middenweg, met een band van 2,5% tot 5,5%. Beleggen kan ook tegenvallen.</li><li>Als je stopt met werken rekenen we met 1,5% per jaar boven de inflatie.</li></ul>' +
+      '<h4>Hulp bij geldzorgen</h4><p>Geldfit: gratis en anoniem, via geldfit.nl, WhatsApp of 0800-8115.</p>' +
+      '<p style="margin-top:12px">Geen advies, wel inzicht.</p><button class="btn ghost" style="margin-top:8px">Sluiten</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.btn')) d.remove(); });
+  }
+  function render(back) { prog(); (R[cur] || R.cover)(); if (back) stage.firstChild.classList.add('back'); stage.firstChild.scrollTop = 0; save(); }
+  window.__kt13 = { S: S, life: life, laterAt: laterAt, route: route, goalList: goalList, go: go, brutoOf: brutoOf, REF: REF, reset: reset, initPath: initPath, firstStep: firstStep, shareText: shareText, render: render };
+  render();
+})();
+</script>
+</body>
+</html>
