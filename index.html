@@ -309,6 +309,11 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .gl + .gl { margin-top: 4px; }
 .gl > i { display: grid; place-items: center; height: 1.35em; font-size: 1em; line-height: 1; }
 .gl svg.pasje { vertical-align: 0; }
+.inst { flex: none; width: 38px; height: 38px; margin-left: 10px; border-radius: 50%; display: grid; place-items: center; background: rgba(127,240,195,.14); border: 1.5px solid rgba(127,240,195,.55); }
+.inst svg { width: 21px; height: 21px; fill: none; stroke: var(--mint); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.inst:active { transform: scale(.94); }
+.inst.pulse { animation: instp 1.9s ease-out 3; }
+@keyframes instp { 0% { box-shadow: 0 0 0 0 rgba(127,240,195,.6); } 100% { box-shadow: 0 0 0 13px rgba(127,240,195,0); } }
 .strip::before { left: calc(50% / var(--n, 5)); right: calc(50% / var(--n, 5)); }
 #ins { margin: 2px 0 18px; padding: 16px 18px; border-width: 1.5px; font-size: 16.5px; line-height: 1.4; font-weight: 600; }
 #ins b { font-weight: 800; }
@@ -340,6 +345,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   <div class="top">
     <button class="back" id="back" aria-label="Terug" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="pbar" aria-hidden="true"><i id="pb"></i></div>
+    <button class="inst" id="inst" type="button" aria-label="Zet de app op je telefoon" title="Zet de app op je telefoon" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M12 7v7.2M9 11.4l3 3 3-3"/><path d="M10.4 18.4h3.2"/></svg></button>
     <button class="again" id="again" type="button" hidden>Opnieuw</button>
   </div>
   <div class="stage" id="stage"></div>
@@ -453,12 +459,20 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   var deferredInstall = null;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstall = e; });
   function isApp() { try { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } }
+  function installSheet() {
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var a = '<h4>Android</h4><p>Tik rechtsboven in je browser op de drie puntjes. Kies daarna <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.</p>';
+    var i = '<h4>iPhone</h4><p>Open deze pagina in Safari. Tik onderaan op het deel-icoon. Kies daarna <b>Zet op beginscherm</b>.</p>';
+    var d = document.createElement('div'); d.className = 'sheet';
+    d.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Zet de app op je telefoon"><h3>Zet de app op je telefoon</h3><p>Dan staat de knoop tussen je andere apps. Je route blijft bewaard.</p>' + (ios ? i + a : a + i) + '<button class="btn ghost" style="margin-top:12px">Sluiten</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.btn')) d.remove(); });
+  }
   function bindInstall() {
     var b = document.getElementById('inst'); if (!b) return;
     b.onclick = function () {
       if (deferredInstall) { var d = deferredInstall; deferredInstall = null; d.prompt(); return; }
-      var h = document.getElementById('insth');
-      h.textContent = /iphone|ipad|ipod/i.test(navigator.userAgent) ? 'Tik onderaan op het deel-icoon. Kies daarna "Zet op beginscherm".' : 'Tik op de drie puntjes van je browser. Kies daarna "App installeren" of "Toevoegen aan startscherm".'; h.hidden = false;
+      installSheet();
     };
   }
   /* ================= Rekenwerk ================= */
@@ -553,6 +567,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     $('pb').style.width = Math.min(100, (i + f) / (ORDER.length - 1) * 100) + '%';
     $('back').disabled = !hist.length && !(cur === 'quiz' && S.qi > 0) && !(cur === 'life' && S.lifeStep > 0);
     $('again').hidden = cur === 'cover';
+    $('inst').classList.toggle('pulse', cur === 'cover' || cur === 'end');
   }
   function go(id, back) {
     if (!back) hist.push({ id: cur, qi: S.qi, ls: S.lifeStep });
@@ -596,9 +611,9 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       '<div class="knoop">' + KNOOP + '</div><p class="kick">Knopenteller · voor als je net begint</p>' +
       '<h1>Wat kost het leven dat <em>jij</em> wilt?</h1>' +
       '<p class="lead">En wanneer kun je je rijbewijs, je reis of je eigen plek betalen? In vier minuten zie je het.</p>' +
-      '<p class="small">Testversie. Je hoeft niets op te zoeken. Alles blijft op je telefoon.' + (isApp() ? '' : ' <button type="button" class="link" id="inst">Zet de app op je telefoon</button>') + '</p><p class="small" id="insth" hidden></p>', 'cover');
+      '<p class="small">Testversie. Je hoeft niets op te zoeken. Alles blijft op je telefoon.</p>', 'cover');
     setFoot('<button class="btn" id="n">Laat zien</button>');
-    $('n').onclick = function () { go('guess'); }; bindInstall();
+    $('n').onclick = function () { go('guess'); };
   };
   R.guess = function () {
     var G = [[30000, '€ 30.000'], [40000, '€ 40.000'], [60000, '€ 60.000'], [100000, 'Een ton'], [150000, '€ 150.000 of meer'], [0, 'Nog geen bedrag']];
@@ -909,13 +924,12 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       '<div class="end"><span class="k">Mijn route</span><div class="strip flat" style="--n:' + SO.stops.length + '">' + stripHtml(SO.stops) + '</div>' + (capE ? '<p class="endcap">' + capE + '</p>' : '') +
       '<div class="cmp"><div><span>Mijn leven</span><b>' + eur(A.tot) + '</b><small>per maand</small></div><div class="hi"><span>Daarvoor nodig</span><b>± ' + eur(A.bruto) + '</b><small>bruto per jaar</small></div></div>' +
       '<div class="first"><span>Eerste stap</span><b>' + F.t + '</b><small>' + F.s + '</small></div></div>' +
-      (isApp() ? '' : '<div class="card" style="margin-top:12px"><h3>Zet hem op je telefoon</h3><p>Dan open je je route net als een app, vanaf je beginscherm.</p><button type="button" class="btn ghost" id="inst" style="margin-top:10px">Zet op mijn beginscherm</button><p class="small" id="insth" style="margin-top:8px" hidden></p></div>') +
       '<div class="card" style="margin-top:12px"><h3>Laat dit thuis zien</h3><p>Vraag je ouders wat hún leven kostte toen ze 35 waren. En of ze weten wanneer zij kunnen stoppen. Voor hen is er de volledige <a class="link" href="https://countingbuttons.com/nl/" target="_blank" rel="noopener">Knopenteller</a>.</p></div>' +
       '<div class="card"><h3>Als je je cijfers kent</h3><p>Heb je straks een baan en een loonstrook? Dan rekent de volledige Knopenteller het precies door, met je eigen bedragen.</p></div>' +
       '<p class="small" style="margin-top:12px">Geen advies, wel inzicht. Dit zijn richtbedragen en schattingen. <button type="button" class="link" id="src">Waar komen de bedragen vandaan?</button></p>');
     setFoot('<button class="btn" id="sh">Kopieer mijn route</button><button class="btn ghost" id="re">Schuif nog eens aan de knoppen</button>');
     $('re').onclick = function () { hist.pop(); cur = 'path'; render(true); };
-    $('src').onclick = sheet; bindInstall();
+    $('src').onclick = sheet;
     $('sh').onclick = function () {
       var t = shareText(), ok = function () { toast('Gekopieerd. Plak hem in een chat.'); };
       try { navigator.clipboard.writeText(t).then(ok, function () { fallbackCopy(t); }); } catch (e) { fallbackCopy(t); }
@@ -943,6 +957,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   }
   function render(back) { prog(); (R[cur] || R.cover)(); if (back) stage.firstChild.classList.add('back'); stage.firstChild.scrollTop = 0; save(); }
   window.__kt13 = { S: S, life: life, laterAt: laterAt, route: route, goalList: goalList, go: go, brutoOf: brutoOf, REF: REF, reset: reset, initPath: initPath, firstStep: firstStep, shareText: shareText, render: render };
+  $('inst').hidden = isApp(); bindInstall();
   render();
 })();
 </script>
