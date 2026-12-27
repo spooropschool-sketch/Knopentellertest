@@ -309,6 +309,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .gl + .gl { margin-top: 4px; }
 .gl > i { display: grid; place-items: center; height: 1.35em; font-size: 1em; line-height: 1; }
 .gl svg.pasje { vertical-align: 0; }
+.strip::before { left: calc(50% / var(--n, 5)); right: calc(50% / var(--n, 5)); }
 #ins { margin: 2px 0 18px; padding: 16px 18px; border-width: 1.5px; font-size: 16.5px; line-height: 1.4; font-weight: 600; }
 #ins b { font-weight: 800; }
 .strip.flat { background: none; border: 0; padding: 8px 0 2px; margin: 10px -6px 0; }
@@ -856,7 +857,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     function paint() {
       var Rm = route(REF.rMid), Rl = route(REF.rLow), Rh = route(REF.rHigh), G = goalList();
       var SO = stopsOf(Rm), miss = SO.miss;
-      $('strip').innerHTML = stripHtml(SO.stops, prev);
+      $('strip').innerHTML = stripHtml(SO.stops, prev); $('strip').style.setProperty('--n', SO.stops.length);
       var fl = Rl.free, fh = Rh.free, cap = '';
       if (miss.length) cap += 'Met deze bedragen ' + zin(miss[0], 'nog niet') + '. Schuif een knop omhoog. ';
       if (!Rm.free) cap += 'Stoppen is nog niet rond: vanaf je ' + ord(REF.aowAge) + ' heb je ' + eur(Rm.at70.have) + ' van de ' + eur(Rm.at70.need) + ' per maand.';
@@ -905,7 +906,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     var A = life(), Rm = route(REF.rMid), Rl = route(REF.rLow), Rh = route(REF.rHigh), F = firstStep(Rm), G = goalList(), m3 = S.m3 || 0;
     var SO = stopsOf(Rm), capE = Rm.free ? (Rh.free && Rl.free && Rh.free !== Rl.free ? 'Stoppen kan ergens tussen mijn ' + ord(Rh.free) + ' en mijn ' + ord(Rl.free) + '.' : '') : 'Stoppen is nog niet rond.';
     scr('<p class="kick">Klaar</p><h2>Je hebt nu wat de meeste mensen <em>nooit</em> uitrekenen.</h2>' +
-      '<div class="end"><span class="k">Mijn route</span><div class="strip flat">' + stripHtml(SO.stops) + '</div>' + (capE ? '<p class="endcap">' + capE + '</p>' : '') +
+      '<div class="end"><span class="k">Mijn route</span><div class="strip flat" style="--n:' + SO.stops.length + '">' + stripHtml(SO.stops) + '</div>' + (capE ? '<p class="endcap">' + capE + '</p>' : '') +
       '<div class="cmp"><div><span>Mijn leven</span><b>' + eur(A.tot) + '</b><small>per maand</small></div><div class="hi"><span>Daarvoor nodig</span><b>± ' + eur(A.bruto) + '</b><small>bruto per jaar</small></div></div>' +
       '<div class="first"><span>Eerste stap</span><b>' + F.t + '</b><small>' + F.s + '</small></div></div>' +
       (isApp() ? '' : '<div class="card" style="margin-top:12px"><h3>Zet hem op je telefoon</h3><p>Dan open je je route net als een app, vanaf je beginscherm.</p><button type="button" class="btn ghost" id="inst" style="margin-top:10px">Zet op mijn beginscherm</button><p class="small" id="insth" style="margin-top:8px" hidden></p></div>') +
