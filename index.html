@@ -276,15 +276,15 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 /* startscherm: de naam staat bovenin, de kop blijft alleen. Testversie in een tijdelijke kleur buiten de huisstijl (Paul, 27 dec) */
 .brand { display: none; flex: 1; min-width: 0; align-items: center; gap: 9px; }
 .brand b { font: 700 13px/1 var(--fb); letter-spacing: .14em; text-transform: uppercase; color: var(--mint); }
-.brand span { font: 700 10.5px/1 var(--fb); letter-spacing: .1em; text-transform: uppercase; color: #FF7A59; border: 1.5px solid #FF7A59; border-radius: 99px; padding: 4px 8px 3.5px; white-space: nowrap; }
+.brand span { font: 700 10.5px/1 var(--fb); letter-spacing: .1em; text-transform: uppercase; color: var(--coral); border: 1.5px solid var(--coral); border-radius: 99px; padding: 4px 8px 3.5px; white-space: nowrap; }
 .top.home .brand { display: flex; }
 .top.home .back, .top.home .pbar { display: none; }
 /* ===== dagversie: ochtendlucht. Lila-blauw bovenin, perzik aan de horizon, nachtblauwe inkt. Paul koos deze boven mintwit (27 dec). Bewust niet het donkergroen, zand en koper van de volwassen app ===== */
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #EEF1FF; --bg2: #E3E8FB; --card: #FFFFFF; --card2: #F5F7FF; --line: #D5DBF3;
-  --ink: #0E1433; --ink2: #3A4370; --mut: #6A7299;
-  --mint: #00826A; --mint-d: #CDEFE2; --coral: #D4472A; --gold: #B97A00;
+  --ink: #0E1433; --ink2: #3A4370; --mut: #596189;
+  --mint: #00735D; --mint-d: #CDEFE2; --coral: #C63D22; --gold: #8F5E00;
 }
 /* de kaarten met de route en de grafiek blijven nacht: daar gelden de nachtkleuren */
 :root[data-theme="light"] :is(.strip, .path, .end) {
@@ -370,11 +370,30 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .homelinks button { font-size: 13px; color: var(--mut); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; }
 .soc { margin-top: 22px; }
 .soc .k { display: block; font: 700 11px/1 var(--fb); letter-spacing: .14em; text-transform: uppercase; color: var(--mut); margin-bottom: 10px; }
-.sor { display: flex; gap: 18px; }
-.so { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: var(--ink2); font-size: 12px; font-weight: 600; }
-.so i { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--card2); border: 1.5px solid var(--line); transition: transform .15s, border-color .15s; }
-.so:active i { transform: scale(.93); border-color: var(--mint); }
-.so svg { width: 23px; height: 23px; fill: none; stroke: var(--mint); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.sor { display: flex; gap: 12px; }
+.so { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; background: rgba(127,240,195,.1); border: 1.5px solid var(--mint); color: var(--mint); font: 800 15px/1 var(--fd); letter-spacing: .02em; transition: transform .15s, background .15s; }
+.so:active { transform: scale(.93); background: rgba(127,240,195,.22); }
+/* ===== kritische gebruikscontrole (27 dec): grotere tikvlakken, leesbaar contrast, kleine tekst iets groter ===== */
+.top .back, .thm, .inst { position: relative; }
+.top .back::before, .thm::before, .inst::before { content: ""; position: absolute; inset: -5px; }
+.again { font-size: 11.5px; padding: 17px 0 17px 6px; }
+.rk { margin: -12px 0; }
+.rk .cpy { font-size: 11.5px; padding: 17px 0 17px 16px; }
+.end .k, .soc .k { font-size: 11.5px; }
+.homelinks { margin-top: 6px; }
+.homelinks button { padding: 14px 0; }
+.run .chk { min-height: 44px; padding: 0 14px; }
+#aow, #src { display: inline-block; padding: 13px 0; margin: -8px 0; }
+.row .t { font-size: 11px; }
+.bon small, .bon .ln small, .bon .rng { font-size: 12px; }
+p.src, .src { font-size: 12px !important; }
+.bon .ln.x span, .bon .ln.x b { color: #746F64; }
+.toast { pointer-events: none; max-width: calc(100% - 36px); text-align: center; line-height: 1.25; }
+h1:focus, h2:focus { outline: none; }
+/* grote letters op de telefoon (smal beeld): rijen breken af in plaats van buiten beeld te lopen */
+.row { flex-wrap: wrap; }
+.opt > div { min-width: 0; }
+.opt b, .opt span { overflow-wrap: anywhere; }
 .foot .duo { display: flex; gap: 8px; }
 .foot .duo .btn { flex: 1; min-width: 0; padding-left: 8px; padding-right: 8px; }
 /* ===== rust tijdens het schuiven (Paul, 27 dec): niets verspringt van hoogte terwijl je een knop vasthoudt ===== */
@@ -603,8 +622,8 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     var i = '<h4>iPhone</h4><p>Open deze pagina in Safari. Tik onderaan op het deel-icoon. Kies daarna <b>Zet op beginscherm</b>.</p>';
     var d = document.createElement('div'); d.className = 'sheet';
     d.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Zet de app op je telefoon"><h3>Zet de app op je telefoon</h3><p>Dan staat de knoop tussen je andere apps. Je route blijft bewaard.</p>' + (ios ? i + a : a + i) + '<button class="btn ghost" style="margin-top:12px">Sluiten</button></div>';
-    document.body.appendChild(d);
-    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.btn')) d.remove(); });
+    openSheet(d);
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.btn')) closeSheet(d); });
   }
   function bindInstall() {
     var b = document.getElementById('inst'); if (!b) return;
@@ -692,10 +711,10 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   }
 
   /* ================= Bewaren ================= */
-  var cur = 'cover', hist = [];
+  var cur = 'cover', hist = [], lastFocusKey = null, focusReady = false;
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ S: S, cur: cur, hist: hist })); } catch (e) {} }
   (function () { try { var d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.S && d.cur) { for (var k in S) if (d.S[k] !== undefined) S[k] = d.S[k]; cur = d.cur; hist = d.hist || []; if (S.done && !S.ageAt) S.ageAt = Date.now(); if (S.done && (cur === 'end' || cur === 'home')) { cur = 'home'; hist = []; } } } catch (e) {} })();
-  function reset() { var d = JSON.parse(DEF); for (var k in d) S[k] = d[k]; cur = 'cover'; hist = []; try { localStorage.removeItem(KEY); } catch (e) {} render(true); }
+  function reset() { var d = JSON.parse(DEF); for (var k in d) S[k] = d[k]; cur = 'cover'; hist = []; homeAdj = null; rootNav(); try { localStorage.removeItem(KEY); } catch (e) {} render(true); }
 
   var KNOOP = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#7FF0C3"/><circle cx="24" cy="24" r="15.5" fill="none" stroke="#0D3B2C" stroke-width="2.2" opacity=".55"/><g fill="#0D3B2C"><circle cx="18.5" cy="18.5" r="2.7"/><circle cx="29.5" cy="18.5" r="2.7"/><circle cx="18.5" cy="29.5" r="2.7"/><circle cx="29.5" cy="29.5" r="2.7"/></g></svg>';
 
@@ -711,15 +730,43 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     $('inst').classList.toggle('pulse', cur === 'cover' || cur === 'end');
   }
   function go(id, back) {
+    homeAdj = null;
     if (!back) hist.push({ id: cur, qi: S.qi, ls: S.lifeStep });
     cur = id; render(back);
   }
-  $('back').addEventListener('click', function () {
-    if (cur === 'quiz' && S.qi > 0) { S.qi--; return render(true); }
-    if (cur === 'life' && S.lifeStep > 0) { S.lifeStep--; return render(true); }
-    var p = hist.pop(); if (!p) return; cur = p.id; S.qi = p.qi; S.lifeStep = p.ls; render(true);
+  function doBack() {
+    if (cur === 'quiz' && S.qi > 0) { S.qi--; render(true); return true; }
+    if (cur === 'life' && S.lifeStep > 0) { S.lifeStep--; render(true); return true; }
+    var p = hist.pop(); if (!p) return false; cur = p.id; S.qi = p.qi; S.lifeStep = p.ls; homeAdj = null; render(true); return true;
+  }
+  /* de terugknop van de telefoon doet hetzelfde als de pijl in de app: elke stap vooruit is een stap in de geschiedenis van de browser.
+     Een open blad sluit eerst. Op het startscherm of het thuisscherm verlaat je de app, zoals je verwacht */
+  var navKey = null, navIdx = 0, skipPop = 0, noPush = false;
+  try { if (history.state && typeof history.state.kt === 'number') navIdx = history.state.kt; else history.replaceState({ kt: 0 }, ''); } catch (e) {}
+  function keyNow() { return cur + ':' + S.qi + ':' + S.lifeStep; }
+  function pushNav() { try { history.pushState({ kt: navIdx + 1 }, ''); navIdx++; } catch (e) {} }
+  function rootNav() { noPush = true; if (navIdx > 0) { var n = navIdx; navIdx = 0; skipPop++; try { history.go(-n); } catch (e) { skipPop--; } } }
+  function closeSheet(d, byPop) { if (!d || !d.parentNode) return; d.remove(); if (!byPop && d._nav && navIdx > 0) { navIdx--; skipPop++; try { history.back(); } catch (e) { skipPop--; } } }
+  function openSheet(d) { document.body.appendChild(d); d._nav = true; pushNav(); var b = d.querySelector('.btn'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }
+  window.addEventListener('popstate', function (e) {
+    if (skipPop > 0) { skipPop--; return; }
+    var to = e.state && typeof e.state.kt === 'number' ? e.state.kt : 0;
+    if (to > navIdx) { skipPop++; try { history.back(); } catch (x) { skipPop--; } return; }   /* vooruit in de browser: terugzetten, de app kent alleen terug */
+    navIdx = to;
+    var sh = document.querySelector('.sheet'); if (sh) { closeSheet(sh, true); return; }
+    noPush = true; var ok = doBack(); noPush = false;
+    if (!ok) { var n = navIdx + 1; navIdx = 0; try { history.go(-n); } catch (x) {} }
   });
-  $('again').addEventListener('click', reset);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(document.querySelector('.sheet')); });
+  $('back').addEventListener('click', function () { if (navIdx > 0) { try { history.back(); return; } catch (e) {} } doBack(); });
+  /* opnieuw beginnen wist alles: eerst vragen (kritische gebruikscontrole, 27 dec) */
+  function askReset() {
+    var d = document.createElement('div'); d.className = 'sheet';
+    d.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Opnieuw beginnen?"><h3>Opnieuw beginnen?</h3><p>Je antwoorden en je route worden gewist. Dat kun je niet terugdraaien.</p><button class="btn" id="rs-n" style="margin-top:12px">Nee, ga terug</button><button class="btn ghost" id="rs-y" style="margin-top:8px">Ja, begin opnieuw</button></div>';
+    openSheet(d); try { $('rs-n').focus({ preventScroll: true }); } catch (e) {}
+    d.addEventListener('click', function (e) { if (e.target.closest('#rs-y')) { closeSheet(d); reset(); } else if (e.target === d || e.target.closest('#rs-n')) closeSheet(d); });
+  }
+  $('again').addEventListener('click', askReset);
   function scr(html, cls) { stage.innerHTML = '<section class="scr ' + (cls || '') + '">' + html + '</section>'; return stage.firstChild; }
   function setFoot(html) { foot.innerHTML = html || ''; }
   function slider(id, lab, min, max, st, val, fmt, sub) {
@@ -1042,7 +1089,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       toast(r.same ? 'Dat haal je al met deze route.' : (r.ok ? 'Zo haal je ' + t + '. Kijk naar je knoppen.' : (r.free ? t + ' lukt niet met dit leven. Met alles open: ' + r.free + '.' : t + ' lukt niet met dit leven, ook niet met alles open.')));
     };
     paint();
-    $('n').onclick = function () { if (S.done) { cur = 'home'; hist = []; render(); } else go('end'); };
+    $('n').onclick = function () { if (S.done) { cur = 'home'; hist = []; rootNav(); render(); } else go('end'); };
   };
   function firstStep(Rm) {
     var st = stu(), g = startWork(), G = goalList(), h = Rm.hits[0], tr = '', amt = st && S.m1 > 0 ? S.m1 : (st ? 0 : S.m2);
@@ -1071,7 +1118,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       '<div class="card"><h3>Als je je cijfers kent</h3><p>Heb je straks een baan en een loonstrook? Dan rekent de volledige Knopenteller het precies door, met je eigen bedragen.</p></div>' +
       SOC + '<p class="small" style="margin-top:12px">Geen advies, wel inzicht. Dit zijn richtbedragen en schattingen. <button type="button" class="link" id="src">Waar komen de bedragen vandaan?</button></p>');
     setFoot('<button class="btn" id="hm">Naar mijn route</button><button class="btn ghost" id="sh">Kopieer mijn route</button>');
-    $('hm').onclick = function () { homeNew = true; cur = 'home'; hist = []; render(); };
+    $('hm').onclick = function () { homeNew = true; cur = 'home'; hist = []; rootNav(); render(); };
     $('src').onclick = sheet;
     $('sh').onclick = function () {
       var t = shareText(), ok = function () { toast('Gekopieerd. Plak hem in een chat.'); };
@@ -1080,12 +1127,12 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   };
   /* ================= Thuisscherm ================= */
   /* Wie terugkomt landt hier. Bij de eerste stap staat één vraag die je kunt weten: staat hij al aan? Beide antwoorden zijn goed. */
-  /* volgen: drie tikbare rondjes met een eigen, algemeen pictogram en de naam eronder (Paul, 27 dec). Geen officiële merklogo's */
+  /* volgen: drie tikbare mintgroene rondjes zonder tekst eronder (Paul, 27 dec). Lettermerk in het eigen lettertype, geen nagetekende merklogo's: de officiële iconen komen erin zodra Paul de bestanden aanlevert */
   var SOC = '<div class="soc"><span class="k">Volg Knopenteller</span><div class="sor">' + [
-    ['https://www.instagram.com/countingbuttons/', 'Insta', 'Knopenteller op Instagram', '<path d="M4 8.5h3l1.4-2.2h7.2L17 8.5h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-8A1.5 1.5 0 0 1 4 8.5z"/><circle cx="12" cy="13.6" r="3.4"/>'],
-    ['https://www.tiktok.com/@buttoncounter5', 'TikTok', 'Knopenteller op TikTok', '<rect x="3.5" y="4" width="17" height="16" rx="3.2"/><path d="M10.2 9v6l5-3z"/>'],
-    ['https://www.facebook.com/share/1Dt5r1LA4S/', 'Facebook', 'Knopenteller op Facebook', '<circle cx="9" cy="9" r="3.1"/><path d="M3 19.5c.4-3.4 2.8-5.3 6-5.3s5.6 1.9 6 5.3"/><circle cx="17" cy="9.8" r="2.4"/><path d="M17.2 14.4c2.2.2 3.5 1.7 3.8 4.3"/>']
-  ].map(function (x) { return '<a class="so" href="' + x[0] + '" target="_blank" rel="noopener" aria-label="' + x[2] + '"><i><svg viewBox="0 0 24 24" aria-hidden="true">' + x[3] + '</svg></i><span>' + x[1] + '</span></a>'; }).join('') + '</div></div>';
+    ['https://www.instagram.com/countingbuttons/', 'IG', 'Knopenteller op Instagram'],
+    ['https://www.tiktok.com/@buttoncounter5', 'TT', 'Knopenteller op TikTok'],
+    ['https://www.facebook.com/share/1Dt5r1LA4S/', 'FB', 'Knopenteller op Facebook']
+  ].map(function (x) { return '<a class="so" href="' + x[0] + '" target="_blank" rel="noopener" aria-label="' + x[2] + '" title="' + x[2] + '">' + x[1] + '</a>'; }).join('') + '</div></div>';
   var HOMEH = { buf: 'Je buffer <em>groeit.</em>', rij: 'Je rijbewijs komt <em>dichterbij.</em>', auto: 'Je auto komt <em>dichterbij.</em>', reis: 'Je reis komt <em>dichterbij.</em>', uit: 'Op jezelf wonen komt <em>dichterbij.</em>', huis: 'Je koophuis komt <em>dichterbij.</em>', vrij: 'Je doel komt <em>dichterbij.</em>' };
   var MONTH = 2629800000, YEAR = 31557600000;
   function nowAmt() { var st = stu(); return st && S.m1 > 0 ? S.m1 : (st ? 0 : (S.m2 || 0)); }
@@ -1111,10 +1158,10 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   function howSheet(amt) {
     var d = document.createElement('div'); d.className = 'sheet';
     d.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Zo zet je hem aan"><h3>Zo zet je hem aan</h3><p>Het kost een paar minuten. Daarna gaat het vanzelf.</p><ol><li>Open de app van je bank.</li><li>Kies <b>periodieke overboeking</b> naar je spaarrekening. Bij sommige banken heet het <b>automatisch sparen</b>.</li><li>Vul <b>' + eur(amt) + '</b> in, elke maand, op de dag dat je geld binnenkomt.</li></ol><p>Nog geen spaarrekening? Die open je in dezelfde app.</p><button class="btn" id="hs-y" style="margin-top:12px">Gedaan, hij staat aan</button><button class="btn ghost" id="hs-n" style="margin-top:8px">Later</button></div>';
-    document.body.appendChild(d);
+    openSheet(d);
     d.addEventListener('click', function (e) {
-      if (e.target.closest('#hs-y')) { d.remove(); turnOn(0); render(); toast('Mooi. Je eerste doel loopt.'); }
-      else if (e.target === d || e.target.closest('#hs-n')) d.remove();
+      if (e.target.closest('#hs-y')) { closeSheet(d); turnOn(0); render(); toast('Mooi. Je eerste doel loopt.'); }
+      else if (e.target === d || e.target.closest('#hs-n')) closeSheet(d);
     });
   }
   function mnd(n) { return n >= 24 ? '± ' + Math.round(n / 12) + ' jaar' : '± ' + n + (n === 1 ? ' maand' : ' maanden'); }
@@ -1150,7 +1197,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     setFoot('<div class="duo"><button class="btn ghost" id="hk">Aan de knoppen</button><button class="btn ghost" id="hb">Prijskaartje</button></div>');
     $('hk').onclick = function () { homeAdj = null; go('path'); };
     $('hb').onclick = function () { homeAdj = null; go('bon'); };
-    $('rs').onclick = function () { homeAdj = null; reset(); };
+    $('rs').onclick = askReset;
     $('sh').onclick = function () { var t = shareText(), ok = function () { toast('Gekopieerd. Plak hem in een chat.'); }; try { navigator.clipboard.writeText(t).then(ok, function () { fallbackCopy(t); }); } catch (e) { fallbackCopy(t); } };
     if ($('off')) $('off').onclick = function () { S.on = null; homeAdj = null; render(); };
     if ($('qy')) $('qy').onclick = function () { turnOn(0); render(); toast('Mooi. Je eerste doel loopt.'); };
@@ -1174,7 +1221,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:0;top:0;opacity:0'; document.body.appendChild(ta); ta.select();
     var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); toast(ok ? 'Gekopieerd. Plak hem in een chat.' : 'Kopiëren lukt hier niet.');
   }
-  function toast(t) { var o = document.querySelector('.toast'); if (o) o.remove(); var d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
+  function toast(t) { var o = document.querySelector('.toast'); if (o) o.remove(); var d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; d.style.bottom = 'calc(' + ((foot ? foot.offsetHeight : 80) + 12) + 'px + env(safe-area-inset-bottom, 0px))'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
   function sheet() {
     var d = document.createElement('div'); d.className = 'sheet';
     d.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Waar komen de bedragen vandaan?"><h3>Waar komen de bedragen vandaan?</h3>' +
@@ -1187,10 +1234,13 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
       '<h4>Je route</h4><ul><li>Eerst gaan je bedragen naar je doelen, het goedkoopste eerst. Daarvoor rekenen we met sparen: 0,5% per jaar boven de inflatie.</li><li>Daarna gaat alles naar later. Daarvoor rekenen we met beleggen: 4% per jaar boven de inflatie als middenweg, met een band van 2,5% tot 5,5%. Beleggen kan ook tegenvallen.</li><li>Als je stopt met werken rekenen we met 1,5% per jaar boven de inflatie.</li></ul>' +
       '<h4>Hulp bij geldzorgen</h4><p>Geldfit: gratis en anoniem, via geldfit.nl, WhatsApp of 0800-8115.</p>' +
       '<p style="margin-top:12px">Geen advies, wel inzicht.</p><button class="btn ghost" style="margin-top:8px">Sluiten</button></div>';
-    document.body.appendChild(d);
-    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.btn')) d.remove(); });
+    openSheet(d);
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.btn')) closeSheet(d); });
   }
-  function render(back) { settleOn(); prog(); (R[cur] || R.cover)(); if (back) stage.firstChild.classList.add('back'); stage.firstChild.scrollTop = 0; save(); }
+  function render(back) {
+    var nk = keyNow(); if (navKey !== null && nk !== navKey && !back && !noPush) pushNav(); navKey = nk; noPush = false;
+    settleOn(); prog(); (R[cur] || R.cover)();
+    var hd = stage.querySelector('h1, h2'); if (hd && navKey !== lastFocusKey) { lastFocusKey = navKey; hd.setAttribute('tabindex', '-1'); if (focusReady) try { hd.focus({ preventScroll: true }); } catch (e) {} } focusReady = true; if (back) stage.firstChild.classList.add('back'); stage.firstChild.scrollTop = 0; save(); }
   window.__kt13 = { S: S, life: life, laterAt: laterAt, route: route, goalList: goalList, go: go, brutoOf: brutoOf, REF: REF, reset: reset, initPath: initPath, firstStep: firstStep, shareText: shareText, render: render, progress: progress, save: save };
   /* dag en nacht: drie standen op één knop. Automatisch volgt de telefoon, dag en nacht kies je zelf (Paul, 27 dec) */
   var THK = 'kt13-thema';
