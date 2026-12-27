@@ -914,7 +914,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     var A = life(), Rm = route(REF.rMid), F = firstStep(Rm);
     return 'Mijn route van Knopenteller\n' + 'Het leven dat ik wil kost ± ' + eur(A.tot) + ' per maand (± ' + eur(A.bruto) + ' bruto per jaar).\n' +
       Rm.hits.map(function (h) { return (h.g.em || h.g.ic) + ' ' + h.g.n + ': op mijn ' + ord(Math.floor(h.a)) + '\n'; }).join('') +
-      (Rm.free ? '🏝️ Stoppen wanneer ik wil: op mijn ' + ord(Rm.free) + '\n' : '') + (F.txt ? 'Eerste stap: ' + F.txt + '.\n' : '') + 'Wat kost jouw leven? ' + (/github\.io$/.test(location.hostname) ? location.origin + location.pathname : 'knopentellen.nl');
+      (Rm.free ? '🏝️ Stoppen wanneer ik wil: op mijn ' + ord(Rm.free) + '\n' : '') + (F.txt ? 'Eerste stap: ' + F.txt + '.\n' : '') + 'Wat kost jouw leven? ' + (/github\.io$|^test\./.test(location.hostname) ? location.host + location.pathname.replace(/\/$/, '') : 'knopentellen.nl');
   }
   R.end = function () {
     initPath();
