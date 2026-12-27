@@ -279,6 +279,63 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .brand span { font: 700 10.5px/1 var(--fb); letter-spacing: .1em; text-transform: uppercase; color: #FF7A59; border: 1.5px solid #FF7A59; border-radius: 99px; padding: 4px 8px 3.5px; white-space: nowrap; }
 .top.home .brand { display: flex; }
 .top.home .back, .top.home .pbar { display: none; }
+/* ===== dagversie: koel mintwit met nachtblauwe inkt, geen crème. Bewust niet het donkergroen, zand en koper van de volwassen app (Paul, 27 dec). Het alternatief ochtendlucht (lila-blauw met perzik) staat in het projectdocument van ronde 6 ===== */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #EDF8F3; --bg2: #E0F2EA; --card: #FFFFFF; --card2: #F3FBF7; --line: #CBE5DA;
+  --ink: #0E1433; --ink2: #3A4370; --mut: #6A7299;
+  --mint: #00826A; --mint-d: #CDEFE2; --coral: #D4472A; --gold: #B97A00;
+}
+/* de kaarten met de route en de grafiek blijven nacht: daar gelden de nachtkleuren */
+:root[data-theme="light"] :is(.strip, .path, .end) {
+  --bg: #0A0E1A; --bg2: #121830; --card: #161D36; --card2: #1E2747; --line: #2A3560;
+  --ink: #F4F1E8; --ink2: #C9CEDF; --mut: #8C95B5; --mint: #7FF0C3; --mint-d: #0D3B2C; --coral: #FF7A59; --gold: #FFD46B; color: var(--ink);
+}
+:root[data-theme="light"] .sky { background: linear-gradient(180deg, #E3F5EC 0%, #EDF8F3 45%, #F6FCF9 100%); }
+:root[data-theme="light"] .sky i { display: none; }
+:root[data-theme="light"] .sky .glow { background: radial-gradient(closest-side, rgba(127,240,195,.45), rgba(127,240,195,0)); }
+:root[data-theme="light"] .top .back { background: rgba(14,20,51,.07); }
+:root[data-theme="light"] :is(.pbar, .prog, .dots i, .lad i) { background: rgba(14,20,51,.12); }
+:root[data-theme="light"] .btn { background: #0E1433; color: #7FF0C3; box-shadow: 0 10px 24px rgba(14,20,51,.22); }
+:root[data-theme="light"] .btn.ghost { background: rgba(14,20,51,.07); color: var(--ink); box-shadow: none; }
+:root[data-theme="light"] .btn.gold { background: #FFC94D; color: #2A1E00; }
+:root[data-theme="light"] .opt.on { background: #E0F6EE; }
+:root[data-theme="light"] .chip.on { background: #E0F6EE; }
+:root[data-theme="light"] input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--mint) var(--p, 0%), rgba(14,20,51,.14) var(--p, 0%)); }
+:root[data-theme="light"] input[type=range]::-moz-range-track { background: rgba(14,20,51,.14); }
+:root[data-theme="light"] input[type=range]::-webkit-slider-thumb { background: #fff; box-shadow: 0 4px 12px rgba(14,20,51,.25); }
+:root[data-theme="light"] input[type=range]::-moz-range-thumb { background: #fff; }
+:root[data-theme="light"] .row .t.v { background: rgba(212,71,42,.12); }
+:root[data-theme="light"] .row .t.k { background: rgba(0,130,106,.12); }
+:root[data-theme="light"] .reveal { background: linear-gradient(160deg, #E0F6EE, #EAF0FF); border-color: rgba(0,130,106,.4); }
+:root[data-theme="light"] .bonwrap { filter: drop-shadow(0 14px 22px rgba(14,20,51,.22)); }
+:root[data-theme="light"] .bonwrap::before { border-color: rgba(14,20,51,.35); }
+:root[data-theme="light"] .bon::before { background: var(--bg); box-shadow: 0 0 0 3px #D8D1BC; }
+:root[data-theme="light"] .pin { background: linear-gradient(180deg, #E6F6EE 0%, #E6F6EE 88%, rgba(230,246,238,0) 100%); }
+:root[data-theme="light"] .btn[disabled] { opacity: 1; background: rgba(14,20,51,.13); color: rgba(14,20,51,.42); box-shadow: none; }
+:root[data-theme="light"] .nowbar i { color: #fff; }
+:root[data-theme="light"] :is(.ins, .rl .fin) { background: rgba(255,201,77,.24); border-color: rgba(185,122,0,.45); }
+:root[data-theme="light"] .leg2 i.s { border-top-color: #6A7299; }
+:root[data-theme="light"] .leg2 i.b { background: rgba(0,130,106,.25); }
+:root[data-theme="light"] .toast { color: #fff; }
+:root[data-theme="light"] .cps span { box-shadow: 0 6px 14px rgba(14,20,51,.16); }
+:root[data-theme="light"] .cps span:last-child { border-color: #FFC94D; box-shadow: 0 0 22px rgba(255,190,60,.6); }
+:root[data-theme="light"] .cover .cpath path.g { stroke: rgba(0,130,106,.13); }
+:root[data-theme="light"] .cover .held { filter: drop-shadow(0 12px 14px rgba(14,20,51,.28)); }
+:root[data-theme="light"] .inst { background: #7FF0C3; box-shadow: 0 4px 12px rgba(14,20,51,.16); }
+:root[data-theme="light"] .tile { border-color: rgba(14,20,51,.25); }
+:root[data-theme="light"] .tile.on { border-color: rgba(0,130,106,.5); background: rgba(0,130,106,.07); }
+:root[data-theme="light"] .card.help { border-color: rgba(212,71,42,.4); background: rgba(212,71,42,.07); }
+:root[data-theme="light"] .card { box-shadow: 0 6px 18px rgba(14,20,51,.07); }
+/* wissel tussen dag en nacht: alleen op het startscherm. De zon staat er 's nachts, de maan overdag */
+.thm { display: none; flex: none; width: 36px; height: 36px; border-radius: 50%; place-items: center; background: rgba(255,255,255,.07); }
+.top.home .thm { display: grid; }
+.thm svg { width: 19px; height: 19px; fill: none; stroke: var(--ink2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.thm .moon { display: none; }
+:root[data-theme="light"] .thm { background: rgba(14,20,51,.07); }
+:root[data-theme="light"] .thm .sun { display: none; }
+:root[data-theme="light"] .thm .moon { display: block; }
+.top.home .inst { margin-left: 0; }
 .cps span { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; display: grid; place-items: center; background: var(--card2); border: 2px solid var(--line); font-size: 22px; line-height: 1; box-shadow: 0 8px 18px rgba(0,0,0,.45); animation: pop .5s cubic-bezier(.2,1.3,.3,1) both; }
 .cps span:nth-child(2) { animation-delay: .12s; } .cps span:nth-child(3) { animation-delay: .24s; } .cps span:nth-child(4) { animation-delay: .36s; }
 .cps span:last-child { animation-delay: .5s; width: 56px; height: 56px; margin: -28px 0 0 -28px; font-size: 27px; border-color: var(--gold); box-shadow: 0 0 26px rgba(255,212,107,.55); }
@@ -368,6 +425,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
     <button class="back" id="back" aria-label="Terug" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="brand"><b>Knopenteller</b><span>testversie</span></div>
     <div class="pbar" aria-hidden="true"><i id="pb"></i></div>
+    <button class="thm" id="thm" type="button" aria-label="Dagversie"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg></button>
     <button class="inst" id="inst" type="button" aria-label="Zet de app op je telefoon" title="Zet de app op je telefoon" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7 10l5 5 5-5M5 20h14"/></svg></button>
     <button class="again" id="again" type="button" hidden>Opnieuw</button>
   </div>
@@ -985,6 +1043,18 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   }
   function render(back) { prog(); (R[cur] || R.cover)(); if (back) stage.firstChild.classList.add('back'); stage.firstChild.scrollTop = 0; save(); }
   window.__kt13 = { S: S, life: life, laterAt: laterAt, route: route, goalList: goalList, go: go, brutoOf: brutoOf, REF: REF, reset: reset, initPath: initPath, firstStep: firstStep, shareText: shareText, render: render };
+  /* dag en nacht: volgt de telefoon, tenzij je zelf kiest met de knop op het startscherm */
+  var THK = 'kt13-thema';
+  function savedTheme() { try { var t = localStorage.getItem(THK); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; } }
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', t === 'light' ? '#E3F5EC' : '#0A0E1A');
+    var b = document.getElementById('thm'); if (b) { b.setAttribute('aria-label', t === 'light' ? 'Nachtversie' : 'Dagversie'); b.title = b.getAttribute('aria-label'); }
+  }
+  var mqLight = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  setTheme(savedTheme() || (mqLight && mqLight.matches ? 'light' : 'dark'));
+  if (mqLight && mqLight.addEventListener) mqLight.addEventListener('change', function (e) { if (!savedTheme()) setTheme(e.matches ? 'light' : 'dark'); });
+  $('thm').addEventListener('click', function () { var t = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; try { localStorage.setItem(THK, t); } catch (e) {} setTheme(t); });
   showInstall(); bindInstall();
   render();
 })();
