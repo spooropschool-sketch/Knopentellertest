@@ -265,8 +265,8 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .cover .scene { position: relative; flex: 1 1 auto; min-height: 170px; }
 .cover .scene .cpath { inset: 0; width: 100%; height: 100%; }
 .cover .scene .cps { inset: 0; }
-/* de held is de knoop die tot leven komt: hij staat aan het begin van de weg */
-.cover .held { position: absolute; left: -3%; bottom: 0; height: min(46%, 230px); width: auto; pointer-events: none; filter: drop-shadow(0 14px 18px rgba(0,0,0,.55)); animation: heldin .6s cubic-bezier(.2,1.2,.3,1) both; }
+/* de gids is de knoop die tot leven komt: slank, hij wijst de weg in plaats van te redden (Paul, 27 dec) */
+.cover .held { position: absolute; left: 1%; bottom: 0; height: min(58%, 280px); width: auto; pointer-events: none; filter: drop-shadow(0 14px 18px rgba(0,0,0,.55)); animation: heldin .6s cubic-bezier(.2,1.2,.3,1) both; }
 @keyframes heldin { from { opacity: 0; transform: translateY(14px) scale(.94); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cover .held { animation: none; } }
 .cover .kick { margin-top: 14px; }
@@ -626,7 +626,7 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
   R.cover = function () {
     var W = 'M22 99 C 50 99, 60 84, 61 66 S 66 30, 86 17';
     scr('<div class="scene" aria-hidden="true"><svg class="cpath" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="' + W + '"/><path d="' + W + '"/></svg>' +
-      '<img class="held" src="held.webp" alt="" width="466" height="540">' +
+      '<img class="held" src="held.webp" alt="" width="420" height="720">' +
       '<div class="cps"><span style="left:51.6%;top:89.2%">' + PASJE + '</span><span style="left:60.7%;top:69.7%">✈️</span><span style="left:64.8%;top:43.7%">🔑</span><span style="left:73.4%;top:28.1%">🏡</span><span style="left:86%;top:17%">🏝️</span></div></div>' +
       '<p class="kick">Knopenteller · testversie</p>' +
       '<h1>Wat kost het leven dat <em>jij</em> wilt?</h1>' +
