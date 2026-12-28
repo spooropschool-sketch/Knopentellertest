@@ -577,6 +577,29 @@ svg.pasje { display: inline-block; vertical-align: -3px; flex: none; }
 <!-- Bezoekteller (GoatCounter): telt alleen dat de pagina is geopend, niets van wat je invult. Niet bij Do Not Track. -->
 <script>window.goatcounter={path:'testversie-jongeren',no_onload:(navigator.doNotTrack==='1'||window.doNotTrack==='1')};</script>
 <script data-goatcounter="https://countingbuttons.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+/* Meettest: open de pagina met #meettest achter het adres om te zien of de teller op dit toestel werkt. */
+(function(){
+  if(location.hash!=='#meettest')return;
+  var tag=document.querySelector('script[data-goatcounter]'),msg='bezig met laden';
+  function show(){
+    if(!document.body)return;
+    var d=document.getElementById('gcTest');
+    if(!d){d=document.createElement('div');d.id='gcTest';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#111;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:10px 12px;border-radius:10px';document.body.appendChild(d);}
+    d.textContent='Bezoekteller: '+msg;
+  }
+  function set(t){msg=t;show();}
+  document.addEventListener('DOMContentLoaded',show);
+  tag.addEventListener('error',function(){set('geblokkeerd op dit toestel (adblocker of trackingbescherming). Dit bezoek is niet geteld.');});
+  tag.addEventListener('load',function(){
+    var g=window.goatcounter||{},r=g.filter?g.filter():false;
+    if(g.no_onload)set('niet geteld, Do Not Track staat aan.');
+    else if(r)set('niet geteld ('+r+').');
+    else if(navigator.webdriver)set('verstuurd, maar deze browser is een robot en wordt overgeslagen.');
+    else set('verstuurd.');
+  });
+})();
+</script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="glow"></div></div>
