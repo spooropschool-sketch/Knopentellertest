@@ -25,7 +25,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Button Counter">
-<title>Knopenteller · Mint testversie 2</title>
+<title>Knopenteller · Mint testversie 3</title>
 <meta name="robots" content="noindex"><!--TEMPLATE-ONLY-->
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Button Counter: your financial future, one button at a time. In five languages, for eleven countries.">
@@ -809,7 +809,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
     stopLeeftijd: 0,   /* leeftijd waarop je stopt met werken (opbouw); 0 = op je pensioenleeftijd (versie 25) */
     exCap: 0, exBud: 0, exInl: 0, exAge: 0   /* voorbeeldplan (versie 25): de bedragen die de knop 'Probeer eerst een voorbeeld' heeft ingevuld; 0 = geen voorbeeld */
   };
-  var APPV = 'Mint testversie 2 · 2026-12', TV = true;   /* versie 30: leeftijd eerst, route 18–34, Pro zachter zonder slotjes, speelknoppen, grote schuld mee, Over met het verhaal, AOW samen, Engelse review */   /* versie 29: snelle start, telling bij elke vraag, Overzicht als ring, één Pro-patroon (was testversie 8); versie 26: de hele app rond je telling (was testversie 6); versie 27: Invullen in drie lagen (was testversie 7); versie 28: inschatting per land bij belasting, hints bij staatspensioen */
+  var APPV = 'Mint testversie 3 · 2027-01', TV = true;   /* versie 30: leeftijd eerst, route 18–34, Pro zachter zonder slotjes, speelknoppen, grote schuld mee, Over met het verhaal, AOW samen, Engelse review */   /* versie 29: snelle start, telling bij elke vraag, Overzicht als ring, één Pro-patroon (was testversie 8); versie 26: de hele app rond je telling (was testversie 6); versie 27: Invullen in drie lagen (was testversie 7); versie 28: inschatting per land bij belasting, hints bij staatspensioen */
   document.documentElement.classList.add('tv3'); document.documentElement.classList.add('tv12'); document.documentElement.classList.add('tv14');   /* testversie 14 bovenkant: één gezicht met de jongerenversie (Paul, 28 dec) */   /* testversie 12: weer in de huisstijl van de draaiende app (Paul, 25 dec); de muntknoop-laag van testversie 11 staat uit */   /* testversie 11: muntknoop-huisstijl, twee doelgroepen, rekenspoor, abonnement */
   var state = {};
   /* stopleeftijd in de opbouw: zelf gekozen, of anders de leeftijd waarop je pensioen ingaat */
@@ -4537,7 +4537,7 @@ var TRK = {
     try { (lists.debts || []).forEach(function (q, i) { debtSum(i); }); } catch (e) {}
     if (!host.querySelector('.tv-num')) host.innerHTML = host.id === 'tvh-pic'
       /* testversie 8: op het Overzicht staat je telling in een ring, als een grote knoop (ontwerp Ring, variant C; Paul, 28 nov) */
-      ? '<div class="tvo-ring"><svg class="tvo-svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><circle class="tvo-disc" cx="120" cy="120" r="116"/><circle class="tvo-tr" cx="120" cy="120" r="98"/><circle class="tvo-fg" cx="120" cy="120" r="98" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 120 120)"/><circle class="tvo-in" cx="120" cy="120" r="80"/><circle class="tvo-hole" cx="107" cy="184" r="3.6"/><circle class="tvo-hole" cx="133" cy="184" r="3.6"/></svg><div class="tvo-tx"><p class="tv-k"></p><p class="tv-big"><b class="tv-num">…</b><span class="tv-pm"></span><em class="tv-delta" hidden></em></p></div></div><div class="tv-bar" hidden><i class="tv-fill"></i></div><p class="tv-line"></p><p class="tv-hyp" hidden></p><button type="button" class="sp-go" data-sp="1" hidden><span></span></button>'
+      ? '<div class="tvo-ring"><svg class="tvo-svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><circle class="tvo-disc" cx="120" cy="120" r="116"/><circle class="tvo-tr" cx="120" cy="120" r="98"/><circle class="tvo-fg" cx="120" cy="120" r="98" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 120 120)"/><circle class="tvo-in" cx="120" cy="120" r="80"/></svg><div class="tvo-tx"><p class="tv-k"></p><p class="tv-big"><b class="tv-num">…</b><span class="tv-pm"></span><em class="tv-delta" hidden></em></p></div></div><div class="tv-bar" hidden><i class="tv-fill"></i></div><p class="tv-line"></p><p class="tv-hyp" hidden></p><button type="button" class="sp-go" data-sp="1" hidden><span></span></button>'
       : '<p class="tv-k"></p><p class="tv-big"><b class="tv-num">…</b><span class="tv-pm"></span><em class="tv-delta" hidden></em></p><div class="tv-bar" hidden><i class="tv-fill"></i></div><p class="tv-line"></p>';
     var g = function (c) { return host.querySelector(c); }, dl = g('.tv-delta'), bar = g('.tv-bar'), ln = g('.tv-line'), w = state.budget, T = tv.tot || 0, d = id && id !== 'bud' ? tvSmall(tv.led[id] || 0) : 0;   /* testversie 9: bij de bestedingsvraag geen plus of min */
     g('.tv-k').textContent = state.opbouw ? t1('tv.pic.opb', { a: tvAgeTxt(stopAge()), y: fmtAge(stopAge()) }) + (two() ? ' (' + nm1() + ')' : '') : t1('tv.pic.now');
@@ -5594,14 +5594,12 @@ var TRK = {
     else if (rf) st += '<div class="tvh-box ref"><button type="button" class="btn primary" data-tvh="a:ref">' + esc(t1('tv.ref.sharp')) + '</button><p class="kt-tel">' + esc((prefs.lang === 'nl' ? 'Al gedaan: ' : '') + t1('tv.g.count', { n: tvRefs().filter(function (c) { return tv.vf[c.id]; }).length, m: tvRefs().length })) + '</p></div>';   /* testversie 8: één element in plaats van zin + knop */
     /* versie 30.1: onder de knop Maak je uitkomst scherper, als bijschrift (Paul, 8 dec). Versie 30, B4: eerlijk zeggen wat nog niet meetelt, zonder slot; een tik opent het scherm */
     if (tv.fin && state.budget > 0) {
-      var NOG = ['pot'].filter(function (id) { return tvIsRef(id) && !tv.vf[id]; }); if (bigTelt(true).nee.length) NOG.unshift('big');
-      if (NOG.length) st += '<p class="tvh-nog">' + esc(t1('tv.nog')) + ' ' + NOG.map(function (id, i) { return (i ? ' ' + esc(t1('tv.nog.and')) + ' ' : '') + '<button type="button" class="btn link" data-tvh="c:' + (id === 'big' ? 'cij' : id) + '">' + esc(t1(id === 'big' ? 'le.nogBig' : 'tv.nog.' + id)) + '</button>'; }).join('') + '.</p>';
+      /* 1 januari 2027, opgeruimd: alleen nog als iets wat je zelf invulde niet meetelt, en dan boven de knop. 'Extra pensioen of pot' stond er altijd, maar dat zegt de tegel '0 van 8' al */
+      if (bigTelt(true).nee.length) st = '<p class="tvh-nog">' + esc(t1('tv.nog')) + ' <button type="button" class="btn link" data-tvh="c:cij">' + esc(t1('le.nogBig')) + '</button>.</p>' + st;
     }
     /* testversie 12, opruimen (Paul, 25 dec): onder je telling alleen nog de ene knop; het rapport staat onder Verder kijken */
     var st2 = '';
     if (tv.fin && !tv.hint && !wait.length) st2 += '<p class="tvh-hint">' + esc(t1('tv.home.hint', { t: t1('tab.input') })) + '</p>';
-    /* Mint (Paul, 30 dec): het doorstuurkaartje staat weer direct onder Maak je uitkomst scherper */
-    if (tv.fin && !ui.tipV9 && !wait.length) st += '<div class="tvh-box tipk tipk1"><p><b>' + esc(t1('tc.h')) + '</b></p><button type="button" class="btn primary" data-tvh="a:tip9">' + esc(t1('tc.btn')) + '</button><button type="button" class="tvh-x" data-tvh="a:tip9x" aria-label="' + esc(t1('tc.x')) + '"><span aria-hidden="true">✕</span></button></div>';
     if (tv.mee && state.budget > 0 && tv.tot != null) st = ktMeeHtml() + st;
     mintZet();
     var sb = $('tvh-status'); if (sb.getAttribute('data-s') !== st) { sb.innerHTML = st; sb.setAttribute('data-s', st); }
@@ -5670,6 +5668,8 @@ var TRK = {
     hk += tvTegels(af) + '<p class="tvk-facts">' + NU.filter(function (x) { return !x.a; }).map(function (x) { return '<span>' + esc(x.l) + ' <b>' + esc(x.v) + '</b></span>'; }).join('') + '</p>';
     }
     if (state.budget > 0 && tv.tot != null) hk += '<p class="kt-kans">' + esc(!(capEff() > 0) && !(state.opbouw && state.inleg > 0) && tv.tot < state.budget ? ktTx('c0', { b: eur(state.budget) }) : '') + '</p>';
+    /* opgeruimd op 1 januari 2027: tussen je bedrag en de grafiek staat alleen nog de knop. Doorsturen is één rustige regel onder de tegels (en staat ook bovenin en onder Over) */
+    if (tv.fin && !ui.tipV9 && !wait.length) hk += '<div class="tipk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/></svg><p>' + esc(t1('tc.h')) + ' <button type="button" class="btn link" data-tvh="a:tip9">' + esc(t1('tc.btn')) + '</button></p><button type="button" class="tvh-x" data-tvh="a:tip9x" aria-label="' + esc(t1('tc.x')) + '"><span aria-hidden="true">✕</span></button></div>';
     var kt1 = hk; hk = '';
     hk += '<button type="button" class="tvk-card" data-ktl="1"><img src="img/k14/ic-bon.svg" alt="" width="96" height="96"><b>' + esc(ktTx('wk')) + '</b><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>';
     if (tv.fin && tv.tot !== null) hk += '<button type="button" class="tvk-card" data-rp="1"><img src="img/k14/knoop-plus.svg" alt="" width="96" height="96"><b>' + esc(t1('rp.title')) + '</b>' + (cpHeeft('print') ? '' : '<i class="rp-tag">' + esc(t1('pro.tag')) + '</i>') + '<svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>' +

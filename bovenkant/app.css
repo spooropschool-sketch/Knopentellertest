@@ -3564,3 +3564,13 @@ html.pot-dicht[data-tvc="pot"] #pots-box { padding: 0; border: 0; background: no
 /* vraagkaart: de regel bovenaan loopt niet onder Mint door, en "Ingevuld" is ook in het donker te lezen */
 html.tv3 .tvr-n.hello { padding-right: 76px; }
 html.tv3[data-theme="dark"] .tvr-fs { color: #0B1030; }
+
+/* het Overzicht opgeruimd (Paul, 1 januari 2027): minder lucht tussen bedrag, zin, uitleg en knop, zodat de grafiek meteen in beeld komt */
+html.tv3 #tvh-pic.ring .tv-line { margin-top: 2px; }
+#tvh-pic .sp-go { margin-top: 0; }
+html.tv3 .tvh-status > .tvh-nog { margin: 0 8px 12px; }
+.tvk .tipk, .tipk { position: relative; display: flex; align-items: center; gap: 12px; margin: 14px 0 0; padding: 4px 4px 4px 6px; }
+.tipk > svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; }
+.tipk p { flex: 1; margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--ink2); }
+.tipk p .btn.link { display: inline; min-height: 0; padding: 4px 0; font: inherit; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; vertical-align: baseline; white-space: nowrap; }
+.tipk .tvh-x { position: static; flex: none; }
