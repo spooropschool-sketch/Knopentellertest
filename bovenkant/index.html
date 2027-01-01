@@ -25,7 +25,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Button Counter">
-<title>Knopenteller · Mint testversie 1</title>
+<title>Knopenteller · Mint testversie 2</title>
 <meta name="robots" content="noindex"><!--TEMPLATE-ONLY-->
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Button Counter: your financial future, one button at a time. In five languages, for eleven countries.">
@@ -122,8 +122,10 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
       </aside>
       <div class="home-main">
         <section class="card opb-card" id="opb-card" aria-live="polite" hidden></section>
+        <section class="kn" id="kn-cij" data-kn="1" hidden></section><div id="kn-big" class="kn-big" role="status"></div>
         <div class="card status" id="status-card" aria-live="polite">
         <div class="st-vis"><div class="gauge" id="gauge"></div><img class="st-pouch" id="st-pouch" src="img/uitkomst-ruim.webp" alt="" width="480" height="587" hidden></div>
+        <div class="kans-tx" id="kans-tx"></div>
         <div class="verdict" id="verdict"></div>
         <div class="srcline" data-src="le,mkt"></div>
       </div>
@@ -452,6 +454,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
       <h2 id="wipe-h" data-t="wipe.h"></h2>
       <p class="sub" data-t="wipe.p1"></p>
       <p class="sub" data-t="wipe.p2"></p>
+      <p class="sub" data-t="le.wis"></p>
       <div class="modal-actions wipe-actions">
         <button class="btn primary" type="button" id="wipe-no" data-t="wipe.no"></button>
         <button class="btn ghost" type="button" id="wipe-save" data-t="wipe.save"></button>
@@ -632,7 +635,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
     return g === 0 ? m : (g === 1 ? v : (m + v) / 2);
   }
   /* staatspensioenleeftijd per land en geboortejaar */
-  var AOWP = [[1959, 67], [1960, 67], [1961, 67.25], [1966, 67.25], [1974, 68], [1980, 68.5], [1987, 69], [1995, 69.75], [2010, 70.75]];
+  var AOWP = [[1959, 67], [1960, 67], [1961, 67.25], [1966, 67.25], [1967, 67.5], [1969, 67.5], [1970, 67.75], [1972, 67.75], [1973, 68], [1975, 68], [1976, 68.25], [1978, 68.25], [1979, 68.5], [1981, 68.5], [1982, 68.75], [1984, 68.75], [1985, 69], [1988, 69], [1989, 69.25], [1991, 69.25], [1992, 69.5], [1994, 69.5], [1995, 69.75], [1998, 69.75], [1999, 70], [2000, 70], [2010, 70.75]];
   var FRA = { 1961: 62.25, 1962: 62.5, 1963: 62.75, 1964: 62.75, 1965: 63, 1966: 63.25, 1967: 63.5, 1968: 63.75 };
   /* Geboortejaar uit de leeftijd. In de eerste helft van het jaar zijn de meeste mensen nog niet jarig geweest: dan telt vorig jaar.
      Zo schuift het elk jaar vanzelf mee (31 dec 2026; eerst stond hier een vast 2026). */
@@ -806,7 +809,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
     stopLeeftijd: 0,   /* leeftijd waarop je stopt met werken (opbouw); 0 = op je pensioenleeftijd (versie 25) */
     exCap: 0, exBud: 0, exInl: 0, exAge: 0   /* voorbeeldplan (versie 25): de bedragen die de knop 'Probeer eerst een voorbeeld' heeft ingevuld; 0 = geen voorbeeld */
   };
-  var APPV = 'Mint testversie 1 · 2026-12', TV = true;   /* versie 30: leeftijd eerst, route 18–34, Pro zachter zonder slotjes, speelknoppen, grote schuld mee, Over met het verhaal, AOW samen, Engelse review */   /* versie 29: snelle start, telling bij elke vraag, Overzicht als ring, één Pro-patroon (was testversie 8); versie 26: de hele app rond je telling (was testversie 6); versie 27: Invullen in drie lagen (was testversie 7); versie 28: inschatting per land bij belasting, hints bij staatspensioen */
+  var APPV = 'Mint testversie 2 · 2026-12', TV = true;   /* versie 30: leeftijd eerst, route 18–34, Pro zachter zonder slotjes, speelknoppen, grote schuld mee, Over met het verhaal, AOW samen, Engelse review */   /* versie 29: snelle start, telling bij elke vraag, Overzicht als ring, één Pro-patroon (was testversie 8); versie 26: de hele app rond je telling (was testversie 6); versie 27: Invullen in drie lagen (was testversie 7); versie 28: inschatting per land bij belasting, hints bij staatspensioen */
   document.documentElement.classList.add('tv3'); document.documentElement.classList.add('tv12'); document.documentElement.classList.add('tv14');   /* testversie 14 bovenkant: één gezicht met de jongerenversie (Paul, 28 dec) */   /* testversie 12: weer in de huisstijl van de draaiende app (Paul, 25 dec); de muntknoop-laag van testversie 11 staat uit */   /* testversie 11: muntknoop-huisstijl, twee doelgroepen, rekenspoor, abonnement */
   var state = {};
   /* stopleeftijd in de opbouw: zelf gekozen, of anders de leeftijd waarop je pensioen ingaat */
@@ -814,14 +817,15 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
   Object.keys(DEF).forEach(function (k) { state[k] = DEF[k]; });
   var names = { n1: '', n2: '' };
   /* lijsten naast de getallen: inkomen per periode (per partner) en extra potten */
-  var lists = { perP: [], perD: [], pots: [], debts: [], stud: [], oth: [], inl: [], big: [] };
+  var lists = { perP: [], perD: [], pots: [], debts: [], stud: [], oth: [], inl: [], big: [], doel: [] };
   function fin(v, lo, hi, d) { v = parseFloat(v); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; }
   function cleanLists(o) {
-    var r = { perP: [], perD: [], pots: [], debts: [], stud: [], oth: [], inl: [], big: [] };
+    var r = { perP: [], perD: [], pots: [], debts: [], stud: [], oth: [], inl: [], big: [], doel: [] };
     /* eerst controleren of er lijsten zijn: een deellink zonder lijsten (o = undefined) liep hier vast, waardoor land en valuta uit de link niet werden overgenomen */
     if (!o || typeof o !== 'object') return r;
     (Array.isArray(o.big) ? o.big : []).slice(0, 3).forEach(function (x) { if (x) r.big.push({ a: fin(x.a, 0, 1e8, 0), f: fin(x.f, 18, 110, 60) }); });
     (Array.isArray(o.inl) ? o.inl : []).slice(0, 4).forEach(function (x) { if (x) r.inl.push({ a: fin(x.a, 18, 100, 30), m: fin(x.m, 0, 1e5, 0) }); });
+    (Array.isArray(o.doel) ? o.doel : []).slice(0, 4).forEach(function (x) { if (x) r.doel.push({ a: fin(x.a, 18, 110, 70), m: fin(x.m, 0, 1e6, 0) }); });
     (Array.isArray(o.stud) ? o.stud : []).slice(0, 2).forEach(function (x) {
       r.stud.push(x ? { r: fin(x.r, 0, 1e8, 0), m: fin(x.m, 0, 1e6, 0), e: fin(x.e, 0, 2200, 0), i: fin(x.i, -1, 30, -1) } : { r: 0, m: 0, e: 0, i: -1 });
     });
@@ -839,6 +843,18 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
     });
     return r;
   }
+  /* De hypotheek staat los van je doel (1 januari 2027, keuze van Paul na de feedback van een tester). Vroeger kon de maandlast 'al in je maandbudget' zitten.
+     Dan hing je doel af van je stopleeftijd: een jaar later stoppen kon je uitkomst slechter maken. Nu is het doel altijd zonder hypotheek of lening en
+     telt de app de maandlast er tot de laatste termijn bij. Een plan van vroeger wordt hier één keer omgezet; de som zelf blijft gelijk. */
+  function hypLos(st, L) {
+    (L.debts || []).forEach(function (q) {
+      if (q.b === 0) return;
+      var c = debtCalc(q), stop = st.opbouw ? (st.stopLeeftijd > 0 ? st.stopLeeftijd : (st.pensioenLeeftijd || 67)) : 0;
+      if (c.ok && c.pm > 0 && st.budget > 0 && !(st.opbouw && st.leeftijdPaul + c.n / 12 <= stop + 1e-9)) { st.budget = Math.max(0, Math.round(st.budget - c.pm)); st.levend = 0; }
+      q.b = 0;
+    });
+    return L;
+  }
   /* zet getallen uit een bron (opslag, link of scenario) in st; oude invoer met één bedrag 'werk' wordt omgezet
      naar inkomen van de eerste persoon tot het moment waarop de oude regel stopte, zodat de uitslag gelijk blijft */
   function loadNums(st, src) {
@@ -853,7 +869,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved && saved.names) { if (typeof saved.names.n1 === 'string') names.n1 = saved.names.n1.slice(0, 20); if (typeof saved.names.n2 === 'string') names.n2 = saved.names.n2.slice(0, 20); }
-    if (saved && saved.state) { loadNums(state, saved.state); lists = cleanLists(saved.lists); if (typeof saved.state.uitgaveDaling !== 'number' && !(saved.state.budget > 0)) state.uitgaveDaling = 1; }
+    if (saved && saved.state) { loadNums(state, saved.state); lists = hypLos(state, cleanLists(saved.lists)); if (typeof saved.state.uitgaveDaling !== 'number' && !(saved.state.budget > 0)) state.uitgaveDaling = 1; }
     if (!saved || !saved.state) state.uitgaveDaling = 1;
     if (!saved) { var c0 = CTRY[prefs.country].tax; state.taxRate = c0.rate || 0; state.taxAllow = c0.allow || 0; }
   } catch (e) {}
@@ -879,7 +895,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
     }
     return { n: t1(pf.k), w: w, mu: mu, sd: Math.sqrt(v) };
   }
-  var autoIdx = 2, autoInfo = null, curSucc = 0, max90 = 0, simText = '';
+  var autoIdx = 2, autoInfo = null, curSucc = 0, topSucc = 0, max90 = 0, simText = '';
   function effIdx() { return state.portfolio || autoIdx; }
 
   function taxLabel() {
@@ -1267,8 +1283,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
     var q = lists.debts[i], el = $('debt-sum-' + i); if (!q || !el) return;
     var c = debtCalc(q);
     /* versie 31 (Paul, 26 dec): is de schuld afbetaald voordat je stopt met werken, dan is de vraag 'zit dit al in je maandbudget' zinloos; dan staat er één regel uitleg */
-    var pot = el.closest('.pot'), sg = pot ? pot.querySelector('.pot-segs') : null, early = !!state.opbouw && c.ok && state.leeftijdPaul + c.n / 12 <= stopAge() + 1e-9;
-    if (sg) { sg.hidden = early; var hn = pot.querySelector('.pot-taxh'); if (hn) hn.hidden = early; var dn = pot.querySelector('.debt-done'); if (!dn) { dn = document.createElement('p'); dn.className = 'hint debt-done'; sg.parentNode.insertBefore(dn, sg); } dn.hidden = !early; dn.textContent = early ? t1('debt.done', { a: Math.round(stopAge()) }) : ''; }
+    var early = !!state.opbouw && c.ok && state.leeftijdPaul + c.n / 12 <= stopAge() + 1e-9;
     el.classList.toggle('muted', !c.ok);
     if (!c.ok) { el.textContent = t1('debt.sumEmpty'); return; }
     var dt = new Date(); dt.setMonth(dt.getMonth() + c.n);
@@ -1276,7 +1291,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
     if (c.pm > 0) { s.push(t1('debt.sum', { m: eur(c.pm), t: durTxt(c.n), yr: yr })); if (c.v > 0) s.push(t1('debt.sumBal', { v: eur(c.v) })); }
     else s.push(t1('debt.sumOnlyBal', { v: eur(c.v), t: durTxt(c.n), yr: yr }));
     if (!two()) s.push(t1('debt.sumAge', { a: Math.round(state.leeftijdPaul + c.n / 12) }));
-    if (q.b !== 0 && c.pm > 0) s.push(t1('debt.sumFree', { m: eur(c.pm) }));
+    if (c.pm > 0) s.push(early ? t1('debt.done', { a: Math.round(stopAge()) }) : t1('le.hypSum', { m: eur(c.pm), a: Math.round(state.leeftijdPaul + c.n / 12) }));
     el.textContent = s.join(' ');
   }
   function renderDebts() {
@@ -1298,8 +1313,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
         fldL(id + 'y', t1('debt.yrs'), numIn(id + 'y', L + ' data-f="y" min="0" max="60"', q.y > 0 ? q.y : ''), t1('u.years')) +
         fldL(id + 'v', t1('debt.bal'), numIn(id + 'v', L + ' data-f="v"', q.v, true), curSym()) +
         '</div>' + (i === 0 ? '<p class="hint pot-taxh">' + t1('debt.balHint') + '</p>' : '') +
-        '<div class="pot-segs"><span class="debt-q">' + t1('debt.in') + '</span><div class="seg" role="radiogroup" aria-label="' + esc(t1('debt.in')) + '">' + opt(i, 'b', '1', t1('debt.inY'), q.b !== 0) + opt(i, 'b', '0', t1('debt.inN'), q.b === 0) + '</div></div>' +
-        (i === 0 ? '<p class="hint pot-taxh">' + t1('debt.inHint') + '</p>' : '') + '<p class="pot-sum" id="debt-sum-' + i + '"></p>' + (lk && i > 0 ? '<p class="hint debt-pro">' + esc(t1('debt.proMore')) + '</p>' : '') + '</div>';
+        '<p class="pot-sum" id="debt-sum-' + i + '"></p>' + (lk && i > 0 ? '<p class="hint debt-pro">' + esc(t1('debt.proMore')) + '</p>' : '') + '</div>';
     }).join('');
     D.forEach(function (q, i) { debtSum(i); });
   }
@@ -1357,7 +1371,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
     }
     if (b.id === 'debt-add') {
       if (lists.debts.length >= 6) return;
-      lists.debts.push({ n: '', m: 0, y: 0, v: 0, b: 1 });
+      lists.debts.push({ n: '', m: 0, y: 0, v: 0, b: 0 });
       renderDebts(); update();
       var dn = $('debt-' + (lists.debts.length - 1) + '-m'); if (dn) dn.focus();
       return;
@@ -1418,8 +1432,8 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
     var p = {};
     Object.keys(DEF).forEach(function (k) { p[k] = isFinite(state[k]) ? state[k] : DEF[k]; });
     p.startkapitaal = capEff();
-    p.perP = lists.perP; p.perD = lists.perD; p.pots = lists.pots; p.debts = debtsList().concat(ktDebts()); p.big = lists.big;
-    p.inlRows = state.opbouw && bandOf(state.leeftijdPaul) === 0 ? lists.inl : []; p.inlBase = state.inleg;
+    p.perP = lists.perP; p.perD = lists.perD; p.pots = lists.pots; p.debts = debtsList().concat(ktDebts()); p.big = over && over.big ? over.big : bigTelt();
+    p.inlRows = state.opbouw && inlVrij() ? lists.inl : []; p.inlBase = state.inleg; p.doelRows = doelOn(); p.doelBase = state.budget;
     p.taxMode = isNL() ? 'nlbox3' : 'returns';
     if (isNL()) p.box3 = state.box3;
     var ps = portStat(effIdx());
@@ -1427,6 +1441,28 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
     if (over) Object.keys(over).forEach(function (k) { p[k] = over[k]; });
     return p;
   }
+  /* Een grote uitgave die niet te betalen is, maakte je hele uitkomst nul. Nu telt zo'n uitgave nog niet mee en zegt de app dat erbij (keuze van Paul, 1 januari 2027).
+     Te betalen = in 9 van de 10 gevallen is er op dat moment genoeg, ook als je verder niets zou uitgeven. De vroegste uitgave gaat voor. */
+  var bigC = {}, bigBezig = false;
+  function bigTelt(alles) {
+    var L = lists.big.filter(function (q) { return q.a > 0; });
+    if (!L.length || bigBezig) return alles ? { ja: L, nee: [] } : L;
+    if (!state.opbouw && !(state.startkapitaal > 0) && !capNul()) return alles ? { ja: L, nee: [] } : L;   /* nog geen vermogen ingevuld: dan rekent de app uit wat er nodig is */
+    bigBezig = true;
+    var p0 = params({ big: L, budget: 0, skipMax: true }), key = JSON.stringify(p0) + state.portfolio, r = bigC[key];
+    if (!r) {
+      var mix = state.portfolio ? [state.portfolio] : [1, 2, 3], ja = [];
+      var kan = function (B) { return mix.some(function (i) { var pf = portStat(i), p = params({ big: B, budget: 0, skipMax: true, bruto: pf.mu * 100, spaarDeel: pf.w[2] * 100 }); return simQuick(runModel(p), pf, p, 1000).succ >= 0.9; }); };
+      if (kan(L)) ja = L; else L.slice().sort(function (x, y) { return x.f - y.f; }).forEach(function (q) { if (kan(ja.concat(q))) ja = ja.concat(q); });
+      r = { ja: ja.length, set: L.map(function (q) { return ja.indexOf(q) >= 0; }) };
+      if (Object.keys(bigC).length > 60) bigC = {}; bigC[key] = r;
+    }
+    bigBezig = false;
+    var J = L.filter(function (q, i) { return r.set[i]; });
+    return alles ? { ja: J, nee: L.filter(function (q, i) { return !r.set[i]; }) } : J;
+  }
+  /* een ander doel per periode hoort bij je complete plan */
+  function doelOn() { return cpHeeft('period') ? lists.doel.filter(function (q) { return q.m > 0 && q.a > (state.opbouw ? stopAge() : state.leeftijdPaul); }) : []; }
   /* hoogste maandbudget waarbij de kans op slagen met het beste van de drie beleggingsmixen nog 90% is (zelfde maat als het advies) */
   function max90For(m0) {
     var best = 0;
@@ -1692,15 +1728,39 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
   }
   function renderLadder(m) {
     var step = 250, rows = [];
-    for (var i = -3; i <= 3; i++) { var b = state.budget + i * step; if (b >= 500) rows.push({ b: b, cur: i === 0, req: m.requiredFor(b) }); }
+    for (var i = -3; i <= 3; i++) { var b = state.budget + i * step; if (b >= 500) rows.push({ b: b, cur: i === 0, req: 0 }); }
+    ladTerug();
+    if (!rows.length || !(tvFocusCh && tvFocusCh.id === 'lad')) { $('ladder').innerHTML = ''; return; }   /* alleen rekenen als iemand kijkt */
+    /* 1 januari 2027: dit scherm rekende met gemiddelde jaren, waardoor een bedrag hier haalbaar leek dat het Overzicht niet haalde. Nu geldt ook hier: in 9 van de 10 gevallen. */
+    var X = hvCtx(); X.lad = rows.map(function (r) { return r.b; });
+    var key = JSON.stringify([X.st, X.cap, X.pfUser, X.lad, prefs.cur]), R0 = ladC[key];
+    if (!R0) {
+      if (ladW !== key) { ladW = key; calcX(X, function (r) { if (!r || !r.lad) return; if (Object.keys(ladC).length > 20) ladC = {}; ladC[key] = r.lad; if (ladW === key) { ladW = ''; renderLadder(last || m); } }); }
+      if (!$('ladder').children.length) $('ladder').innerHTML = '<p class="hint lad-w">…</p>';
+      $('ladder').classList.add('wacht'); return;
+    }
+    $('ladder').classList.remove('wacht'); rows.forEach(function (r, i) { r.req = R0[i]; });
     var mx = Math.max(capEff(), Math.max.apply(null, rows.map(function (r) { return r.req; }))) * 1.06 || 1;
     $('ladder').innerHTML = '<div class="lrow lhead" aria-hidden="true"><span class="lb">' + t1('ld.colBud') + '</span><div></div><span class="lv">' + t1('ld.colNeed') + '</span></div>' + rows.map(function (r) {
       var ok = r.req <= capEff();
-      return '<div class="lrow' + (r.cur ? ' cur' : '') + '"><span class="lb">' + eur(r.b) + '</span>' +
+      return '<button type="button" class="lrow' + (r.cur ? ' cur' : '') + '" data-lad="' + r.b + '"' + (r.cur ? ' aria-current="true"' : '') + '><span class="lb">' + eur(r.b) + '</span>' +
         '<div class="track"><div class="bar" style="width:' + Math.min(100, r.req / mx * 100).toFixed(1) + '%"></div><div class="cap" style="left:calc(' + (capEff() / mx * 100).toFixed(1) + '% - 1px)"></div></div>' +
-        '<span class="lv">' + (isFinite(r.req) ? (r.req > 0 ? eur(Math.ceil(r.req / 1000) * 1000) : t1('ld.none')) : '∞') + ' <span class="st ' + (ok ? 'ok' : 'no') + '" aria-label="' + t1(ok ? 'ld.ok' : 'ld.no') + '">' + (ok ? '✓' : '✕') + '</span></span></div>';
+        '<span class="lv">' + (isFinite(r.req) ? (r.req > 0 ? eur(Math.ceil(r.req / 1000) * 1000) : t1('ld.none')) : '∞') + ' <span class="st ' + (ok ? 'ok' : 'no') + '" aria-label="' + t1(ok ? 'ld.ok' : 'ld.no') + '">' + (ok ? '✓' : '✕') + '</span></span></button>';
     }).join('');
   }
+  var ladC = {}, ladW = '', ladWas = 0;
+  function ladTerug() {
+    var h = $('lad-terug'), L = $('ladder'); if (!L) return;
+    if (!h) { h = document.createElement('p'); h.id = 'lad-terug'; h.className = 'lad-terug'; h.setAttribute('role', 'status'); L.parentNode.insertBefore(h, L.nextSibling); }
+    if (ladWas === state.budget) ladWas = 0;
+    h.innerHTML = ladWas > 0 ? '<b>' + esc(t1('le.ladNu', { v: eur(state.budget) })) + '</b> <button type="button" class="btn link" data-lad="' + ladWas + '">' + esc(t1('le.ladTerug', { v: eur(ladWas) })) + '</button>' : esc(t1('le.ladTik'));
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('[data-lad]') : null; if (!b) return;
+    var v = +b.getAttribute('data-lad'); if (!(v > 0) || v === state.budget) return;
+    if (!b.classList.contains('lrow')) ladWas = 0; else if (!ladWas) ladWas = state.budget;
+    track('extra-lad-kies'); if (tvPut('bud', 'budget', v)) { state.levend = 0; syncInputs(); tvTop(); update(); }
+  });
 
   var simTimer = null, fanSrc = null;
   function scheduleSim(now) { clearTimeout(simTimer); if (now) { renderPortfolios(); return; } simTimer = setTimeout(renderPortfolios, 450); }
@@ -1806,9 +1866,8 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
       /* als de wens al haalbaar is, is "financieel vrij" een strengere, andere vraag (4%-regel, zonder staatspensioen
          of pensioen): dan geen oranje waarschuwing maar een neutrale uitleg, anders spreekt de kaart zichzelf tegen */
       msg = fa !== null ? '<p class="opb-msg yes">' + t1('opb.fireYes', { n: fa, t: eur(tgt), b: eur(want) }) + '</p>'
-        : (bud >= want ? '<p class="opb-note">' + t1('opb.fireInfo', { t: eur(tgt) }) + '</p>'
-        : '<p class="opb-msg no">' + t1('opb.fireNot', { t: eur(tgt), y: num(Math.round(stop - now), 0) }) + '</p>');
-    } else msg = '<p class="opb-note">' + t1('opb.fireAsk') + '</p>';
+        : '';   /* 1 januari 2027 (Paul, na een tester): de vuistregel van 25 keer je jaaruitgaven telt AOW en pensioen niet mee en sprak de uitkomst tegen. Wat je echt mist staat bij de schuifknoppen (knTip). */
+    }
     var chips = ex.list.map(function (c) { return '<button type="button" data-opb-wi="' + c.k + '" aria-pressed="' + (opbWi[c.k] ? 'true" class="on"' : 'false"') + '>' + esc(c.l) + '</button>'; }).join('');
     var st = function (key, label, val) {
       return '<div class="opb-st"><span>' + label + '</span><div class="opb-st-c"><button type="button" data-opb-st="' + key + '" data-d="-1" aria-label="' + esc(t1('opb.less')) + '">−</button><b>' + val + '</b><button type="button" data-opb-st="' + key + '" data-d="1" aria-label="' + esc(t1('opb.moreS')) + '">+</button></div></div>';
@@ -1826,7 +1885,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
       incLine + to90 + debtLine +
       '<details class="opb-more"><summary>' + t1('opb.more') + '</summary><p class="opb-range">' + t1('opb.budWhy', { e: end, en: AN.en }) + '</p>' + (state.autoEind ? '<p class="opb-range">' + t1('opb.life', { en: AN.en }) + '</p>' : '') + '<p class="opb-range">' + t1('opb.range', { lo: eur(sim.q(k, 0.1)), hi: eur(sim.q(k, 0.9)) }) + '</p><p class="opb-note">' + t1('opb.note', { n: num(SIMN, 0) }) + '</p></details>';
     var play = $('opb-play'); if (play) { play.hidden = false; play.innerHTML = 
-      '<div class="opb-sec opb-sec-st"><h3 class="opb-h">' + t1('opb.stH') + '</h3>' + emptyHint + steps + '</div>' +
+      emptyHint +
       (ex.list.length ? '<h3 class="opb-h">' + t1('opb.wiH') + '</h3><div class="opb-chips">' + chips + '</div>' : '') +
       '<p class="opb-delta">' + (ex.any && bud !== base ? t1(bud > base ? 'opb.wiDeltaB' : 'opb.wiDeltaM', { v: eur(Math.abs(bud - base)) }) : '') + '</p>' +
       '<div class="opb-sec opb-sec-mix"><h3 class="opb-h">' + t1('opb.mixh2') + '</h3><div class="opb-tiles">' + tiles + '</div><p class="opb-note">' + t1(want > 0 ? 'opb.tLegend' : 'opb.tLegend0') + ' ' + t1('opb.tLegendMed') + '</p>' + mixWhy + '</div>' + msg +
@@ -2131,7 +2190,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
     var empty = state.budget <= 0, v = empty ? 0 : curSucc;
     var cls = empty ? '' : (v >= 0.9 ? 'good' : (v >= 0.75 ? 'warn' : 'bad'));
     card.className = 'card status ' + cls;
-    var n = empty ? 0 : Math.max(0, Math.min(20, Math.round(v * 20))), lbl = empty ? '\u2013' : kans(v);
+    var n = empty ? 0 : Math.max(0, Math.min(20, Math.round(v * 20))), lbl = empty ? '\u2013' : kans(curSucc);
     var key = n + '|' + lbl + '|' + t1('g.lbl');
     if (g._k !== key) {
       g._k = key;
@@ -2143,6 +2202,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
       }
       g.innerHTML = '<div class="kring" role="img" aria-label="' + esc(t1('w.success') + ': ' + lbl) + '">' + s + '<div class="kr-c"><b>' + lbl + '</b><span>' + esc(t1('g.lbl')) + '</span></div></div>';
     }
+    var kz = $('kans-tx'); if (kz) kz.innerHTML = empty ? '' : '<p>' + esc(kansZin()) + '</p><button type="button" class="btn link" data-tvh="c:mix">' + esc(t1('le.kMix')) + '</button>';
     var po = $('st-pouch');
     if (po) {
       po.hidden = empty;
@@ -2228,7 +2288,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
       ch.innerHTML = t1('curve.h' + cd, { a: 65, b: 85, x: pct(1 - Math.pow(1 - cd / 100, 20), 0) }) + (cd > 0 ? (two() ? ' ' + t1('curve.two') : '') + ' ' + t1('curve.note') : '');
     }
     var pst = portStat(effIdx()), pfh = $('pf-hint');
-    if (pfh) pfh.textContent = (autoInfo ? t1('pf.autoHint', { pf: pst.n, p: kans(autoInfo.succ) }) + ' ' : pst.n + ': ') + t1('pf.mixHint', { a: Math.round(pst.w[0] * 100), b: Math.round(pst.w[1] * 100), c: Math.round(pst.w[2] * 100), r: pct(pst.mu, 1), s: pct(pst.sd, 0) });
+    if (pfh) pfh.textContent = (autoInfo ? t1(state.opbouw ? 'le.pfOp' : 'le.pfNu', { pf: pst.n, p: kans(autoInfo.succ) }) + ' ' : pst.n + ': ') + t1('pf.mixHint', { a: Math.round(pst.w[0] * 100), b: Math.round(pst.w[1] * 100), c: Math.round(pst.w[2] * 100), r: pct(pst.mu, 1), s: pct(pst.sd, 0) });
     var bh = $('b3-hint');
     if (bh) { var h = function (v) { return eur(two() ? v : v / 2); }; bh.textContent = t1('b3.h' + state.box3, { a: h(118714), b: h(61692), c: h(78825), who: t1(two() ? 'b3.both' : 'b3.you') }); }
     var th = $('tax-hint'); if (th) th.innerHTML = t1('taxNote.' + prefs.country) + (prefs.country !== 'NL' && prefs.country !== 'XX' ? '<span class="tax-est">' + esc(t1('tax.est', { forCountry: G.inCountry.replace(/^in /, prefs.lang === 'nl' ? 'voor ' : 'for ').replace(/^en /, 'para ') })) + '</span>' : '');   /* versie 28: het tarief per land is onze inschatting */
@@ -2319,8 +2379,8 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
   function hvCtx() {
     var st = {}, ports = {};
     Object.keys(DEF).forEach(function (k) { st[k] = isFinite(state[k]) ? state[k] : DEF[k]; });
-    st.perP = lists.perP; st.perD = lists.perD; st.pots = lists.pots; st.debts = debtsList().concat(ktDebts()); st.big = lists.big;
-    st.inlRows = state.opbouw && bandOf(state.leeftijdPaul) === 0 ? lists.inl : []; st.inlBase = state.inleg;
+    st.perP = lists.perP; st.perD = lists.perD; st.pots = lists.pots; st.debts = debtsList().concat(ktDebts()); st.big = bigTelt();
+    st.inlRows = state.opbouw && inlVrij() ? lists.inl : []; st.inlBase = state.inleg; st.doelRows = doelOn(); st.doelBase = state.budget;
     [1, 2, 3, 4].forEach(function (i) { var ps = portStat(i); ports[i] = { w: ps.w, mu: ps.mu, sd: ps.sd }; });
     return { st: st, cap: state.startkapitaal, zero: capNul(), nl: isNL(), pfUser: state.portfolio, autoIdx: autoIdx, ports: ports, alts: [0, 1, 2].filter(function (k) { return k !== state.uitgaveDaling; }) };
   }
@@ -2373,7 +2433,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
     applyNames();
     syncInputs();
     heavy(hvCtx(), function (res) {
-      adv = res.adv; altC90 = res.altC90; autoInfo = res.autoInfo; autoIdx = res.autoIdx; curSucc = res.curSucc; max90 = res.max90;
+      adv = res.adv; altC90 = res.altC90; autoInfo = res.autoInfo; autoIdx = res.autoIdx; curSucc = res.curSucc; topSucc = res.topSucc >= 0 ? res.topSucc : res.curSucc; max90 = res.max90;
       finishUpdate();
       /* na de eerste uitslag: de kaart en de grafiek uitrekenen en dan pas alles onder de kop laten zien */
       if (!firstDone) { firstDone = true; setTimeout(function () { scheduleSim(true); document.documentElement.classList.remove('is-boot'); }, 0); }
@@ -2643,8 +2703,9 @@ var TRK = {
   function planCalc(pl) {
     var key = planKey(pl);
     if (planCache[key] || planBusy[key]) return planCache[key] || null;
-    var st = loadNums({}, pl.state), L = cleanLists(pl.lists), ports = {};
+    var st = loadNums({}, pl.state), L = hypLos(st, cleanLists(pl.lists)), ports = {};
     st.perP = L.perP; st.perD = L.perD; st.pots = L.pots; st.debts = (cpHeeft('debts') ? L.debts : L.debts.slice(0, 1)).concat(ktDebts(L, st.personen));
+    st.big = L.big; st.inlRows = st.opbouw && (bandOf(st.leeftijdPaul) === 0 || cpHeeft('period')) ? L.inl : []; st.inlBase = st.inleg; st.doelRows = cpHeeft('period') ? L.doel : []; st.doelBase = st.budget;   /* 1 januari 2027: grote uitgaven en bedragen per periode telden in de vergelijking niet mee */
     [1, 2, 3, 4].forEach(function (i) { var ps = portStat(i); ports[i] = { w: ps.w, mu: ps.mu, sd: ps.sd }; });
     planBusy[key] = 1;
     var nul = !(st.startkapitaal > 0) && !st.opbouw && (st.nulCap || pl.state.nulCap === undefined);   /* oudere plannen: 0 is ook echt 0 */
@@ -2660,7 +2721,7 @@ var TRK = {
   function planLoad(pl) {
     if (!pl || !pl.state) return;
     loadNums(state, pl.state); if (pl.state.nulCap === undefined && !(state.startkapitaal > 0)) state.nulCap = 1;
-    lists = cleanLists(pl.lists);
+    lists = hypLos(state, cleanLists(pl.lists));
     if (pl.names) { names.n1 = String(pl.names.n1 || '').slice(0, 20); names.n2 = String(pl.names.n2 || '').slice(0, 20); ['1', '2'].forEach(function (n) { var el = $('nm-' + n); if (el) el.value = names['n' + n]; }); }
     if (CTRY[pl.country]) prefs.country = pl.country;
     if (CURS.indexOf(pl.cur) >= 0) prefs.cur = pl.cur;
@@ -2718,7 +2779,7 @@ var TRK = {
     var base = location.origin + location.pathname, o = { s: d, c: prefs.country, u: prefs.cur };
     /* alle lijsten gaan mee, ook studieschuld, overige schulden en 'later meer opzij'. De cijfers staan achter het hekje:
        dat deel van een adres blijft in de browser en gaat niet mee naar de server. */
-    var Ls = { perP: lists.perP, perD: lists.perD, pots: lists.pots, debts: debtsList(), stud: lists.stud, oth: lists.oth, inl: lists.inl, big: lists.big };
+    var Ls = { perP: lists.perP, perD: lists.perD, pots: lists.pots, debts: debtsList(), stud: lists.stud, oth: lists.oth, inl: lists.inl, big: lists.big, doel: lists.doel };
     if (Object.keys(Ls).some(function (k) { return Ls[k] && Ls[k].length; })) o.l = Ls;
     return base + '#plan=' + b64u(JSON.stringify(o));
   }
@@ -2777,7 +2838,7 @@ var TRK = {
       var m = /^#plan=([A-Za-z0-9_-]+)/.exec(location.hash || '') || /[?&]plan=([A-Za-z0-9_-]+)/.exec(location.search || ''); if (!m) return;
       var o = JSON.parse(b64d(m[1]));
       loadNums(state, o && o.s); if (o && o.s && o.s.nulCap === undefined && state.budget > 0 && !(state.startkapitaal > 0)) state.nulCap = 1;
-      lists = cleanLists(o && o.l);
+      lists = hypLos(state, cleanLists(o && o.l));
       if (o && CTRY[o.c]) prefs.country = o.c;
       if (o && CURS.indexOf(o.u) >= 0) prefs.cur = o.u;
       planFromLink = true;
@@ -3365,7 +3426,7 @@ var TRK = {
   (function () { var g = window.__k14grp, n = 0; if (g !== 0 && g !== 1) return; (function stap() { var nx = $('intro-next'), pk = document.querySelector('.iq-pick[data-grp="' + g + '"]'); if ($('intro').hidden) return; if (pk && pk.offsetParent) { pk.click(); return; } if (nx && nx.offsetParent) nx.click(); if (++n < 40) setTimeout(stap, 100); })(); })();
 
   /* ================= Je complete plan (keuzes van Paul, 31 dec 2026) =================
-     Zeven onderdelen koop je los of in één keer. Wat je al betaalde, gaat van de prijs van het geheel af. Het woord Pro is weg,
+     Acht onderdelen koop je los of in één keer. Wat je al betaalde, gaat van de prijs van het geheel af. Het woord Pro is weg,
      net als het slotje: je krijgt er iets bij. De jongerenroute is helemaal gratis en gebruikt dit niet.
      Er is nog geen betaling: na een tik op een prijs staat er dat het nog in de maak is. CP_PROEF laat in de testversie doen alsof
      er betaald is; maak-site.py zet dat uit. cpHeeft(k) bepaalt overal of een onderdeel open staat.
@@ -3376,7 +3437,14 @@ var TRK = {
     if (!cpS.s) { var o = null; try { o = JSON.parse(localStorage.getItem('kt-compleet') || 'null'); } catch (e) {} cpS.s = { los: o && Array.isArray(o.los) ? o.los : [], betaald: o && o.betaald > 0 ? +o.betaald : 0, alles: o && o.alles ? 1 : 0 }; }
     return cpS.s;
   }
-  function cpHeeft(k) { var s = cpS(); return !!s.alles || s.los.indexOf(k === 'summary' ? 'print' : k) >= 0; }
+  function cpHeeft(k) { var s = cpS(); return !!s.alles || s.los.indexOf(k === 'summary' ? 'print' : k) >= 0 || (k === 'mix' && mixOud()); }
+  /* zelf je vorm van beleggen kiezen hoort sinds 1 januari 2027 bij het complete plan (keuze van Paul). Wie toen al zelf gekozen had, houdt die keuze en kan blijven wisselen.
+     Dat wordt één keer bepaald, uit wat er op dit toestel bewaard stond, dus niet uit een plan dat iemand je stuurt */
+  function mixOud() {
+    if (mixOud.v === undefined) { mixOud.v = 0; try { var m = localStorage.getItem('kt-mix'); if (m === null) { m = ((JSON.parse(localStorage.getItem(KEY) || 'null') || {}).state || {}).portfolio > 0 ? '1' : '0'; localStorage.setItem('kt-mix', m); } mixOud.v = +m; } catch (e) {} }
+    return !!mixOud.v;
+  }
+  mixOud();
   function cpRond(v) { return Math.round(v * 100) / 100; }
   function cpRest() { return Math.max(0, cpRond(cpPrijs().alles - cpS().betaald)); }
   function cpEen() { return cpRest() - cpPrijs().los >= 0.5; }   /* los kopen heeft alleen zin als de rest samen duidelijk meer kost */
@@ -3390,7 +3458,7 @@ var TRK = {
   function cpWis() { cpS.s = { los: [], betaald: 0, alles: 0 }; try { localStorage.removeItem(CP_KEY); } catch (e) {} plFlat(); cpVers(); }
   function cpVers() {   /* alles wat open of dicht gaat opnieuw tekenen */
     each('.tvp-slot2, .tvp-slot', function (e) { e.remove(); }); each('.tvp-open', function (e) { e.classList.remove('tvp-open'); });
-    plRefresh(); renderLists(); if (typeof inlRender === 'function') inlRender(true); update(); if (typeof tvHome === 'function' && tvReady) tvHome();
+    plRefresh(); renderLists(); if (typeof inlRender === 'function') inlRender(true); if (tvReady) { doelRender(true); potOpen(); } update(); if (typeof tvHome === 'function' && tvReady) tvHome();
   }
   function cpEur(v) { var s = v.toFixed(2); return prefs.lang === 'nl' ? '€ ' + s.replace('.', ',') : prefs.lang === 'en' ? '€' + s : s.replace('.', ',') + ' €'; }
   function cpKnoop() { return '<img class="cp-kn" src="img/k14/knoop-plus.svg" alt="" width="46" height="46">'; }
@@ -3398,6 +3466,7 @@ var TRK = {
   var CP_PL = {
     'spend-curve': '<path class="vl" d="M10 30H250V76C190 70 120 42 10 30Z"/><path class="l1" d="M10 30H250"/><path class="l2" d="M10 30C120 36 180 64 250 76"/>',
     'period': '<path class="vl" d="M10 78H90V54H170V26H250V78Z"/><path class="l1" d="M10 78H250"/><path class="l2" d="M10 78H90V54H170V26H250"/>',
+    'mix': '<path class="l1" d="M10 76C90 68 170 56 250 48"/><path class="l2" d="M10 76C34 70 48 50 72 56S104 78 128 64S164 24 190 38S226 30 250 14"/><path class="l2" d="M10 76C90 74 170 71 250 68"/>',
     'pots': '<path class="vl" d="M150 60V24H250V60Z"/><path class="l1" d="M10 60H250"/><path class="l2" d="M10 60H150V24H250"/>',
     'plans': '<path class="vl" d="M10 84C90 78 170 60 250 48V20C170 40 90 72 10 84Z"/><path class="l1" d="M10 84C90 78 170 60 250 48"/><path class="l2" d="M10 84C90 72 170 40 250 20"/>',
     'debts': '<path class="l1" d="M10 24L150 82H250"/><path class="l2" d="M10 46L210 82H250"/>',
@@ -3416,7 +3485,7 @@ var TRK = {
       '<button type="button" class="btn primary" data-tvpro="' + w + '">' + esc(t1('cp.kop')) + '</button></div>';
   }
   cpProef.n = 0;
-  var PL_ORDER = ['spend-curve', 'plans', 'period', 'pots', 'debts', 'purchasing-power', 'print'];
+  var PL_ORDER = ['spend-curve', 'plans', 'period', 'mix', 'pots', 'debts', 'purchasing-power', 'print'];
   var PL_LOCK = '<svg class="pl-lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor" stroke="none"/><path d="M5.3 7V5.2a2.7 2.7 0 0 1 5.4 0V7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   PRO_SVG = PRO_SVG.replace('<svg ', '<svg class="pl-clock" ') + PL_LOCK;
   var PLT = {   /* naam en uitleg per onderdeel, per taal */
@@ -3426,7 +3495,8 @@ var TRK = {
         'plans': ['Compare two plans', 'Save plan A and B and see right away which one gets you further.'],
         'spend-curve': ['Spending that declines later', 'Plan with spending that declines later, as it does for most people. That often makes a big difference in what you need.'],
         'purchasing-power': ['Purchasing power by country', 'See where your monthly budget is worth the most.'],
-        'period': ['Refine by period', 'Enter a different income per age: for example fewer hours from 60.'],
+        'period': ['Refine by period', 'A different goal per period, saving more or less later, or fewer hours from 60.'],
+        'mix': ['Choose your own way of investing', 'Plan with the mix that suits you, from savings to aggressive. Comparing them stays free.'],
         'pots': ['Extra pension or pot', 'Count an extra pension, inheritance or the sale of your home.'],
         'debts': ['Count several loans', 'Count a second or third mortgage or loan, each with its own monthly payment and term.'],
         'print': ['Financial report (PDF)', 'Your own Financial report: every amount worked out, as a PDF to keep, print or take to your adviser.']
@@ -3438,7 +3508,8 @@ var TRK = {
         'plans': ['Twee plannen vergelijken', 'Bewaar plan A en B en zie meteen welk plan je verder brengt.'],
         'spend-curve': ['Uitgaven die later dalen', 'Reken met uitgaven die later dalen, zoals bij de meeste mensen. Dat scheelt vaak flink in wat je nodig hebt.'],
         'purchasing-power': ['Koopkracht per land', 'Zie in welk land je maandbudget het meest waard is.'],
-        'period': ['Per periode verfijnen', 'Geef per leeftijd een ander inkomen op, bijvoorbeeld minder uren vanaf 60.'],
+        'period': ['Per periode verfijnen', 'Een ander doel per periode, later meer of minder opzij of minder uren werken vanaf je 60e.'],
+        'mix': ['Zelf kiezen hoe je belegt', 'Reken met de manier die bij je past, van sparen tot agressief. Vergelijken blijft gratis.'],
         'pots': ['Extra pensioen of pot', 'Tel een extra pensioen, erfenis of de verkoop van je huis mee.'],
         'debts': ['Meerdere leningen meetellen', 'Tel een tweede of derde hypotheek of lening mee, elk met een eigen maandlast en looptijd.'],
         'print': ['Financieel eindrapport (pdf)', 'Je eigen Financieel eindrapport: elk bedrag doorgerekend, als pdf om te bewaren, af te drukken of mee te nemen naar je adviseur.']
@@ -3450,7 +3521,8 @@ var TRK = {
         'plans': ['Zwei Pläne vergleichen', 'Speichern Sie Plan A und B und sehen Sie sofort, welcher Sie weiter bringt.'],
         'spend-curve': ['Später sinkende Ausgaben', 'Rechnen Sie mit Ausgaben, die später sinken, wie bei den meisten Menschen. Das macht oft viel aus.'],
         'purchasing-power': ['Kaufkraft nach Land', 'Sehen Sie, in welchem Land Ihr Monatsbudget am meisten wert ist.'],
-        'period': ['Nach Zeiträumen verfeinern', 'Geben Sie je Alter ein anderes Einkommen an, zum Beispiel weniger Stunden ab 60.'],
+        'period': ['Nach Zeiträumen verfeinern', 'Ein anderes Ziel je Zeitraum, später mehr oder weniger zurücklegen oder weniger Stunden ab 60.'],
+        'mix': ['Die Anlageform selbst wählen', 'Rechnen Sie mit der Form, die zu Ihnen passt, von Sparen bis offensiv. Vergleichen bleibt kostenlos.'],
         'pots': ['Zusätzliche Rente oder Topf', 'Rechnen Sie eine zusätzliche Rente, ein Erbe oder den Verkauf Ihres Hauses mit ein.'],
         'debts': ['Mehrere Kredite mitrechnen', 'Rechnen Sie eine zweite oder dritte Hypothek oder einen weiteren Kredit mit ein, jeweils mit eigener Rate und Laufzeit.'],
         'print': ['Finanzbericht (PDF)', 'Ihr eigener Finanzbericht: jeder Betrag durchgerechnet, als PDF zum Aufbewahren, Ausdrucken oder für Ihre Beratung.']
@@ -3462,7 +3534,8 @@ var TRK = {
         'plans': ['Comparer deux plans', 'Enregistrez les plans A et B et voyez tout de suite lequel vous mène plus loin.'],
         'spend-curve': ['Dépenses qui baissent plus tard', 'Calculez avec des dépenses qui baissent plus tard, comme pour la plupart des gens. Cela change souvent beaucoup.'],
         'purchasing-power': ['Pouvoir d’achat par pays', 'Voyez dans quel pays votre budget mensuel vaut le plus.'],
-        'period': ['Affiner par période', 'Indiquez un revenu différent selon l’âge, par exemple moins d’heures à partir de 60 ans.'],
+        'period': ['Affiner par période', 'Un autre objectif par période, épargner plus ou moins plus tard ou travailler moins à partir de 60 ans.'],
+        'mix': ['Choisir vous-même votre placement', 'Calculez avec la forme qui vous convient, de l’épargne au dynamique. Comparer reste gratuit.'],
         'pots': ['Pension ou capital en plus', 'Comptez une pension en plus, un héritage ou la vente de votre maison.'],
         'debts': ['Compter plusieurs prêts', 'Comptez un deuxième ou troisième prêt immobilier ou crédit, chacun avec sa mensualité et sa durée.'],
         'print': ['Rapport financier (PDF)', 'Votre propre Rapport financier : chaque montant calculé, en PDF à conserver, à imprimer ou à apporter à votre conseiller.']
@@ -3474,7 +3547,8 @@ var TRK = {
         'plans': ['Comparar dos planes', 'Guarda el plan A y el B y mira enseguida cuál te lleva más lejos.'],
         'spend-curve': ['Gastos que bajan más adelante', 'Calcula con gastos que bajan más adelante, como le pasa a la mayoría. A menudo cambia mucho lo que necesitas.'],
         'purchasing-power': ['Poder adquisitivo por país', 'Mira en qué país tu presupuesto mensual vale más.'],
-        'period': ['Afinar por periodos', 'Indica un ingreso distinto según la edad, por ejemplo menos horas a partir de los 60.'],
+        'period': ['Afinar por periodos', 'Otro objetivo por periodo, apartar más o menos después o trabajar menos horas desde los 60.'],
+        'mix': ['Elegir tú cómo inviertes', 'Calcula con la forma que te va, del ahorro a la cartera agresiva. Comparar sigue siendo gratis.'],
         'pots': ['Pensión o fondo extra', 'Cuenta una pensión extra, una herencia o la venta de tu casa.'],
         'debts': ['Contar varios préstamos', 'Cuenta una segunda o tercera hipoteca o préstamo, cada uno con su cuota y su plazo.'],
         'print': ['Informe financiero (PDF)', 'Tu propio Informe financiero: cada importe calculado, en PDF para guardar, imprimir o llevar a tu asesor.']
@@ -3565,6 +3639,8 @@ var TRK = {
     if (!ev.target.closest || ev.target.closest('.pl-modal')) return;
     var t = ev.target, w = null, g = t.closest('.pl-gate'), pt = t.closest('.pro-tag');
     if (t.closest('#debt-add') && !cpHeeft('debts') && lists.debts.length >= 1) { ev.preventDefault(); ev.stopPropagation(); tvProToggle($('debts-box'), 'debts'); return; }   /* versie 30, B5: een tweede lening is Pro */
+    var mk = t.closest('.tv-pfpick .seg-opt'), mi = mk && mk.querySelector('input'), mt = t.closest('[data-opb-pf]');
+    if (!cpHeeft('mix') && ((mi && mi.value !== '0' && +mi.value !== state.portfolio) || mt)) { ev.preventDefault(); ev.stopPropagation(); if (mi) tvProToggle(mk.closest('.tv-pfpick'), 'mix'); else plOpen('mix'); return; }
     /* testversie 8 (Paul, 28 nov): overal hetzelfde patroon. Je ziet wat er is; een tik op iets met een slotje klapt daar de Pro-kaart open */
     if (tvFocusCh && ['curve', 'per', 'pp'].indexOf(tvFocusCh.id) >= 0) {
       var an = null, ww = null, so = t.closest('.curve-f .seg-opt');
@@ -3593,6 +3669,10 @@ var TRK = {
     if (!w || cpHeeft(w)) return;
     ev.preventDefault(); ev.stopPropagation(); plOpen(w);
     if (t.closest('.inl-pro')) $('pl-why').textContent = t1('inl.proWhy');
+  }, true);
+  document.addEventListener('change', function (ev) {   /* met het toetsenbord */
+    var i = ev.target; if (!i || i.name !== 's-portfolio' || i.value === '0' || +i.value === state.portfolio || cpHeeft('mix')) return;
+    ev.stopPropagation(); var z = document.querySelector('input[name="s-portfolio"][value="' + (state.portfolio || 0) + '"]'); if (z) z.checked = true; plOpen('mix');
   }, true);
   document.addEventListener('change', function (ev) {
     var i = ev.target; if (!i || i.name !== 'q-uitgaveDaling' || i.value === '0' || cpHeeft('spend-curve')) return;
@@ -4145,7 +4225,7 @@ var TRK = {
   function stopSync() {
     var e = $('q-stop'), h = $('q-stop-hint'); if (!e) return;
     var lo = Math.ceil(state.leeftijdPaul) + 1;
-    if (state.stopLeeftijd > 0 && state.stopLeeftijd < lo && state.opbouw) state.stopLeeftijd = 0;
+    if (state.stopLeeftijd > 0 && state.stopLeeftijd < lo && state.opbouw) { state.stopLeeftijd = 0; setTimeout(update, 0); }   /* opnieuw rekenen: anders hoort de kans nog bij de oude stopleeftijd (1 jan 2027) */
     if (document.activeElement !== e) e.value = state.stopLeeftijd > 0 ? Math.round(state.stopLeeftijd) : '';
     e.min = lo; e.placeholder = String(Math.floor(state.pensioenLeeftijd + 1e-6));
     var a = fmtAge(state.aowPaul); if (/^\d+$/.test(a)) a += ' ' + t1('u.years');
@@ -4272,7 +4352,7 @@ var TRK = {
   KOFI = '';   /* testversie 6: geen koffie-opties */
   /* testversie 6: Pro-functies tonen een slotje in plaats van het woord Pro */
   function tvLock(open) { return '<span class="tv-lock' + (open ? ' is-open' : '') + '" role="img" title="' + esc(t1('pro.tip')) + '" aria-label="' + esc(t1('pro.tip')) + '">' + (open ? PL_OPEN : PL_LOCK) + '</span>'; }
-  function tvFresh() { return { on: 0, step: 0, done: {}, led: {}, base: null, baseSp: 0, tot: null, jobs: {}, closed: 0, fin: 0, last: 0, ctx: '', stopAuto: 0, hint: 0, snap: null, vf: {}, pf: 1, v2: 1, half: 0, mee: null }; }
+  function tvFresh() { return { on: 0, step: 0, done: {}, led: {}, base: null, baseSp: 0, tot: null, jobs: {}, closed: 0, fin: 0, last: 0, ctx: '', stopAuto: 0, hint: 0, snap: null, vf: {}, pf: 1, v2: 1, half: 0, mee: null, rk: 2 }; }
   var tv = tvFresh();
   (function () {
     try {
@@ -4288,6 +4368,8 @@ var TRK = {
       if (tv.fin && tv.vf.debt && !tv.done.schuld) tv.done.schuld = 1;   /* wie zijn schulden al had ingevuld, hoeft dat niet opnieuw */
       if (tv.vf.basis) { tv.vf.curve = tv.vf.per = 1; delete tv.vf.basis; }   /* testversie 8: basis is gesplitst */
       if (tv.led.basis !== undefined) { tv.led.curve = (tv.led.curve || 0) + tv.led.basis; delete tv.led.basis; }
+      if (o.rk === 2) tv.rk = 2;
+      if (tv.vf.debt && tv.vf.huis === undefined && lists.debts.length) tv.vf.huis = 1;
       if (tv.led.bel !== undefined) { tv.led.mix = (tv.led.mix || 0) + tv.led.bel; delete tv.led.bel; }
       /* 3 dec 2026 (Paul): telde bij de start alleen het staatspensioen, dan hoort het verschil van alleen of met partner bij dat staatspensioen.
          Eenmalig voor wie al een telling had: de regel AOW liet € 1.580 zien terwijl je met z'n tweeën was (en de partner "goed voor € 580"). */
@@ -4331,10 +4413,15 @@ var TRK = {
   function tY(k) { return jong() && has(k + 'Y') ? k + 'Y' : k; }
   function tvSmall(d) { return Math.abs(d) < 20 ? 0 : d; }   /* testversie 12: ook kleinere effecten tonen (was 50); onder 20 is het afronding van de zoektocht */   /* kleine verschillen (een paar tientjes) nergens tonen */
   function tvSteps() {
-    var L = [{ id: 'pers' }, { id: 'bud', k: 'budget' }, { id: 'cap', k: 'startkapitaal' }];
-    if (state.opbouw) L.push({ id: 'inl', k: 'inleg' }, { id: 'stop' }); else L.push({ id: 'work' });
-    L.splice(state.opbouw ? 4 : 3, 0, { id: 'schuld' });
-    if (ui.p35 === 2) L.splice(1, 0, { id: 'age' }); else L.push({ id: 'age' });
+    /* 1 januari 2027 (Paul, na een tester: "wat is later?"): eerst je leeftijd en wanneer je stopt, dan pas hoeveel je vanaf dat moment nodig hebt */
+    var L = [{ id: 'pers' }], vroeg = ui.p35 === 2 || !!state.opbouw;
+    if (vroeg) L.push({ id: 'age' });
+    if (state.opbouw) L.push({ id: 'stop' });
+    L.push({ id: 'bud', k: 'budget' }, { id: 'cap', k: 'startkapitaal' });
+    if (state.opbouw) L.push({ id: 'inl', k: 'inleg' });
+    L.push({ id: 'schuld' });
+    if (!state.opbouw) L.push({ id: 'work' });
+    if (!vroeg) L.push({ id: 'age' });
     if (!spFlat()) L.push({ id: 'sp', job: 1 });
     L.push({ id: 'pen', job: 1 });
     return L;
@@ -4368,15 +4455,15 @@ var TRK = {
   function tvCtx() { return prefs.country + '|' + (state.opbouw ? 1 : 0); }
   /* Per knoop en per hoofdstuk de velden die erbij horen. Verandert het bedrag, dan kijkt de telling welk groepje veranderd is
      en zet het verschil daar neer. Zo maakt het niet uit op welk scherm je iets wijzigt. */
-  var TV_ORDER = ['pers', 'age', 'bud', 'cap', 'inl', 'stop', 'work', 'sp', 'pen', 'nm', 'curve', 'per', 'pp', 'sp2', 'pot', 'schuld', 'debt', 'big', 'mix', 'tax', 'run', 'aan'];   /* nm vóór run: een ander geslacht verschuift ook de eindleeftijd, en telt bij Naam en geslacht */
+  var TV_ORDER = ['pers', 'age', 'bud', 'cap', 'inl', 'stop', 'work', 'sp', 'pen', 'nm', 'curve', 'per', 'pp', 'sp2', 'pot', 'schuld', 'huis', 'debt', 'big', 'mix', 'tax', 'run', 'aan'];   /* nm vóór run: een ander geslacht verschuift ook de eindleeftijd, en telt bij Naam en geslacht */
   function tvSnap() {
     var s = state, j = JSON.stringify, flat = spFlat(), wk = s.werkP + '|' + s.werkD + '|' + s.werkTotP + '|' + s.werkTotD + '|' + j(lists.perP) + j(lists.perD);
     return {
       pers: '' + s.personen, age: s.leeftijdPaul + '|' + s.leeftijdDiana, bud: s.budget + '|' + s.levend, cap: '' + s.startkapitaal, inl: '' + s.inleg, stop: '' + s.stopLeeftijd,
       work: s.opbouw ? '' : wk, sp: s.spP + '|' + s.spD + (flat ? '' : '|' + s.aowPaul + '|' + s.aowDiana), pen: s.pensioenPaul + '|' + s.pensioenDiana + '|' + s.pensAanP + '|' + s.pensAanD + '|' + s.pensioenLeeftijd + '|' + s.pensioenLeeftijdDiana,
-      nm: s.geslP + '|' + s.geslD, curve: String(s.uitgaveDaling), per: j(lists.inl), pp: s.inlegD + (s.opbouw ? '|' + wk : ''),
+      nm: s.geslP + '|' + s.geslD, curve: String(s.uitgaveDaling), per: j(lists.inl) + j(lists.doel), pp: s.inlegD + (s.opbouw ? '|' + wk : ''),
       sp2: (flat ? s.aowPaul + '|' + s.aowDiana + '|' : '') + s.aowAanP + '|' + s.aowAanD,
-      pot: j(lists.pots), schuld: j(lists.oth), debt: j(lists.debts) + j(lists.stud), big: j(lists.big),
+      pot: j(lists.pots), schuld: j(lists.oth), huis: j(lists.debts), debt: j(lists.stud), big: j(lists.big),
       mix: '' + s.portfolio, tax: s.box3 + '|' + s.taxRate + '|' + s.taxAllow, run: s.eindleeftijd + '|' + s.restkapitaal + '|' + s.eindDiana, aan: s.inflatie + '|' + s.kosten
     };
   }
@@ -4405,6 +4492,8 @@ var TRK = {
     if (T !== null && isFinite(T)) {
       T = Math.max(0, Math.round(T));
       var cx = tvCtx();
+      if (tv.snap) TV_ORDER.forEach(function (k) { if (tv.snap[k] === undefined) tv.snap[k] = snap[k]; });   /* een nieuw groepje is geen wijziging van jou */
+      if (tv.rk !== 2) { if (tv.base !== null && tv.ctx === cx && tv.tot !== null) { tv.base = Math.max(0, tv.base + T - tv.tot); tv.tot = T; } tv.rk = 2; }   /* de rekenregel is op 1 januari 2027 veranderd: dat verschil hoort bij de basis */
       if (tv.base === null || tv.ctx !== cx) {
         tv.base = T; tv.tot = T; tv.led = {}; tv.ctx = cx;
         tv.baseSp = spFlat() && exEmpty() && !(tvJobSum('pen') > 0) && !(state.werkP > 0) ? 1 : 0;
@@ -4425,7 +4514,7 @@ var TRK = {
       tvSave();
     }
     if (!still) tvWaiting = false;
-    tvTop(); tvHome(); tvPvSoon();
+    knMaat = 0; tvTop(); tvHome(); tvPvSoon(); knTeken(); setTimeout(knTip, 250);
   }
   function tvAnim(el, to) {
     if (!el) return;
@@ -4448,7 +4537,7 @@ var TRK = {
     try { (lists.debts || []).forEach(function (q, i) { debtSum(i); }); } catch (e) {}
     if (!host.querySelector('.tv-num')) host.innerHTML = host.id === 'tvh-pic'
       /* testversie 8: op het Overzicht staat je telling in een ring, als een grote knoop (ontwerp Ring, variant C; Paul, 28 nov) */
-      ? '<div class="tvo-ring"><svg class="tvo-svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><circle class="tvo-disc" cx="120" cy="120" r="116"/><circle class="tvo-tr" cx="120" cy="120" r="98"/><circle class="tvo-fg" cx="120" cy="120" r="98" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 120 120)"/><circle class="tvo-in" cx="120" cy="120" r="80"/><circle class="tvo-hole" cx="107" cy="184" r="3.6"/><circle class="tvo-hole" cx="133" cy="184" r="3.6"/></svg><div class="tvo-tx"><p class="tv-k"></p><p class="tv-big"><b class="tv-num">…</b><span class="tv-pm"></span><em class="tv-delta" hidden></em></p></div></div><div class="tv-bar" hidden><i class="tv-fill"></i></div><p class="tv-line"></p><button type="button" class="sp-go" data-sp="1" hidden><span></span></button>'
+      ? '<div class="tvo-ring"><svg class="tvo-svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><circle class="tvo-disc" cx="120" cy="120" r="116"/><circle class="tvo-tr" cx="120" cy="120" r="98"/><circle class="tvo-fg" cx="120" cy="120" r="98" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 120 120)"/><circle class="tvo-in" cx="120" cy="120" r="80"/><circle class="tvo-hole" cx="107" cy="184" r="3.6"/><circle class="tvo-hole" cx="133" cy="184" r="3.6"/></svg><div class="tvo-tx"><p class="tv-k"></p><p class="tv-big"><b class="tv-num">…</b><span class="tv-pm"></span><em class="tv-delta" hidden></em></p></div></div><div class="tv-bar" hidden><i class="tv-fill"></i></div><p class="tv-line"></p><p class="tv-hyp" hidden></p><button type="button" class="sp-go" data-sp="1" hidden><span></span></button>'
       : '<p class="tv-k"></p><p class="tv-big"><b class="tv-num">…</b><span class="tv-pm"></span><em class="tv-delta" hidden></em></p><div class="tv-bar" hidden><i class="tv-fill"></i></div><p class="tv-line"></p>';
     var g = function (c) { return host.querySelector(c); }, dl = g('.tv-delta'), bar = g('.tv-bar'), ln = g('.tv-line'), w = state.budget, T = tv.tot || 0, d = id && id !== 'bud' ? tvSmall(tv.led[id] || 0) : 0;   /* testversie 9: bij de bestedingsvraag geen plus of min */
     g('.tv-k').textContent = state.opbouw ? t1('tv.pic.opb', { a: tvAgeTxt(stopAge()), y: fmtAge(stopAge()) }) + (two() ? ' (' + nm1() + ')' : '') : t1('tv.pic.now');
@@ -4482,7 +4571,8 @@ var TRK = {
     var nuKlaar = !state.opbouw && tv.fin && (host.id === 'tvh-pic' || tvView === 'offer');
     ln.textContent = tv.tot === null ? '' : (w > 0 ? t1((T >= w ? 'tv.pic.ok' : 'tv.pic.togo') + (nuKlaar ? 'Nu' : ''), { w: eur(w), d: eur(Math.abs(T - w)) }) : (T > 0 ? (Object.keys(tv.led).some(function (k) { return tv.led[k] && k !== 'pers'; }) ? t1('tv.pic.sofar') : (tv.baseSp ? t1(two() ? 'tv.pic.base2' : 'tv.pic.base', { x: cap1(spName()) }) : '')) : t1('tv.pic.zero')));
     ln.className = 'tv-line' + (w > 0 ? (T >= w ? ' ok' : ' gap') : '');
-    var spb = g('.sp-go'); if (spb) { spb.firstChild.textContent = t1('sp.go'); spb.hidden = !(tv.fin && tv.tot > 0); }   /* Mint (keuze Paul, 30 dec): het rekenspoor staat als uitleg bij het bedrag zelf en niet meer als losse knop onderaan */
+    var hyp = g('.tv-hyp'); if (hyp) { var hz = tv.fin || tvIsOpen ? hypZin() : ''; hyp.hidden = !hz; hyp.textContent = hz; }
+    var spb = g('.sp-go'); if (spb) { spb.firstChild.textContent = t1('sp.go'); spb.hidden = !(tv.fin && tv.tot !== null); }   /* Mint (keuze Paul, 30 dec): het rekenspoor staat als uitleg bij het bedrag zelf en niet meer als losse knop onderaan */
     /* testversie 8: op het eerste vraagscherm is de telling klein en zegt ze alleen wat er al meetelt; de vraag krijgt de aandacht.
        Na het eerste antwoord verschijnt het grote bedrag. */
     /* testversie 8: bij de eerste vraag (alleen of met partner) is er nog niets van jou te tellen, dus geen telling.
@@ -4696,12 +4786,14 @@ var TRK = {
     if (k === 'leeftijdPaul') return [ui.p35 === 2 ? 18 : ui.p35 && ui.band > 0 ? 35 : ([18, 35, 50][ui.band] || 18), Math.min(100, ageCap())];
     if (k.indexOf('pensioenLeeftijd') === 0) return [F.pensioenLeeftijd.min, F.pensioenLeeftijd.max];
     if (k === 'aowPaul' || k === 'aowDiana') return [F.aowPaul.min, F.aowPaul.max];
+    if (k === 'werkTotD') return [Math.ceil(state.leeftijdDiana) + 1, 80];
     return [18, 100];
   }
   function tvLvlOn(n) { return state.opbouw ? state.levend === n : (state.budget > 0 && state.budget === lvlAmt(n)); }
   function tvChips() {
     var q = tvView === 'step' ? tvCur() : null; if (!q) return;
     Array.prototype.forEach.call($('tvr').querySelectorAll('[data-tvr-chip]'), function (b) { var v = +b.getAttribute('data-tvr-chip'); b.classList.toggle('on', state[q.k] === v && !(q.id === 'bud' && state.levend) && (v > 0 || !!tvTouched[q.id] || !!tv.done[q.id])); });
+    lvbSync();
     Array.prototype.forEach.call($('tvr').querySelectorAll('[data-tvr-lvl]'), function (b) { b.classList.toggle('on', tvLvlOn(+b.getAttribute('data-tvr-lvl'))); });
     Array.prototype.forEach.call($('tvr').querySelectorAll('[data-tvr-pers]'), function (b) { b.classList.toggle('on', (two() ? 2 : 1) === +b.getAttribute('data-tvr-pers') && (!!tvTouched.pers || !!tv.done.pers || two())); });
   }
@@ -4902,19 +4994,19 @@ var TRK = {
       var chips = lvlOk() ? '<div class="tvr-chips">' + [1, 2, 3].map(function (n) { return '<button type="button" class="tvr-chip lvl" data-tvr-lvl="' + n + '"><b>' + esc(t1('lvl.' + n + '.n')) + '</b><span>' + esc(eur(lvlAmt(n))) + '</span></button>'; }).join('') + '</div>' : tvChipRow([1500, 2500, 3500, 5000]);
       /* testversie 8: "in geld van nu" staat achter het i'tje (Paul, 28 nov) */
       /* ⓘ direct achter de zin en de uitleg in hetzelfde kadertje als overal in de app (Paul, 29 nov: uitlijning) */
-      var ibud = '<p class="tvr-h tvr-ibp"><span>' + esc(t1(tY('tv.h.bud'))) + '</span> <button type="button" class="ib" data-ib="bud" aria-controls="tvr-ibud" aria-expanded="false" aria-label="' + esc(t1('ib.more')) + '">' + IB_SVG + '</button></p>' +
+      var ibud = '<p class="tvr-h tvr-ibp"><span>' + esc(t1(jong() ? tY('tv.h.bud') : 'le.h.bud')) + '</span> <button type="button" class="ib" data-ib="bud" aria-controls="tvr-ibud" aria-expanded="false" aria-label="' + esc(t1('ib.more')) + '">' + IB_SVG + '</button></p>' +
         '<div class="ipop" id="tvr-ibud" hidden><button type="button" class="ipop-x" aria-label="' + esc(t1('b.close')) + '"><span aria-hidden="true">✕</span></button><p class="hint">' + esc(t1(tY('tv.i.bud'))) + '</p></div>';
-      return qq(state.opbouw ? 'tv.q.bud' : 'tv.q.budNow') + ibud + ktNote() + chips + tvField('budget', t1('tv.own'), t1('tv.pic.pm')) + '<p class="kt-lev"><button type="button" class="btn link kt-leven" data-ktl="1"' + (ktMsg ? '' : ' aria-describedby="kt-lvu"') + '>' + esc(ktTx('lv')).replace(/^(.*?\?\s)(.*)$/, '$1<u>$2</u>') + '</button>' + (ktMsg ? '' : '<span id="kt-lvu">' + esc(ktTx('lvu')) + '</span>') + '</p>' + tvNav(q);   /* Mint (Paul, 31 dec): je ziet dat het een link is en wat een prijskaartje is */
+      return (state.opbouw && !jong() ? '<h2 class="tvr-q" id="tvr-q" tabindex="-1">' + esc(t('le.q.bud', { a: fmtAge(stopAge()) })) + '</h2>' : qq(state.opbouw ? 'tv.q.bud' : 'tv.q.budNow')) + ibud + ktNote() + chips + lvbHtml() + tvField('budget', t1('tv.own'), t1('tv.pic.pm')) + '<p class="kt-lev"><button type="button" class="btn link kt-leven" data-ktl="1"' + (ktMsg ? '' : ' aria-describedby="kt-lvu"') + '>' + esc(ktTx('lv')).replace(/^(.*?\?\s)(.*)$/, '$1<u>$2</u>') + '</button>' + (ktMsg ? '' : '<span id="kt-lvu">' + esc(ktTx('lvu')) + '</span>') + '</p>' + tvNav(q);   /* Mint (Paul, 31 dec): je ziet dat het een link is en wat een prijskaartje is */
     }
-    if (id === 'cap') return qq('tv.q.cap') + hh('tv.h.cap') + tvChipRow(state.opbouw ? (ui.p35 === 2 ? [0, 1000, 5000, 20000, 50000, 100000] : band() === 0 ? [0, 500, 1000, 2500, 5000, 10000, 20000] : [0, 5000, 20000, 50000, 100000]) : [50000, 150000, 300000, 500000, 750000]) + tvField('startkapitaal', t1('tv.own')) + tvNav(q);
+    if (id === 'cap') return qq('tv.q.cap') + hh(jong() ? 'tv.h.cap' : 'le.h.cap') + tvChipRow(state.opbouw ? (ui.p35 === 2 ? [0, 1000, 5000, 20000, 50000, 100000] : band() === 0 ? [0, 500, 1000, 2500, 5000, 10000, 20000] : [0, 5000, 20000, 50000, 100000]) : [50000, 150000, 300000, 500000, 750000]) + tvField('startkapitaal', t1('tv.own')) + somHtml('startkapitaal') + tvNav(q);
     if (id === 'schuld') {
       if (ktSch === null) ktSch = ktSom() > 0 ? 1 : (tv.done.schuld ? 0 : -1);
       var o0 = othItem(0), vk = function (f, lab, u) { return '<label class="tvr-field"><span class="tvr-fl">' + esc(lab) + '</span><span class="tvr-inrow"><span class="unit">' + esc(curSym()) + '</span><input id="kt-s' + f + '" class="tvr-in" data-oth="0" data-f="' + f + '" data-money="1" type="text" inputmode="numeric" autocomplete="off" value="' + (o0[f] > 0 ? esc(grp(o0[f])) : '') + '" aria-label="' + esc(lab) + '">' + (u ? '<span class="unit">' + esc(u) + '</span>' : '') + '</span></label>'; };
       return '<h2 class="tvr-q" id="tvr-q" tabindex="-1">' + esc(ktTx('q')) + '</h2><p class="tvr-h">' + esc(ktTx('h')) + '</p><div class="tvr-stack two">' + [0, 1].map(function (n) { return '<button type="button" class="tvr-choice' + (ktSch === n ? ' on' : '') + '" data-kts="' + n + '" aria-pressed="' + (ktSch === n) + '">' + esc(t1(n ? 'tv.v.yes' : 'tv.v.no')) + '</button>'; }).join('') + '</div>' +
         (ktSch === 1 ? '<div class="tvr-fsw">' + vk('r', ktTx('r')) + vk('m', ktTx('m'), t1('tv.pic.pm')) + '</div><p class="kt-info" id="kt-sz" role="status">' + ktZin() + '</p>' : '') + tvNav(q);
     }
-    if (id === 'inl') return qq('tv.q.inl') + hh('tv.h.inl') + tvChipRow([0, 100, 250, 500, 1000]) + tvField('inleg', t1('tv.own'), t1('tv.pic.pm')) + (ktNl() ? '<p class="kt-info"><b>Hou je niets over of kom je tekort?</b> Vul dan 0 in, je uitkomst werkt gewoon. Geldfit denkt gratis en anoniem mee: geldfit.nl of 0800-8115.</p>' : '') + (isNL() ? '<p class="kt-info"><b>' + esc(ktTx('wq')) + '</b> ' + esc(ktTx('wt')) + '</p>' : '') + tvNav(q);
-    if (id === 'stop') return qq('tv.q.stop') + '<p class="tvr-h" id="tvr-hs" aria-live="polite">' + esc(tvStopNote()) + '</p>' + tvStepper('stopLeeftijd', two() ? nm1() : '') + tvNav(q);   /* met z'n tweeën: voor wie de stopleeftijd geldt (de eerste persoon) staat erbij */
+    if (id === 'inl') return qq(jong() ? 'tv.q.inl' : 'le.q.inl') + hh(jong() ? 'tv.h.inl' : 'le.h.inl') + tvChipRow([0, 100, 250, 500, 1000]) + tvField('inleg', t1('tv.own'), t1('tv.pic.pm')) + somHtml('inleg') + (ktNl() ? '<p class="kt-info"><b>Hou je niets over of kom je tekort?</b> Vul dan 0 in, je uitkomst werkt gewoon. Geldfit denkt gratis en anoniem mee: geldfit.nl of 0800-8115.</p>' : '') + (isNL() ? '<p class="kt-info"><b>' + esc(ktTx('wq')) + '</b> ' + esc(ktTx('wt')) + '</p>' : '') + tvNav(q);
+    if (id === 'stop') return qq('tv.q.stop') + '<p class="tvr-h" id="tvr-hs" aria-live="polite">' + esc(tvStopNote()) + '</p>' + tvStepper('stopLeeftijd', two() ? nm1() : '') + wkHtmlLe() + tvNav(q);   /* met z'n tweeën: voor wie de stopleeftijd geldt (de eerste persoon) staat erbij */
     if (id === 'age') return qq('tv.q.age') + hh('tv.h.age') + tvStepper('leeftijdPaul', two() ? nm1() : '') + (two() ? tvStepper('leeftijdDiana', nm2()) : '') + ktMis() + tvNav(q);
     /* work (alleen 50-plus) */
     if (tvWorkYes === null) tvWorkYes = state.werkP > 0 || (two() && state.werkD > 0);
@@ -4967,7 +5059,7 @@ var TRK = {
     tvBody(); tvTop();
   }
   function tvCloseUi() {
-    tvFlush(); clearTimeout(tvTyp);
+    leWk = null; tvFlush(); clearTimeout(tvTyp);
     $('tvr').hidden = true; tvIsOpen = false; tvMode = ''; tvEdit = false; if (tvView === 'offer') tvView = 'step'; document.documentElement.classList.remove('tvr-on');
     tvHome(); tvTop();
   }
@@ -5040,16 +5132,17 @@ var TRK = {
       { id: 'pp', g: 'meer', page: 'input', step: 2, sel: ['#step-2 > .cols2'] },
       { id: 'sp2', g: 'meer', hide: 1, page: 'input', step: 3, sel: ['#step-3 > .cols2', '#sp-reset'] },   /* testversie 5: alleen via de knoop zelf, niet nog eens onder Meer meetellen */
       { id: 'pot', g: 'meer', page: 'input', step: 3, sel: ['#pots-box'], pro: 1 },
-      { id: 'debt', g: 'meer', page: 'input', step: 2, sel: ['#stud-box', '#oth-box', '#debts-box'] },
+      { id: 'huis', g: 'meer', page: 'input', step: 2, sel: ['#debts-box'], open: 1 },   /* 1 januari 2027: niemand zoekt zijn huis onder Schulden */
+      { id: 'debt', g: 'meer', page: 'input', step: 2, sel: ['#stud-box', '#oth-box'] },
       { id: 'big', g: 'meer', page: 'input', step: 2, sel: ['#big-box'], open: 1 },
       { id: 'tax', g: 'meer', page: 'input', step: 4, sel: ['#step-4 > .card'] },
       { id: 'run', g: 'meer', page: 'input', step: 4, sel: ['#step-4 > .card'] },
       /* testversie 8: uitgavenverloop en sparen per periode zijn twee losse knopen, elk een Pro-scherm (Paul, 28 nov) */
       { id: 'curve', g: 'meer', page: 'input', step: 1, sel: ['#snel'], pro: 1, hide: band() === 0 ? 1 : 0 },
-      { id: 'per', g: 'meer', page: 'input', step: 1, sel: ['#snel'], pro: 1, hide: state.opbouw ? 0 : 1 },   /* testversie 5: uitgavenverloop en sparen per periode (geslacht staat bij Naam en geslacht); versie 26.1: beide zijn Pro, dus een slotje in de lijst */
+      { id: 'per', g: 'meer', page: 'input', step: 1, sel: ['#snel'], pro: 1 },   /* testversie 5: uitgavenverloop en sparen per periode (geslacht staat bij Naam en geslacht); versie 26.1: beide zijn Pro, dus een slotje in de lijst */
       { id: 'aan', g: 'meer', page: 'input', step: 5, sel: ['#step-5 > .keyline', '#step-5 > .card', '#reset'] }   /* testversie 12: de tabel per vijf jaar staat alleen nog in het eindrapport (Pro) */,
-      { id: 'uit', g: 'zien', page: 'overview', sel: ['#opb-card', '#status-card', '#disc-line', '#big-line', '#kpis'] },   /* de twee cijfervakken staan achter Meer uitleg */
-      { id: 'doen', g: 'zien', page: 'overview', sel: ['#opb-play', '#adv-card', '#wi-card'] },
+      { id: 'cij', g: 'zien', page: 'overview', sel: ['#kn-cij', '#kn-big'] },   /* Al je cijfers (Paul, 1 jan 2027): alle getallen bij elkaar, met plus en min. Laag 2: het Overzicht zelf blijft rustig */
+      { id: 'uit', g: 'zien', page: 'overview', sel: ['#opb-card', '#status-card', '#opb-play', '#wi-card', '#adv-card', '#disc-line', '#kpis'] },   /* de twee cijfervakken staan achter Meer uitleg */
       { id: 'loop', g: 'zien', page: 'overview', sel: ['#panel-fan', '#panel-flow'] },
       { id: 'mix', g: 'zien', page: 'insight', sel: ['#sec-pf'] },
       { id: 'lad', g: 'zien', page: 'insight', sel: ['#sec-ladder'] },
@@ -5061,9 +5154,10 @@ var TRK = {
     ].filter(function (c) { return !(c.id === 'pot' && band() === 0); }).sort(function (x, y) { var d = ui.goal === 'debtfree' ? 1 : 0; return d ? ((y.id === 'debt') - (x.id === 'debt')) : 0; });   /* wie met 'Wanneer ben ik schuldenvrij?' begon, ziet Schulden bovenaan onder Meer meetellen (in versie 25 bracht die vraag je naar het schuldvak); de jongste groep heeft geen extra potten (zoals in de gewone app) */
   }
   function tvChTitle(c) {
+    if (c.id === 'huis') return t1('le.huis'); if (c.id === 'cij') return t1('le.cij');
     var k = { basis: 'tv.c.basis', pp: 'tv.c.pp', sp2: 'st3.h', pot: 'tv.c.pot', debt: 'tv.c.debt', big: 'big.h', tax: 'tv.c.tax', run: 'tv.c.run', nm: 'tv.c.nm', aan: 'st5.h', uit: 'tv.c.uit', doen: 'ch.2', loop: 'ch.3', mix: 'tv.c.mix', lad: 'next.ld', koop: 'next.kp', plan: 'pl.h', faq: 'faq.h', over: 'about.h' }[c.id];
     if (c.id === 'curve') return t1('curve.lbl');
-    if (c.id === 'debt' && ktNl()) return ktTx('det');
+    if (c.id === 'debt') return t1('le.schuld');
     if (c.id === 'per') return t1('tv.c.per');
     if (c.id === 'sp2') return cap1(spName());
     if (c.id === 'pp' && !state.opbouw) return t1('tv.c.pp50');
@@ -5077,10 +5171,10 @@ var TRK = {
     if (c.id === 'pp') return t1(state.opbouw ? (two() && !TV ? 'tv.cs.pp2' : 'tv.cs.pp') : 'tv.cs.pp50');   /* testversie 8: de inlegverdeling staat niet meer op dit scherm */
     if (c.id === 'aan') return t1('tv.cs.aan', { i: num(state.inflatie, 2) + '%', k: num(state.kosten, 2) + '%' });
     if (c.id === 'curve') return t1('f.curve');
-    if (c.id === 'per') return t1('inl.h');   /* versie 26.1: de oude regel noemde nog het geslacht */
+    if (c.id === 'huis') return t1('le.huisS');
+    if (c.id === 'per') return t1('le.perS');   /* versie 26.1: de oude regel noemde nog het geslacht */
     if (c.id === 'debt' && ktNl()) return 'Met rente, looptijd en maandlast';
-    if (c.id === 'debt' && tvNoStud()) return t1('oth.h') + ' · ' + t1('debt.h');
-    if (c.id === 'debt' && band() === 0) return t1('sl.h') + ' · ' + t1('oth.h');   /* testversie 8: bij de jongste groep staat Grote schulden niet op het scherm */
+    if (c.id === 'debt') return tvNoStud() ? t1('oth.h') : t1('sl.h') + ' · ' + t1('oth.h');   /* testversie 8: bij de jongste groep staat Grote schulden niet op het scherm */
     var k = { basis: 'tv.cs.basis', nm: 'tv.cs.nm', sp2: 'tv.cs.sp2', pot: 'tv.cs.pot', debt: 'tv.cs.debt', big: 'big.s', uit: 'tv.cs.uit', doen: 'ch.s2', loop: 'ch.s3', mix: 'next.pfS', lad: 'next.ldS', koop: 'next.kpS', plan: 'tv.cs.plan', over: 'tv.cs.over' }[c.id];
     return k ? t1(k) : '';
   }
@@ -5088,7 +5182,7 @@ var TRK = {
   /* testversie 7: Invullen in drie lagen. Je basis (de vragen van de route), Verfijn je uitkomst (per leeftijdsgroep een eigen
      volgorde, gratis eerst en Pro achteraan) en Zo rekenen we (de aannames, klein met hun waarde). Niets valt weg: wat niet in de
      volgorde van een groep staat, komt achteraan bij Verfijn. */
-  var TV_ASM = ['tax', 'run', 'aan'], TV_REFO = [['debt', 'big', 'pp', 'nm', 'curve', 'per'], ['debt', 'pp', 'big', 'nm', 'curve', 'per', 'pot'], ['pp', 'debt', 'big', 'nm', 'curve', 'per', 'pot']];   /* testversie 8: eerst alles wat gratis is (geslacht ook), de schermen met Pro achteraan (Paul, 28 nov) */   /* testversie 8: verfijnen begint met wat de uitkomst het meest verandert; naam en geslacht als laatste (Paul, 28 nov) */
+  var TV_ASM = ['tax', 'run', 'aan'], TV_REFO = [['huis', 'debt', 'big', 'pp', 'nm', 'curve', 'per'], ['huis', 'pp', 'debt', 'big', 'nm', 'curve', 'per', 'pot'], ['huis', 'pp', 'debt', 'big', 'nm', 'curve', 'per', 'pot']];   /* testversie 8: eerst alles wat gratis is (geslacht ook), de schermen met Pro achteraan (Paul, 28 nov) */   /* testversie 8: verfijnen begint met wat de uitkomst het meest verandert; naam en geslacht als laatste (Paul, 28 nov) */
   var tvRefLeft = -1;   /* na de route: nog zoveel keer Volgende in het rijtje; -1 = vrij doorlopen */
   function tvRefs() {
     var have = {}, L = TV_REFO[state.opbouw ? Math.min(band(), 1) : 2].slice();
@@ -5113,6 +5207,13 @@ var TRK = {
     h.classList.toggle('solo', !!TV_PROTX[ch.id]);
     h.innerHTML = tvProHtml(w, ch.id);
     track('pro-1-zien-' + w);
+  }
+  /* 1 januari 2027: Extra pensioen of pot staat meteen open: met de invulvelden als je hem hebt en anders met het voorproefje. Wie hem had, zag de velden hier niet */
+  function potOpen() {
+    var ja = cpHeeft('pots'), bx = $('pots-box'); document.documentElement.classList.toggle('pot-dicht', !ja); if (!bx || !tvFocusCh || tvFocusCh.id !== 'pot') return;
+    if (ja) { bx.open = true; return; }
+    var sl = bx.querySelector('.tvp-slot'); if (!sl) { sl = document.createElement('div'); sl.className = 'tvp-slot'; bx.querySelector('summary').insertAdjacentElement('afterend', sl); }
+    bx.classList.add('tvp-open'); bx.open = true; sl.innerHTML = tvProSoft('pots');
   }
   function tvProToggle(box, w) {
     var sl = box.querySelector(':scope > .tvp-slot2');
@@ -5169,6 +5270,7 @@ var TRK = {
      (bijvoorbeeld de disclaimer onder de uitkomst) komt uit bij het hoofdstuk waar dat onderdeel nu in zit. */
   function tvRouteOf(h) {
     var ch = null, m = /^k-([a-z0-9]+)$/.exec(h), L = tvChs();
+    if (m && m[1] === 'doen') m[1] = 'uit';   /* Wat kun je doen staat sinds 1 januari 2027 op dezelfde pagina als je uitkomst */
     if (m) L.forEach(function (c) { if (c.id === m[1]) ch = c; });
     if (!ch && h && h !== 'overview' && ROUTES.indexOf(h) >= 0) {
       var tg = pendingScroll ? $(pendingScroll) : null;
@@ -5255,6 +5357,8 @@ var TRK = {
     var root = document.documentElement, ch = tvFocusCh;
     each('.tvc-hide', function (e) { e.classList.remove('tvc-hide'); });
     root.classList.toggle('tvc-on', !!ch); if (ch) root.setAttribute('data-tvc', ch.id); else root.removeAttribute('data-tvc');
+    if (ch && ch.id === 'lad') renderLadder(last);
+    doelRender(true); potOpen();
     var sbx = $('stud-box'); if (sbx) sbx.hidden = !!(ch && ch.id === 'debt' && tvNoStud());   /* versie 26.1: bij 50-plus geen studieschuld, tenzij er al een staat */
     if (ch && ch.id === 'nm') each('.pcard .qp', function (e) { e.setAttribute('data-tvlab', t1('f.sex')); });   /* het geslachtsveld heeft hier een eigen label */
     root.classList.remove('tvc-more'); var mb = $('tvc-more'); mb.hidden = true; mb.innerHTML = IB_SVG; mb.setAttribute('aria-label', t1('ib.more')); mb.setAttribute('aria-expanded', 'false'); if (ch) { tvMoreSync(); setTimeout(tvMoreSync, 700); setTimeout(tvMoreSync, 2000); }
@@ -5351,10 +5455,20 @@ var TRK = {
     return '<span class="tvk-lijn">' + svg + (bed && bed !== '–' ? '<b class="tvk-bed' + (kl ? ' ' + kl : '') + '" style="' + op(x, wb, 0, 100) + ';bottom:' + ((3 + Math.max(0, h1) / mx * (H - 9)) / H * 100).toFixed(1) + '%">' + esc(bed) + '</b>' : '') + '</span><span class="tvk-as">' + as + '</span>';
   }
   /* zes cijfervakken; elk vak opent de vraag of het hoofdstuk waar het cijfer vandaan komt */
+  /* waar Al je cijfers staat: a = onder de grafiek, b = direct onder de cirkel, c = op de grote knop. Paul kiest (1 jan 2027) */
+  var TVK_PIJL = '<svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg>';
+  function tvTegel(kn, act, b, l, extra) { return '<div class="tvk-num"><button type="button" class="tvk-hit" data-tvh="' + act + '" aria-label="' + esc(l + ': ' + b) + '"></button><img class="tvk-kn" src="img/k14/knoop-' + kn + '.svg" alt="" width="96" height="96"><b' + (/\d/.test(b) ? '' : ' class="tk"') + '>' + esc(b) + '</b><span>' + esc(l) + '</span>' + (extra || '') + TVK_PIJL + '</div>'; }
+  /* keuze van Paul (1 januari 2027, vorm C): Al je cijfers is de grote knop en scherper maken de rechtertegel. Zijn de vragen nog niet af of wacht er nog een antwoord,
+     dan staat er geen grote knop voor Al je cijfers en is de rechtertegel de ingang. Zo is er altijd precies één */
+  function tvTegels(af) {
+    if (!knAan()) return '';
+    var R = tvRefs(), nR = R.filter(function (c) { return tv.vf[c.id]; }).length, kans1 = tvTegel('slate', 'c:uit', $('fan-succ') ? $('fan-succ').textContent : '–', ktTx('kans'), '<button type="button" class="tvk-met" data-tvh="c:mix">' + esc(t1('le.met', { x: prefs.lang === 'nl' ? portStat(effIdx()).n.toLowerCase() : portStat(effIdx()).n })) + '</button>');
+    return '<div class="tvk-nums twee">' + kans1 + (af ? tvTegel('caramel', 'a:ref', t1('le.vanm', { n: nR, m: R.length }), t1(nR < R.length ? 'le.scherp' : 'le.alles')) : tvTegel('terra', 'c:cij', t1('le.cij'), t1('le.cijS'))) + '</div>';
+  }
   function tvNums() {
     var S = tvSteps(), ix = {}, out = [], has = state.budget > 0, gap = tv.tot != null && has ? tv.tot - state.budget : null, sx = $('fan-succ') ? $('fan-succ').textContent : '';
     S.forEach(function (q, i) { ix[q.id] = i; });
-    function Q(id, v) { if (ix[id] != null) out.push({ a: '', l: tvName(S[ix[id]]), v: v }); }   /* ronde 3: je antwoorden staan er ter info; aanpassen doe je op één plek, onder Invullen */
+    function Q(id, v) { if (ix[id] != null && !knAan()) out.push({ a: '', l: tvName(S[ix[id]]), v: v }); }   /* ronde 3: je antwoorden staan er ter info; aanpassen doe je op één plek, onder Invullen */
     /* Mint, 31 dec: naast "Stoppen met werken 63" staat vanaf wanneer AOW en pensioen erbij komen, zodat je ziet dat dat iets anders is */
     function vanaf() {
       var nu = state.leeftijdPaul, sp = state.aowAanP !== 0 ? state.aowPaul : 0, pl = state.pensAanP !== 0 && state.pensioenPaul > 0 ? state.pensioenLeeftijd : 0, wie = two() ? ' (' + nm1() + ')' : '';
@@ -5362,8 +5476,7 @@ var TRK = {
       if (pl > nu && Math.abs(pl - sp) >= 0.5) out.push({ a: '', l: t1('tv.n.vanaf', { x: cap1(penName()) + wie }), v: fmtAge(pl) });
     }
     Q('bud', has ? eur(state.budget) : '–');
-    out.push({ a: 'c:uit', l: ktTx('kans'), v: has && sx ? sx : '–' });
-    out.push({ a: 'c:doen', l: t1(gap != null && gap >= 0 ? 'tv.n.room' : 'tv.n.gap'), v: gap == null ? '–' : eur(Math.abs(gap)), c: gap == null ? '' : (gap >= 0 ? 'pos' : 'neg') });
+    out.push({ a: 'c:uit', l: ktTx('kans'), v: has && sx ? kans(curSucc) : '–', s: '' });   /* 1 januari 2027: het tekort staat al onder het bedrag, dus één tegel is genoeg */
     if (state.opbouw) {
       var cs = null, k = Math.round(stopAge() - state.leeftijdPaul);
       if (fanSrc && has && k >= 0 && k <= fanSrc.m.N) cs = fanSrc.sim.q(k, 0.5);
@@ -5455,13 +5568,13 @@ var TRK = {
     var host = $('tvh'); if (!host || !tvReady) return;
     qpSync();
     if (!$('tvk')) {
-      $('tvi').innerHTML = '<header class="tvi-top"><h1 id="tvi-h"></h1><p id="tvi-s"></p></header><section class="tv-pic tvi-pic" id="tvi-pic" aria-live="polite"></section><div class="tvh-list" id="tvh-list"></div>';
+      $('tvi').innerHTML = '<header class="tvi-top"><h1 id="tvi-h"></h1><p id="tvi-s"></p></header><section class="tv-pic tvi-pic" id="tvi-pic" aria-live="polite"></section><p class="tvi-opr"><button type="button" class="btn link tvi-op" id="tvi-op" data-tvh="a:wipe"></button></p><div class="tvh-list" id="tvh-list"></div>';
       $('tva').innerHTML = '<header class="tvi-top"><h1 id="tva-h"></h1></header><div class="tvh-list" id="tva-list"></div>';
       host.innerHTML = '<section class="tvh-hero"><p class="tvh-k"><span class="kdot" aria-hidden="true"></span><span id="tvh-k"></span><span class="tvr-tag" id="tvh-tag"></span></p><h1 class="tvh-q" id="tvh-q"></h1>' +
       '<section class="tv-pic" id="tvh-pic" aria-live="polite"></section><div class="tvh-status" id="tvh-status"></div></section><div class="tvk" id="tvk"></div>';
       tvTop();
     }
-    $('tvi-h').textContent = t1('tab.input'); $('tvi-s').textContent = t1('tv.in.s'); $('tva-h').textContent = t1('tv.g.over');
+    $('tvi-h').textContent = t1('tab.input'); $('tvi-s').textContent = t1('tv.in.s'); $('tvi-op').textContent = t1('le.opnieuw'); $('tvi-op').hidden = !Object.keys(tv.done).length; $('tva-h').textContent = t1('tv.g.over');
     var S = tvSteps(), m = S.length, n = S.filter(function (q) { return tv.done[q.id]; }).length, wait = S.filter(function (q) { return q.job && !tv.done[q.id] && tv.jobs[q.id]; }), st = '', h = '', ids = {}, oth = 0, C = tvChs();
     $('tvh-k').textContent = t1('tv.home.k'); $('tvh-tag').textContent = '';
     var qt = t1('home.h1');   /* testversie 8: de startvraag is alleen een activatievraag en staat niet boven het Overzicht (Paul, 28 nov) */ if ($('tvh-q').textContent !== qt) $('tvh-q').textContent = qt;
@@ -5476,12 +5589,13 @@ var TRK = {
     });
     var rf = tv.fin && !wait.length ? tvRefFirst() : null;   /* testversie 7: na de route één tip voor een scherpere uitkomst */
     /* testversie 8: dezelfde knop als op het keuzescherm na de route, zodat je de keuze herkent die je liet liggen */
-    if (rf) st += '<div class="tvh-box ref"><button type="button" class="btn primary" data-tvh="a:ref">' + esc(t1('tv.ref.sharp')) + '</button><p class="kt-tel">' + esc((prefs.lang === 'nl' ? 'Al gedaan: ' : '') + t1('tv.g.count', { n: tvRefs().filter(function (c) { return tv.vf[c.id]; }).length, m: tvRefs().length })) + '</p></div>';   /* testversie 8: één element in plaats van zin + knop */
+    var af = tv.fin && !wait.length && knAan();
+    if (af) st += '<div class="tvh-box ref"><button type="button" class="btn primary" data-tvh="c:cij">' + esc(t1('le.cij')) + '</button></div>';
+    else if (rf) st += '<div class="tvh-box ref"><button type="button" class="btn primary" data-tvh="a:ref">' + esc(t1('tv.ref.sharp')) + '</button><p class="kt-tel">' + esc((prefs.lang === 'nl' ? 'Al gedaan: ' : '') + t1('tv.g.count', { n: tvRefs().filter(function (c) { return tv.vf[c.id]; }).length, m: tvRefs().length })) + '</p></div>';   /* testversie 8: één element in plaats van zin + knop */
     /* versie 30.1: onder de knop Maak je uitkomst scherper, als bijschrift (Paul, 8 dec). Versie 30, B4: eerlijk zeggen wat nog niet meetelt, zonder slot; een tik opent het scherm */
     if (tv.fin && state.budget > 0) {
-      var NOG = ['pot'].filter(function (id) { return tvIsRef(id) && !tv.vf[id]; });
-      /* versie 30.1 (Paul, 8 dec): de speelknoppen onder de uitkomst zijn er weer uit */
-      if (NOG.length) st += '<p class="tvh-nog">' + esc(t1('tv.nog')) + ' ' + NOG.map(function (id, i) { return (i ? ' ' + esc(t1('tv.nog.and')) + ' ' : '') + '<button type="button" class="btn link" data-tvh="c:' + id + '">' + esc(t1('tv.nog.' + id)) + '</button>'; }).join('') + '.</p>';
+      var NOG = ['pot'].filter(function (id) { return tvIsRef(id) && !tv.vf[id]; }); if (bigTelt(true).nee.length) NOG.unshift('big');
+      if (NOG.length) st += '<p class="tvh-nog">' + esc(t1('tv.nog')) + ' ' + NOG.map(function (id, i) { return (i ? ' ' + esc(t1('tv.nog.and')) + ' ' : '') + '<button type="button" class="btn link" data-tvh="c:' + (id === 'big' ? 'cij' : id) + '">' + esc(t1(id === 'big' ? 'le.nogBig' : 'tv.nog.' + id)) + '</button>'; }).join('') + '.</p>';
     }
     /* testversie 12, opruimen (Paul, 25 dec): onder je telling alleen nog de ene knop; het rapport staat onder Verder kijken */
     var st2 = '';
@@ -5553,14 +5667,12 @@ var TRK = {
     if (state.budget > 0) {   /* testversie 8: zonder doel geen rij met streepjes (Paul, 28 nov) */
     /* testversie 8: twee rustige tegels met een knoop; het vermogen als je stopt staat in de grafiek */
     var tk = ['slate', 'terra'], ti = 0;
-    hk += '<div class="tvk-nums">' + NU.map(function (x) {
-      return x.a && x.a !== 'c:loop' ? '<button type="button" class="tvk-num" data-tvh="' + x.a + '"><img class="tvk-kn" src="img/k14/knoop-' + tk[ti++ % 2] + '.svg" alt="" width="96" height="96"><b' + (x.c ? ' class="' + x.c + '"' : '') + '>' + esc(x.v) + '</b><span>' + esc(x.l) + '</span><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>' : '';
-    }).join('') + '<p class="tvk-facts">' + NU.filter(function (x) { return !x.a; }).map(function (x) { return '<span>' + esc(x.l) + ' <b>' + esc(x.v) + '</b></span>'; }).join('') + '</p></div>';
+    hk += tvTegels(af) + '<p class="tvk-facts">' + NU.filter(function (x) { return !x.a; }).map(function (x) { return '<span>' + esc(x.l) + ' <b>' + esc(x.v) + '</b></span>'; }).join('') + '</p>';
     }
-    if (state.budget > 0 && tv.tot != null) hk += '<p class="kt-kans">' + esc(!(capEff() > 0) && !(state.opbouw && state.inleg > 0) ? (tv.tot < state.budget ? ktTx('c0', { b: eur(state.budget) }) : '') : ktTx('c', { t: eur(tv.tot), b: eur(state.budget) })) + '</p>';
+    if (state.budget > 0 && tv.tot != null) hk += '<p class="kt-kans">' + esc(!(capEff() > 0) && !(state.opbouw && state.inleg > 0) && tv.tot < state.budget ? ktTx('c0', { b: eur(state.budget) }) : '') + '</p>';
     var kt1 = hk; hk = '';
     hk += '<button type="button" class="tvk-card" data-ktl="1"><img src="img/k14/ic-bon.svg" alt="" width="96" height="96"><b>' + esc(ktTx('wk')) + '</b><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>';
-    if (tv.fin && tv.tot > 0) hk += '<button type="button" class="tvk-card" data-rp="1"><img src="img/k14/knoop-plus.svg" alt="" width="96" height="96"><b>' + esc(t1('rp.title')) + '</b><i class="rp-tag">Pro</i><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>' +
+    if (tv.fin && tv.tot !== null) hk += '<button type="button" class="tvk-card" data-rp="1"><img src="img/k14/knoop-plus.svg" alt="" width="96" height="96"><b>' + esc(t1('rp.title')) + '</b>' + (cpHeeft('print') ? '' : '<i class="rp-tag">' + esc(t1('pro.tag')) + '</i>') + '<svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>' +
       /* versie 35 (Paul, 26 dec): je plan delen met je partner staat ook op de telefoon in de lijst; het deelvenster was daar niet te bereiken */
       '<button type="button" class="tvk-card" data-shplan="1"><span class="tvk-inst shp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><b>' + esc(t1('sh.plan')) + '</b><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>';
     C.forEach(function (c) { if (c.g === 'zien' && TVK_IMG[c.id]) hk += '<button type="button" class="tvk-card" data-tvh="c:' + c.id + '"><img src="img/k14/ic-' + TVK_IC[c.id] + '.svg" alt="" loading="lazy" width="96" height="96"><b>' + esc(tvChTitle(c)) + '</b><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>'; });   /* versie 30, B: geen slotjes bij je eerste uitkomst; het slot staat pas in het scherm zelf */
@@ -5574,6 +5686,7 @@ var TRK = {
       if (!ui.proRet) { ui.proRet = true; saveUi(); track('pro-1-zien-terug'); }
       hk += '<div class="tvk-proret">' + tvProHtml('plans', '') + '<button type="button" class="tvh-x" data-tvh="a:proRetX" aria-label="' + esc(t1('tc.x')) + '"><span aria-hidden="true">✕</span></button></div>';
     }
+    if (Object.keys(tv.done).length) hk += '<p class="tvk-klopt"><button type="button" class="btn link" data-tvh="a:wipe">' + esc(t1('le.opnieuw')) + '</button></p>';
     hk += '<p class="tvh-note">' + esc(t1('disc.line')) + '</p>' + tvTrustLine();
     hk += st2;
     var K = $('tvk'); if (K.getAttribute('data-s') !== hk) { K.innerHTML = hk; K.setAttribute('data-s', hk); }
@@ -5755,6 +5868,226 @@ var TRK = {
     else if (a === 'a:lang') { $('intro').classList.add('tv-land'); openIntro(0); }
     else if (a === 'a:intro') { $('intro').classList.remove('tv-land'); openIntro(1); }
   });
+  /* ================= 1 januari 2027: de keuzes van Paul na de feedback van een tester =================
+     Spelen met je cijfers staat direct onder je uitkomst, met schuifknoppen en plus en min. Dezelfde knoppen staan op de pagina Je uitkomst.
+     Wat je schuift verandert je plan meteen; met Zet terug staat alles weer zoals het was. */
+  /* ---- de kans: één getal, bij de vorm van beleggen waarmee je uitkomst is berekend (Paul, 1 jan 2027) ---- */
+  function kansZin() {
+    if (!(state.budget > 0) || tv.tot === null) return '';
+    var b = eur(state.budget), z = curSucc < 0.01 ? t1('le.kNooit', { b: b }) : curSucc >= 0.9 ? t1('le.kZeker', { b: b }) : t1('le.kEen', { b: b, p: Math.round(curSucc * 100) });
+    return tv.tot > 0 && tv.tot < state.budget ? t1('le.kVast', { t: eur(tv.tot) }) + ' ' + z : z;
+  }
+  /* ---- onder het bedrag: hypotheek en lening tot wanneer, en wat er in een volgende periode lukt ---- */
+  function hypZin() {
+    var stop = state.opbouw ? stopAge() : state.leeftijdPaul, m = 0, a = 0, n = 0, z = [];
+    debtsList().forEach(function (q) { var c = debtCalc(q), e = state.leeftijdPaul + c.n / 12; if (!c.ok || !(c.pm > 0) || e <= stop + 1e-9) return; n++; m += c.pm; a = Math.max(a, e); });
+    if (n && state.budget > 0) z.push(t1(n > 1 ? 'le.hypN' : 'le.hyp', { a: Math.round(a) }));
+    if (tv.tot > 0 && state.budget > 0) doelOn().slice().sort(function (x, y) { return x.a - y.a; }).forEach(function (q) { z.push(t1('le.dan', { a: q.a, v: eur(Math.round(tv.tot * q.m / state.budget / 10) * 10), w: eur(q.m) })); });
+    return z.join(' ');
+  }
+  /* ---- de balk van sober naar ruim, onder de drie knoppen van de doelvraag. De drie niveaus staan precies onder hun knop ---- */
+  function lvbPt() { var a = lvlAmt(1), b = lvlAmt(2), c = lvlAmt(3); return [[0, Math.round(a * 0.5 / 50) * 50], [16.7, a], [50, b], [83.3, c], [100, Math.round((c + (c - b) * 0.8) / 50) * 50]]; }
+  function lvbNaar(x) { var P = lvbPt(), i; for (i = 1; i < 4; i++) if (Math.abs(x - P[i][0]) < 1.6) return P[i][1];   /* precies op een streepje is precies dat niveau */
+    for (i = 1; i < P.length - 1 && x > P[i][0]; i++) {} var v = P[i - 1][1] + (P[i][1] - P[i - 1][1]) * (x - P[i - 1][0]) / (P[i][0] - P[i - 1][0]); return Math.round(v / 50) * 50; }
+  function lvbVan(v) { var P = lvbPt(), i; if (!(v > 0)) return 0; for (i = 1; i < P.length - 1 && v > P[i][1]; i++) {} return Math.max(0, Math.min(100, P[i - 1][0] + (P[i][0] - P[i - 1][0]) * (v - P[i - 1][1]) / (P[i][1] - P[i - 1][1]))); }
+  function lvbHtml() {
+    if (!lvlOk() || jong()) return '';
+    var x = lvbVan(state.budget > 0 ? state.budget : lvlAmt(2));
+    return '<div class="lvb' + (state.budget > 0 ? '' : ' leeg') + '"><input type="range" id="lvb" min="0" max="100" step="0.5" value="' + x.toFixed(1) + '" style="--p:' + x.toFixed(1) + '%" aria-label="' + esc(t1('le.lvb')) + '" aria-valuetext="' + esc(eur(state.budget)) + '"><i style="left:16.7%"></i><i style="left:50%"></i><i style="left:83.3%"></i></div>';
+  }
+  function lvbSync() { var e = $('lvb'); if (!e || document.activeElement === e && lvbSync.bezig) return; var x = lvbVan(state.budget); e.value = x; e.style.setProperty('--p', x.toFixed(1) + '%'); e.parentNode.classList.toggle('leeg', !(state.budget > 0)); }
+  document.addEventListener('input', function (ev) {
+    var e = ev.target; if (e.id !== 'lvb') return;
+    var v = lvbNaar(+e.value), f = $('tvr-in-budget'); e.style.setProperty('--p', e.value + '%'); e.parentNode.classList.remove('leeg'); e.setAttribute('aria-valuetext', eur(v));
+    if (f) f.value = grp(v); tvTyped.budget = 1; tvTouched.bud = 1; state.levend = 0;
+    lvbSync.bezig = 1; clearTimeout(tvTyp); tvTyp = setTimeout(function () { lvbSync.bezig = 0; tvFlush(); }, 250);
+  });
+  /* ---- weet je het niet? Reken het even uit: wat is voor later en wat niet ---- */
+  function somHtml(k) {
+    if (jong()) return '';
+    var r = k === 'inleg' ? 'i' : 'c', F0 = function (n) { return '<label class="tvr-field"><span class="tvr-fl">' + esc(t1('le.som.' + r + n)) + '</span><span class="tvr-inrow"><span class="unit">' + esc(curSym()) + '</span><input class="tvr-in" data-som="' + n + '" type="text" inputmode="numeric" autocomplete="off"></span></label>'; };
+    return '<details class="le-som" data-k="' + k + '"><summary>' + esc(t1('le.som.q')).replace(/^(.*?\?\s)(.*)$/, '$1<u>$2</u>') + '</summary><div class="le-som-in">' + F0(1) + F0(2) + F0(3) + '<p class="le-som-uit" role="status"></p><button type="button" class="btn ghost" data-som-go="1" hidden>' + esc(t1('le.som.go')) + '</button></div></details>';
+  }
+  function somVal(box) { var n = [1, 2, 3].map(function (i) { return tvParse(box.querySelector('[data-som="' + i + '"]')) || 0; }); return n[0] > 0 ? Math.max(0, n[0] - n[1] - n[2]) : -1; }
+  document.addEventListener('input', function (ev) {
+    var e = ev.target; if (!e.getAttribute || !e.getAttribute('data-som')) return;
+    var box = e.closest('.le-som'), v = somVal(box); box.querySelector('.le-som-uit').textContent = v >= 0 ? t1(box.getAttribute('data-k') === 'inleg' ? 'le.som.ri' : 'le.som.rc', { v: eur(v) }) : ''; box.querySelector('[data-som-go]').hidden = v < 0;
+  });
+  /* ---- werkt je partner nog door als jij stopt? ---- */
+  var leWk = null;
+  function wkHtmlLe() {
+    if (!two() || jong()) return '';
+    var ja = leWk === null ? state.werkD > 0 : leWk, done = ja || leWk === false || tv.done.stop;
+    return '<p class="tvr-fl le-wkq" id="le-wkq">' + esc(t1('le.wk.q', { p: names.n2 ? nm2() : t1('le.partner') })) + '</p><div class="tvr-stack two" role="group" aria-labelledby="le-wkq">' + [0, 1].map(function (n) { var on = done && (ja ? 1 : 0) === n; return '<button type="button" class="tvr-choice' + (on ? ' on' : '') + '" data-le-wk="' + n + '" aria-pressed="' + on + '">' + esc(t1(n ? 'tv.v.yes' : 'tv.v.no')) + '</button>'; }).join('') + '</div>' +
+      (ja ? '<div class="tvr-fsw">' + tvField('werkD', t1('le.wk.m'), t1('tv.pic.pm')) + tvStepper('werkTotD', t1('le.wk.t')) + '</div>' : '');
+  }
+  /* ---- een ander doel per periode: hoort bij je complete plan, op hetzelfde scherm als sparen per periode ---- */
+  var doelSig = '';
+  function doelRender(force) {
+    var at = $('inl-per'); if (!at) return;
+    var h = $('doel-per'); if (!h) { h = document.createElement('div'); h.id = 'doel-per'; h.className = 'field opb-q inl-per'; at.parentNode.insertBefore(h, at); }
+    var open = cpHeeft('period'), sig = [open, prefs.lang, prefs.cur, state.opbouw, JSON.stringify(lists.doel)].join('|'); if (!force && sig === doelSig) return; doelSig = sig;
+    document.documentElement.classList.toggle('per-dicht', !open);
+    if (!open) { var kijkt = tvFocusCh && tvFocusCh.id === 'per'; h.innerHTML = kijkt ? cpProef('period') : ''; h.hidden = !kijkt || bandOf(state.leeftijdPaul) === 0; return; }   /* een voorproefje, zoals bij de andere onderdelen van je complete plan */
+    h.hidden = false;
+    h.innerHTML = '<span class="flabel">' + esc(t1('le.dpH')) + '</span><p class="hint le-dph">' + esc(t1('le.dpP')) + '</p>' + lists.doel.map(function (r, i) {
+      var A = 'data-doel="' + i + '"';
+      return '<div class="inl-row"><span>' + esc(t1('inl.from')) + '</span><input type="text" inputmode="numeric" maxlength="3" class="inl-a" ' + A + ' data-f="a" value="' + r.a + '" aria-label="' + esc(t1('inl.from')) + '"><span>' + esc(t1('u.years')) + '</span>' +
+        numIn('doel-m-' + i, A + ' data-f="m" aria-label="' + esc(t1('le.dpH')) + '"', r.m, true) + '<span class="unit">' + esc(t1('u.grossMonth', { cur: curSym() })) + '</span><button type="button" class="per-x" data-doel-del="' + i + '" aria-label="' + esc(t1('inl.del')) + '">✕</button></div>';
+    }).join('') + (lists.doel.length < 4 ? '<button type="button" class="btn ghost sm" id="doel-add">' + esc(t1('le.dpAdd')) + '</button>' : '');
+  }
+  document.addEventListener('input', function (ev) {
+    var e = ev.target, a = e.getAttribute ? e.getAttribute('data-doel') : null; if (a == null) return;
+    var r = lists.doel[+a]; if (!r) return;
+    if (e.getAttribute('data-f') === 'a') { var v = parseInt(String(e.value).replace(/\D/g, ''), 10); if (!(v >= 18 && v <= 110)) return; r.a = v; }
+    else { var m = e.value === '' ? 0 : numOf(e); if (!isFinite(m)) return; r.m = Math.max(0, m); }
+    doelSig = [cpHeeft('period'), prefs.lang, prefs.cur, state.opbouw, JSON.stringify(lists.doel)].join('|'); persist(); updateSoon();
+  });
+  document.addEventListener('click', function (ev) {
+    var T0 = ev.target; if (!T0.closest) return; var b;
+    if (T0.closest('#doel-add')) {
+      var vn = Math.ceil(state.opbouw ? stopAge() : state.leeftijdPaul), la = lists.doel[lists.doel.length - 1];
+      lists.doel.push({ a: Math.min(100, (la ? la.a : vn) + 5), m: la ? la.m : state.budget }); track('extra-doel-periode'); doelRender(true); update(); var n = $('doel-m-' + (lists.doel.length - 1)); if (n) n.focus(); return;
+    }
+    if ((b = T0.closest('[data-doel-del]'))) { lists.doel.splice(+b.getAttribute('data-doel-del'), 1); doelRender(true); update(); return; }
+    if ((b = T0.closest('[data-som-go]'))) {
+      var box = b.closest('.le-som'), k = box.getAttribute('data-k'), v = somVal(box), q = tvCur(); if (v < 0 || !q) return;
+      var inp = $('tvr-in-' + k); if (inp) inp.value = grp(v); delete tvTyped[k]; tvTouched[q.id] = 1; if (tvPut(q.id, k, v)) { tvTop(); update(); } tvChips(); box.open = false; track('extra-som-' + k); if (inp) inp.focus({ preventScroll: true }); return;
+    }
+    if ((b = T0.closest('[data-le-wk]'))) {
+      leWk = b.getAttribute('data-le-wk') === '1'; tvTouched.stop = 1;
+      if (!leWk) { if (tvPut('stop', 'werkD', 0)) update(); } else if (!(state.werkTotD > state.leeftijdDiana)) tvPut('stop', 'werkTotD', Math.round(state.aowDiana));
+      tvBody(); tvTop(); if (leWk) { var wf = $('tvr-in-werkD'); if (wf) wf.focus({ preventScroll: true }); } return;
+    }
+  });
+  /* ---- spelen met je cijfers ---- */
+  var knReady = 1, knOpen = '', knWas = null, knT = 0, knVast = {}, knBezig = '', knTipS = '', knTok = 0, knMaat = 0, knSig = '', knNod = {};
+  function knLijst() {
+    var ob = !!state.opbouw, L = [], wie = two() ? ' (' + nm1() + ')' : '', op = function (a) { return t1('le.cijOp', { a: a }); };
+    if (ob) L.push({ k: 'inleg', id: 'inl', l: t1('opb.stSave'), st: 50, mx: 3000 }, { k: 'stopLeeftijd', id: 'stop', l: t1('le.cijStop') + wie, st: 1 });
+    L.push({ k: 'budget', id: 'bud', l: t1('opb.stBud'), st: 100, mx: 6000 }, { k: 'startkapitaal', id: 'cap', l: t1('le.kn.cap'), st: ob ? 1000 : 5000, mx: ob ? 150000 : 500000 });
+    L.push({ k: 'pensioenPaul', id: 'pen', l: cap1(penName()) + wie, s: t1('le.cijVan', { a: Math.round(state.pensioenLeeftijd) }), st: 50, mx: 3000 });
+    lists.debts.forEach(function (q, n) { var c = debtCalc(q); if (c.ok && c.pm > 0) L.push({ k: 'debts:' + n, l: q.n || t1('le.cijHyp'), s: t1('le.cijTot', { a: Math.round(state.leeftijdPaul + c.n / 12) }), st: 50, mx: 3000 }); });
+    var nee = bigTelt(true).nee; lists.big.forEach(function (q, n) { if (q.a > 0 || (knWas && knWas.L.big[n] && knWas.L.big[n].a > 0)) L.push({ k: 'big:' + n, l: t1('le.cijBig'), s: op(Math.round(q.f)) + (nee.indexOf(q) >= 0 ? ', ' + t1('le.cijNiet') : ''), st: 5000, mx: 100000 }); });
+    return L;
+  }
+  /* hypotheek en grote uitgaven staan in een lijst, de rest in state */
+  function knPlek(k) { var m = /^(debts|big):(\d+)$/.exec(k); return m ? { o: lists[m[1]][+m[2]], f: m[1] === 'big' ? 'a' : 'm' } : null; }
+  function knNu(k) { var p = knPlek(k); return p ? Math.round(p.o ? p.o[p.f] : 0) : k === 'stopLeeftijd' ? Math.round(stopAge()) : Math.round(state[k] || 0); }
+  function knGr(d) {
+    if (d.k === 'stopLeeftijd') { var b = tvStBounds(d.k); return [b[0], b[1]]; }
+    var v = knNu(d.k), m = knVast[d.k] || d.mx;   /* het eind van de schuif ligt vast zolang je speelt; anders schuift de schaal onder je vinger weg */
+    if (v > m * 0.92) { var s = Math.pow(10, Math.floor(Math.log10(v * 1.5))) / 2; m = Math.ceil(v * 1.5 / s) * s; }
+    knVast[d.k] = m; return [d.k === 'budget' ? Math.min(500, v || 500) : 0, m];
+  }
+  function knToon(k, v) { return k === 'stopLeeftijd' ? fmtAge(k === 'stopLeeftijd' && v === Math.round(stopAge()) ? stopAge() : v) : eur(v); }
+  function knAan() { return state.budget > 0 && tv.tot !== null; }   /* de tegel en de pagina Al je cijfers: altijd samen, dus nooit een lege pagina */
+  function knTeken() {
+    if (!knReady) return;
+    var toon = knAan(), L = toon ? knLijst() : [], anders = knAnders(); if (!L.some(function (d) { return d.k === knOpen; })) knOpen = L.length ? L[0].k : '';
+    var sig = JSON.stringify([toon, knOpen, prefs.lang, prefs.cur, L.map(function (d) { return [d.k, d.l, d.s, knGr(d)]; })]);
+    each('[data-kn]', function (h) {
+      h.hidden = !toon; if (!toon) { h.innerHTML = ''; h.setAttribute('data-s', ''); return; }
+      if (h.getAttribute('data-s') !== sig) {
+        h.setAttribute('data-s', sig);
+        h.innerHTML = L.map(function (d) {
+          var g = knGr(d), id = h.id + '-' + d.k.replace(':', '-'), o = d.k === knOpen;
+          return '<div class="kn-r' + (o ? ' open' : '') + '" data-k="' + d.k + '"><button type="button" class="kn-l" data-kn-open="1" aria-expanded="' + o + '"><span>' + esc(d.l) + '</span>' + (d.s ? '<small>' + esc(d.s) + '</small>' : '') + '</button><div class="kn-c"><button type="button" data-kn-st="-1" aria-label="' + esc(d.l + ': ' + t1('opb.less')) + '">−</button><output></output><button type="button" data-kn-st="1" aria-label="' + esc(d.l + ': ' + t1('opb.moreS')) + '">+</button></div>' + (o ? '<input type="range" id="' + id + '" aria-label="' + esc(d.l) + '" min="' + g[0] + '" max="' + g[1] + '" step="' + d.st + '">' : '') + '</div>';
+        }).join('') + '<p class="kn-tip" role="status"></p><p class="kn-vt"><button type="button" class="btn link" data-kn-terug="1">' + esc(t1('le.kn.terug')) + '</button></p>';
+      }
+      L.forEach(function (d) {
+        var r = h.querySelector('.kn-r[data-k="' + d.k + '"]'), v = knNu(d.k), g = knGr(d), i = r.querySelector('input'); r.querySelector('output').textContent = knToon(d.k, v); if (!i) return;
+        if (knBezig !== i.id) i.value = v;
+        i.style.setProperty('--p', (100 * Math.max(0, Math.min(1, (v - g[0]) / Math.max(1, g[1] - g[0])))).toFixed(1) + '%'); i.setAttribute('aria-valuetext', knToon(d.k, v));
+      });
+      h.querySelector('.kn-vt').hidden = !anders;
+      var tp = h.querySelector('.kn-tip'); if (tp.innerHTML !== knTipS) tp.innerHTML = knTipS; tp.hidden = !knTipS;
+    });
+    var kz = $('kans-tx'), kp = kz && kz.querySelector('p'); if (kp) kp.textContent = kansZin();
+    knBig();
+  }
+  var KNK = ['inleg', 'stopLeeftijd', 'budget', 'levend', 'startkapitaal', 'pensioenPaul'];
+  function knL() { return { debts: JSON.parse(JSON.stringify(lists.debts)), big: JSON.parse(JSON.stringify(lists.big)) }; }
+  function knAnders() { return !!knWas && (KNK.some(function (k) { return k !== 'levend' && knWas[k] !== state[k]; }) || JSON.stringify(knWas.L) !== JSON.stringify(knL())); }
+  function knZet(k, v, klaar) {
+    var d = knLijst().filter(function (x) { return x.k === k; })[0] || { id: { inleg: 'inl', stopLeeftijd: 'stop', budget: 'bud' }[k] || 'cap' }, b = k === 'stopLeeftijd' ? tvStBounds(k) : [0, 1e8];
+    v = Math.max(b[0], Math.min(b[1], v)); if (v === knNu(k) && !klaar) return;
+    if (!knWas) { knWas = { auto: tv.stopAuto, L: knL() }; KNK.forEach(function (x) { knWas[x] = state[x]; }); }
+    if (v !== knNu(k)) { if (!knMaat && tv.tot > 0) { var s0 = knSchat(); knMaat = s0 > 0 ? tv.tot / s0 : 1; } var pl = knPlek(k); if (pl) { pl.o[pl.f] = v; tvChg = k.split(':')[0] === 'big' ? 'big' : 'huis'; tvWaiting = true; } else tvPut(d.id, k, v); knTipS = ''; track('extra-step-' + { inleg: 'inleg', stopLeeftijd: 'stop', budget: 'budget' }[k] || k); }
+    knTeken(); knSnel();
+    clearTimeout(knT); knT = setTimeout(function () { syncInputs(); update(); }, klaar ? 60 : 500);
+  }
+  /* tijdens het schuiven meteen een schatting met weinig simulaties; laat je los, dan volgt de echte som. De verhouding met de laatste echte som houdt de schatting op zijn plek. */
+  function knSchat() {
+    var best = 0, n = 300, M = [state.portfolio || (state.opbouw && autoIdx >= 1 && autoIdx <= 3 ? autoIdx : effIdx())];   /* alleen de mix van nu: zo blijft schuiven soepel op een trage telefoon */
+    try { M.forEach(function (i) {
+      var pf = portStat(i), q = function (b) { var p = params({ budget: b, skipMax: true, bruto: pf.mu * 100, spaarDeel: pf.w[2] * 100 }); return simQuick(runModel(p), pf, p, n).succ >= 0.9; };
+      if (best > 0 && !q(best + 20)) return;
+      var lo = best, hi = Math.max(best * 1.2, (tv.tot || 0) * 1.1, 500), g = 0; while (q(hi) && g++ < 10) { lo = hi; hi *= 1.4; }
+      while (hi - lo > 15) { var m = (lo + hi) / 2; if (q(m)) lo = m; else hi = m; } best = Math.max(best, lo);
+    }); } catch (e) { return -1; }
+    return best;
+  }
+  var knRaf = 0;
+  function knSnel() {
+    if (knRaf) return;
+    knRaf = setTimeout(function () {
+      knRaf = 0; var T = knSchat(); if (T < 0) return; T = Math.round(T * (knMaat || 1) / 10) * 10; var w = state.budget;
+      each('#tvh-pic, #tvc-pic', function (h) {
+        var n = h.querySelector('.tv-num'); if (!n || !h.offsetParent) return; if (n._tvR) cancelAnimationFrame(n._tvR); n.textContent = eur(T); n._tvV = T; h._sumV = T; h.classList.remove('calc');
+        var f = h.querySelector('.tv-fill'), c = h.querySelector('.tvo-fg'), l = h.querySelector('.tv-line'), pr = w > 0 ? Math.min(100, T / w * 100) : 0;
+        if (f) f.style.width = Math.max(2, pr).toFixed(1) + '%'; if (c) c.setAttribute('stroke-dasharray', Math.max(1.5, pr).toFixed(1) + ' 100');
+        h.querySelector('.tv-pm').textContent = w > 0 ? t1('tv.pic.of', { w: eur(w) }) : t1('tv.pic.pm');
+        h.querySelector('.tv-k').textContent = state.opbouw ? t1('tv.pic.opb', { a: tvAgeTxt(stopAge()), y: fmtAge(stopAge()) }) + (two() ? ' (' + nm1() + ')' : '') : t1('tv.pic.now');
+        if (l && w > 0) { l.textContent = t1((T >= w ? 'tv.pic.ok' : 'tv.pic.togo') + (!state.opbouw && tv.fin ? 'Nu' : ''), { w: eur(w), d: eur(Math.abs(T - w)) }); l.className = 'tv-line' + (T >= w ? ' ok' : ' gap'); }
+      });
+    }, 40);
+  }
+  /* één zin met wat je nog mist, en één tik om het in te vullen. Dit kwam in de plaats van de 1,2 miljoen. */
+  function knVraag(doel, groot, cb, zonder) {
+    var X = hvCtx(); X.nodig = { t: doel, stop: !groot, zonder: !!zonder }; if (groot) X.st.big = groot;
+    var key = JSON.stringify([X.st, X.pfUser, X.nodig]); if (knNod[key]) { cb(knNod[key]); return; }
+    calcX(X, function (r) { if (!r || !r.nodig) return; if (Object.keys(knNod).length > 30) knNod = {}; knNod[key] = r.nodig; cb(r.nodig); });
+  }
+  function knTip() {
+    var tok = ++knTok; if (!state.opbouw || !(state.budget > 0) || tv.tot === null || tvWaiting || busy() || tvIsOpen) return;
+    if (bigTelt(true).nee.length) { if (knTipS) { knTipS = ''; knTeken(); } return; }   /* dan gaat de tip over de grote uitgave (knBig); nooit twee tips tegelijk */
+    var T = tv.tot, w = state.budget, s = Math.round(stopAge()), doe = function (k, v) { return ' <button type="button" class="btn link" data-kn-doe="' + k + ':' + v + '">' + esc(t1('le.tip.doe')) + '</button>'; };
+    knVraag(w, null, function (r) {
+      if (tok !== knTok) return; var h = '';
+      if (T >= w) { if (r.stop && r.stop < s) h = esc(t1('le.tip.eerder', { a: r.stop, b: eur(w) })) + doe('stopLeeftijd', r.stop); }
+      else if (r.inl && r.inl > state.inleg && r.inl <= Math.max(3000, state.inleg * 3.5)) h = esc(t1(T >= w * 0.8 ? 'le.tip.bijna' : 'le.tip.inl', { d: eur(r.inl - state.inleg), v: eur(r.inl), b: eur(w), a: s })) + doe('inleg', r.inl);
+      else if (r.stop && r.stop > s) h = esc(t1('le.tip.stop', { a: r.stop, b: eur(w) })) + doe('stopLeeftijd', r.stop);
+      if (h !== knTipS) { knTipS = h; knTeken(); }
+    });
+  }
+  /* grote uitgaven. Past er een niet, dan blijft je uitkomst staan en zie je wat er nodig is om hem wel mee te tellen.
+     Past hij wel maar houd je minder over, dan zie je wat hij kost en hoeveel meer opzij dat weer goedmaakt. */
+  function knBig() {
+    var h = $('kn-big'); if (!h) return;
+    var wacht = tvWaiting || busy(), B = tv.fin && state.budget > 0 && tv.tot !== null ? bigTelt(true) : { ja: [], nee: [] }, L = B.nee.length ? B.nee : B.ja, sig = L.length ? JSON.stringify([B, tv.tot, tvSnap(), prefs.lang, prefs.cur, wacht]) : '';
+    if (h.getAttribute('data-s') === sig || (wacht && sig && h.innerHTML)) return;
+    h.setAttribute('data-s', sig); if (!sig) { h.innerHTML = ''; return; }
+    function tip(r, k, t) { return state.opbouw && r.inl && r.inl > state.inleg && r.inl <= Math.max(3000, state.inleg * 3.5) ? esc(t1(k, { v: eur(r.inl), t: eur(t) })) + ' <button type="button" class="btn link" data-kn-doe="inleg:' + r.inl + '">' + esc(t1('le.tip.doe')) + '</button>' : ''; }
+    h.innerHTML = ''; if (wacht) return;
+    if (B.nee.length) { if (state.opbouw) knVraag(Math.max(0, tv.tot), lists.big.filter(function (q) { return q.a > 0; }), function (r) { if (h.getAttribute('data-s') === sig) h.innerHTML = tip(r, 'le.big.tip', tv.tot); }); return; }
+    var toon = function (z, r) { if (h.getAttribute('data-s') !== sig || !(z - tv.tot >= 50)) return; h.innerHTML = esc(t1('le.big.kost', { v: eur(z) })) + ' ' + tip(r, 'le.big.houd', z); };
+    if (state.opbouw) knVraag(0, B.ja, function (r) { toon(r.zonder, r); }, true);
+    else { var X = hvCtx(); X.st.big = []; calcX(X, function (r) { if (r && isFinite(r.max90)) toon(Math.floor(r.max90 / 10) * 10, {}); }); }
+  }
+  document.addEventListener('input', function (ev) { var e = ev.target, r = e.type === 'range' && e.closest ? e.closest('.kn-r') : null; if (!r) return; knBezig = e.id; knZet(r.getAttribute('data-k'), +e.value, false); });
+  document.addEventListener('change', function (ev) { var e = ev.target, r = e.type === 'range' && e.closest ? e.closest('.kn-r') : null; if (!r) return; knBezig = ''; knZet(r.getAttribute('data-k'), +e.value, true); });
+  document.addEventListener('click', function (ev) {
+    var T0 = ev.target, b; if (!T0.closest) return;
+    if ((b = T0.closest('[data-kn-st]'))) { var r = b.closest('.kn-r'), k = r.getAttribute('data-k'), d = knLijst().filter(function (x) { return x.k === k; })[0], s = +b.getAttribute('data-kn-st'), v = knNu(k); knOpen = k; knZet(k, k === 'stopLeeftijd' ? v + s : Math.max(0, (s > 0 ? Math.floor(v / d.st) + 1 : Math.ceil(v / d.st) - 1) * d.st), false); return; }
+    if ((b = T0.closest('[data-kn-doe]'))) { var a = b.getAttribute('data-kn-doe').split(':'); track('extra-tip-' + a[0]); knZet(a[0], +a[1], true); return; }
+    if ((b = T0.closest('[data-kn-open]'))) { knOpen = b.closest('.kn-r').getAttribute('data-k'); knTeken(); var nb = document.querySelector('.kn-r.open [data-kn-open]'); if (nb) nb.focus({ preventScroll: true }); return; }
+    if (T0.closest('[data-kn-terug]') && knWas) { KNK.forEach(function (x) { state[x] = knWas[x]; }); lists.debts = knWas.L.debts; lists.big = knWas.L.big; renderLists(); tv.stopAuto = knWas.auto; knWas = null; knTipS = ''; tvChg = 'inl'; tvWaiting = true; track('extra-kn-terug'); knTeken(); knSnel(); syncInputs(); update(); }
+  });
+  ['stop', 'inleg', 'budget', 'startkapitaal', 'pensioenPaul'].forEach(function (k) { if (!TRK['extra-step-' + k]) TRK['extra-step-' + k] = ['extra', 'Spelen met je cijfers: ' + k]; });
+  Object.assign(TRK, { 'extra-lad-kies': ['extra', 'Ander maandbudget: bedrag aangetikt'], 'extra-doel-periode': ['pro', 'Een ander doel per periode toegevoegd'], 'extra-som-inleg': ['extra', 'Per maand opzij laten uitrekenen'], 'extra-som-startkapitaal': ['extra', 'Spaargeld voor later laten uitrekenen'],
+    'extra-tip-inleg': ['extra', 'Tip overgenomen: meer opzij'], 'extra-tip-stopLeeftijd': ['extra', 'Tip overgenomen: andere stopleeftijd'], 'extra-kn-terug': ['extra', 'Spelen met je cijfers: teruggezet'] });
+
   /* ---- opnieuw beginnen: alles wat de app op dit toestel bewaart weggooien ----
      Alle opslag van de app begint met 'buttons-' (plan, tweede plan, voorkeuren, schermen, kladblok, je telling).
      Daarna schrijft deze pagina niets meer terug: de app bewaart ook tijdens het sluiten van een scherm, en dat zou het gewiste plan terugzetten. */
@@ -5765,7 +6098,8 @@ var TRK = {
     [localStorage, sessionStorage].forEach(function (st) { try { Object.keys(st).forEach(function (k) { if (k.indexOf('buttons-') === 0) st.removeItem(k); }); } catch (e) {} });
     try { var si = Storage.prototype.setItem; Storage.prototype.setItem = function (k) { if (String(k).indexOf('buttons-') === 0) return; return si.apply(this, arguments); }; } catch (e) {}
     track('extra-wipe');
-    setTimeout(function () { location.replace(location.pathname); }, 250);
+    try { sessionStorage.removeItem('kt-welkom'); sessionStorage.removeItem('kt-keuze'); sessionStorage.setItem('kt-opening', '1'); } catch (e) {}   /* opnieuw beginnen begint weer bij Mint (Paul, 1 jan 2027) */
+    setTimeout(function () { location.replace('../index.html'); }, 250);
   }
   $('wipe-no').addEventListener('click', closeWipe);
   $('wipe-save').addEventListener('click', function () { closeWipe(); openShare(); });
@@ -5793,7 +6127,7 @@ var TRK = {
   TRK['core-job-done'] = ['basis', 'Versie 26: opzoekwerk afgerond'];
   tvChs().forEach(function (c) { TRK['extra-ch-' + c.id] = ['extra', 'Versie 26: hoofdstuk ' + c.id + ' geopend']; });
   var finishUpdateTv = finishUpdate;
-  finishUpdate = function () { finishUpdateTv(); tvCalc(); tvHome(); tvEmpty(); tvIntroText(); tvFocusKeep(); };
+  finishUpdate = function () { finishUpdateTv(); doelRender(false); tvCalc(); tvHome(); tvEmpty(); tvIntroText(); tvFocusKeep(); };
   tvIntroText();
   $('reset').addEventListener('click', function () { setTimeout(function () { tv = tvFresh(); tvSave(); tvTouched = {}; tvToHome(true); tvHome(); openIntro(1); }, 0); });
   document.addEventListener('change', function (ev) { var ch = tvFocusCh, e = ev.target; if (ch && e && e.closest && e.closest('main.wrap') && tvIsRef(ch.id)) tvRefMark(ch.id); }, true);   /* iets aangepast in een verfijnscherm: die knoop telt mee */
@@ -5892,11 +6226,11 @@ var TRK = {
     var any = 0, who = function (k) { return two2 ? (k ? nm2() : nm1()) + ' · ' : ''; };
     [[state.spP, state.aowPaul, state.aowAanP !== 0, 0], [state.spD, state.aowDiana, state.aowAanD !== 0, 1]].forEach(function (r) {
       if ((r[3] && !two2) || !r[2] || !(r[0] > 0)) return; any++;
-      h += spRow(who(r[3]) + cap1(spName()), t1('sp.from', { v: pm(r[0]), a: Math.round(r[1]) }), spCh('sp2') || spStep('sp'));
+      h += spRow(who(r[3]) + cap1(spName()), t1('le.vanaf', { v: pm(r[0]), a: tvAgeTxt(r[1]) }), spCh('sp2') || spStep('sp'));
     });
     [[state.pensioenPaul, state.pensioenLeeftijd, state.pensAanP !== 0, 0], [state.pensioenDiana, state.pensioenLeeftijdDiana !== undefined ? state.pensioenLeeftijdDiana : state.pensioenLeeftijd, state.pensAanD !== 0, 1]].forEach(function (r) {
       if ((r[3] && !two2) || !r[2] || !(r[0] > 0)) return; any++;
-      h += spRow(who(r[3]) + cap1(penName()), t1('sp.from', { v: pm(r[0]), a: Math.round(r[1]) }), spStep('pen'));
+      h += spRow(who(r[3]) + cap1(penName()), t1('le.vanaf', { v: pm(r[0]), a: tvAgeTxt(r[1]) }), spStep('pen'));
     });
     [[state.werkP, state.werkTotP, 0], [state.werkD, state.werkTotD, 1]].forEach(function (r) {
       if ((r[2] && !two2) || !(r[0] > 0)) return; any++;
@@ -5904,7 +6238,7 @@ var TRK = {
     });
     if (lists.pots && lists.pots.length) { any++; h += spRow(t1('sp.r.pot'), String(lists.pots.length), spCh('pot')); }
     if (!any) h += '<p class="sp-none">' + esc(t1('sp.none')) + '</p>';
-    h += '</div>';
+    h += '</div>' + spLast(pm);
     /* 3. hoe je geld groeit */
     var cEff = state.kosten / 100 * (1 - ps.w[2]), inf = state.inflatie / 100;
     var mixParts = [0, 1, 2].filter(function (k) { return ps.w[k] > 0; }).map(function (k) { return t1(ASSET[k].k) + ' ' + pct(ps.w[k], 0); }).join(' · ');
@@ -5925,15 +6259,33 @@ var TRK = {
       '<li class="sum"><span>' + esc(t1('sp.e.end', { a: Math.round(state.leeftijdPaul) + 1 })) + '</span><b>' + esc(eur(eEnd)) + '</b></li></ol>';
     /* testversie 12 (Paul, 25 dec): de tabel jaar voor jaar staat niet meer in het rekenspoor. Samen met de rest was dat in schermafbeeldingen
        een gratis eindrapport. Het eerste jaar blijft uitgeschreven staan, zodat het bedrag te volgen is; het hele verloop staat in het eindrapport (Pro). */
-    h += '<button type="button" class="sp-rap" data-sprap="1"><span><b>' + esc(t1('sp.rap.h')) + '<i class="rp-tag">Pro</i></b><small>' + esc(t1('sp.rap.s')) + '</small></span><span aria-hidden="true">›</span></button>';
+    h += '<button type="button" class="sp-rap" data-sprap="1"><span><b>' + esc(t1('sp.rap.h')) + (cpHeeft('print') ? '' : '<i class="rp-tag">' + esc(t1('pro.tag')) + '</i>') + '</b><small>' + esc(t1('sp.rap.s')) + '</small></span><span aria-hidden="true">›</span></button>';
     /* 5. waarom dit bedrag en niet meer */
     h += spH3(5, t1('sp.s5', { v: eur(T) })) + '<p class="sp-p">' + esc(t1(ob ? 'sp.whyO' : 'sp.why', { n: grp(SIMN), v: eur(T), e: state.eindleeftijd, s: Math.round(stopAge()) })) + '</p>';
     if (m.maxBudget > T + 10) h += '<p class="sp-p">' + esc(t1('sp.why2', { v: eur(Math.floor(m.maxBudget / 10) * 10) })) + '</p>';
     h += '<p class="sp-src">' + esc(t1('sp.src', { eq: pct(ASSET[0].mu / 100, 1), eqs: pct(ASSET[0].sd / 100, 0), bo: pct(ASSET[1].mu / 100, 1), bos: pct(ASSET[1].sd / 100, 1), ca: pct(ASSET[2].mu / 100, 1) })) + '</p>';
     return h;
   }
+  /* wat er naast je doel nog uit je pot gaat: hypotheek, leningen en grote uitgaven. Een tester zocht zijn hypotheek hier en vond hem niet. */
+  function spLast(pm) {
+    var R = '', stop = state.opbouw ? stopAge() : state.leeftijdPaul, B = bigTelt(true), dD = debtsList().filter(function (q) { return debtCalc(q).ok; });
+    dD.forEach(function (q, i) {
+      var c = debtCalc(q), tot = state.leeftijdPaul + c.n / 12, nm = q.n || t1('le.huis');
+      if (c.pm > 0) R += spRow(nm, t1(tot <= stop + 1e-9 ? 'le.klaar' : 'le.tot', { v: pm(c.pm), a: tvAgeTxt(Math.round(tot)) }), spCh('huis'));
+      if (c.v > 0) R += spRow(nm, t1('le.opje', { v: eur(c.v), a: Math.round(tot) }), spCh('huis'));
+    });
+    ['stud', 'oth'].forEach(function (d) { (lists[d] || []).forEach(function (q, k) {
+      if (!(k < (two() ? 2 : 1) && q && q.r > 0)) return;
+      var tm = ktTermijn(d, q), tot = state.leeftijdPaul + tm.n / 12;
+      R += spRow(t1(d === 'stud' ? 'sl.h' : 'le.lening'), t1(tot <= stop + 1e-9 ? 'le.klaar' : 'le.tot', { v: pm(tm.m), a: tvAgeTxt(Math.round(tot)) }), d === 'oth' ? spStep('schuld') || spCh('debt') : spCh('debt'));
+    }); });
+    B.ja.forEach(function (q) { R += spRow(t1('big.h'), t1('le.opje', { v: eur(q.a), a: Math.round(q.f) }), spCh('big')); });
+    B.nee.forEach(function (q) { R += spRow(t1('big.h'), t1('le.telniet', { v: eur(q.a), a: Math.round(q.f) }), spCh('big')); });
+    doelOn().forEach(function (q) { R += spRow(t1('le.dpH'), t1('le.vanaf', { v: pm(q.m), a: tvAgeTxt(q.a) }), spCh('per')); });
+    return R ? '<h4 class="sp-h4">' + esc(t1('le.eraf')) + '</h4><div class="sp-rows">' + R + '</div>' : '';
+  }
   function spOpen() {
-    if (!(tv.tot > 0)) return;
+    if (tv.tot === null) return;
     $('sp-k').textContent = t1('sp.k'); $('sp-h').textContent = t1('sp.h'); $('sp-x').setAttribute('aria-label', t1('b.close'));
     try { $('sp-body').innerHTML = spHtml(); } catch (e) { $('sp-body').innerHTML = '<p class="sp-p">' + esc(t1('sp.err')) + '</p>'; }
     spBack = document.activeElement; spM.hidden = false; $('sp-body').scrollTop = 0; track('extra-spoor-open');
