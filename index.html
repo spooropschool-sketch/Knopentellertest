@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Knopenteller">
 <meta name="theme-color" content="#0A0E1A">
-<title>Knopenteller · Mint testversie 7</title>
+<title>Knopenteller · Mint testversie 8</title>
 <meta property="og:title" content="Knopenteller testversie">
 <meta property="og:description" content="Ik reken met je mee aan later. Heb je dan genoeg om te leven zoals jij wilt?">
 <meta property="og:image" content="https://test.knopentellen.nl/og.jpg">
@@ -1361,7 +1361,7 @@ button.path { display: block; width: 100%; text-align: left; }
     var B = new URL('bovenkant/index.html', location.href), haal = function (u) { return fetch(u, { priority: 'low' }); };
     haal(B.href).then(function (r) { return r.ok ? r.text() : ''; }).then(function (x) {
       var L = [], re = /<(?:script|link)[^>]*?(?:src|href)="([^"'+]+\.(?:js|css)(?:\?[^"'+]*)?)"/g, m; while ((m = re.exec(x))) L.push(m[1]);
-      if (/var KT_TAAL|window\.KT_TAAL/.test(x)) { L.push('i18n/en.js?v=91bbf1d4'); if (TAAL !== 'en') L.push('i18n/' + TAAL + '.js?v=91bbf1d4'); }
+      if (/var KT_TAAL|window\.KT_TAAL/.test(x)) { L.push('i18n/en.js?v=7d9b5ec3'); if (TAAL !== 'en') L.push('i18n/' + TAAL + '.js?v=7d9b5ec3'); }
       L.map(function (u) { return new URL(u, B); }).filter(function (u) { return u.origin === location.origin; }).forEach(function (u) { haal(u.href).catch(function () {}); });
     }).catch(function () {});
   }

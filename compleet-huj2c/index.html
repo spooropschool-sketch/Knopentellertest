@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Knopenteller">
 <meta name="theme-color" content="#0A0E1A">
-<title>Knopenteller compleet · Mint testversie 7</title>
+<title>Knopenteller compleet · Mint testversie 8</title>
 <meta name="claude:search" content="Testversie van Knopenteller, een Nederlandse geld-app met mascotte Mint. Jongeren van 18 tot 34 bouwen het leven dat ze willen, zien per maand wat dat kost en krijgen een route. Wie 35 of ouder is, gaat door naar de volledige rekenhulp voor later.">
 <style>
 /* Knopenteller · onderkant (jongeren) · testversie 13 · conceptversie, alleen Nederland.
@@ -1332,7 +1332,7 @@ button.path { display: block; width: 100%; text-align: left; }
     var B = new URL('bovenkant/index.html', location.href), haal = function (u) { return fetch(u, { priority: 'low' }); };
     haal(B.href).then(function (r) { return r.ok ? r.text() : ''; }).then(function (x) {
       var L = [], re = /<(?:script|link)[^>]*?(?:src|href)="([^"'+]+\.(?:js|css)(?:\?[^"'+]*)?)"/g, m; while ((m = re.exec(x))) L.push(m[1]);
-      if (/var KT_TAAL|window\.KT_TAAL/.test(x)) { L.push('i18n/en.js?v=91bbf1d4'); if (TAAL !== 'en') L.push('i18n/' + TAAL + '.js?v=91bbf1d4'); }
+      if (/var KT_TAAL|window\.KT_TAAL/.test(x)) { L.push('i18n/en.js?v=7d9b5ec3'); if (TAAL !== 'en') L.push('i18n/' + TAAL + '.js?v=7d9b5ec3'); }
       L.map(function (u) { return new URL(u, B); }).filter(function (u) { return u.origin === location.origin; }).forEach(function (u) { haal(u.href).catch(function () {}); });
     }).catch(function () {});
   }
