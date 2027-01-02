@@ -313,14 +313,15 @@ function hvRun(X) {
        Zo verandert je uitkomst niet meer als je alleen je doel verandert. De kans op je doel staat er als tweetal bij: met deze mix en met de mix die de meeste kans geeft. */
     if (X.st.opbouw) { near = res; near.forEach(function (x) { x.b90 = bud90(x.i); }); }
     var pk = near.reduce(function (a, c) { return (a.b90 !== undefined ? c.b90 > a.b90 : c.med > a.med) ? c : a; });
-    return { idx: pk.i, succ: pk.succ, top: b.succ };
+    var uit90 = null; if (X.st.opbouw) { uit90 = {}; near.forEach(function (x) { uit90[x.i] = x.b90; }); }
+    return { idx: pk.i, succ: pk.succ, top: b.succ, b90: uit90 };
   }
   /* testversie 12: de voorproef bij een keuze wil alleen weten welke mix de app zou kiezen (X.pickOnly); dat slaat het overige rekenwerk over.
      Zonder pickOnly verandert er niets. */
   if (X.pickOnly) {
     if (X.st.budget > 0 && !(X.cap > 0)) adv = advice(0);
     if (!X.pfUser) { autoInfo = pick(); autoIdx = autoInfo.idx; }
-    return { autoIdx: autoIdx };
+    return { autoIdx: autoIdx, b90: autoInfo ? autoInfo.b90 : null };
   }
   /* Wat heb je nodig om je doel te halen (1 januari 2027)? t = het maandbedrag dat in 9 van de 10 gevallen moet lukken, met de beste mix of met je eigen keuze.
      inl = zoveel per maand opzij (op tientallen), stop = de vroegste leeftijd in hele jaren. null = lukt niet binnen het bereik. */
@@ -378,7 +379,9 @@ function hvRun(X) {
   if (!X.pfUser) { autoInfo = pick(); autoIdx = autoInfo.idx; }
   var m = runModel(prm());
   var succ = simQuick(m, X.ports[eff()], prm()).succ;
-  return { adv: adv, altC90: altC90, autoInfo: autoInfo, autoIdx: autoIdx, curSucc: succ, topSucc: autoInfo && X.st.opbouw ? Math.max(succ, autoInfo.top) : succ, max90: X.st.budget > 0 ? maxBud(m) : 0 };
+  /* het bedrag per maand gaat mee naar de pagina, zodat die het niet nog eens hoeft te zoeken (2 januari 2027) */
+  var b90 = autoInfo ? autoInfo.b90 : null; if (X.pfUser && X.st.opbouw) { b90 = {}; b90[X.pfUser] = bud90(X.pfUser); }
+  return { adv: adv, altC90: altC90, autoInfo: autoInfo, autoIdx: autoIdx, b90: b90, curSucc: succ, topSucc: autoInfo && X.st.opbouw ? Math.max(succ, autoInfo.top) : succ, max90: X.st.budget > 0 ? maxBud(m) : 0 };
 }
 
 if (typeof module !== 'undefined') module.exports = runModel;

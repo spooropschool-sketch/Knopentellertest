@@ -13,7 +13,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Knopenteller">
 <meta name="theme-color" content="#0A0E1A">
-<title>Knopenteller · Mint testversie 4</title>
+<title>Knopenteller · Mint testversie 5</title>
+<meta property="og:title" content="Knopenteller testversie">
+<meta property="og:description" content="Ik reken met je mee aan later. Heb je dan genoeg om te leven zoals jij wilt?">
+<meta property="og:image" content="https://test.knopentellen.nl/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="claude:search" content="Testversie van Knopenteller, een Nederlandse geld-app met mascotte Mint. Jongeren van 18 tot 34 bouwen het leven dat ze willen, zien per maand wat dat kost en krijgen een route. Wie 35 of ouder is, gaat door naar de volledige rekenhulp voor later.">
 <style>
 /* Knopenteller · onderkant (jongeren) · testversie 13 · conceptversie, alleen Nederland.
@@ -465,7 +470,7 @@ svg.ico { display: block; flex: none; width: 1.3em; height: 1.3em; }
 .cover .ent .opt::after { content: ""; flex: none; margin-left: auto; width: 9px; height: 9px; border-right: 2.4px solid var(--mint); border-top: 2.4px solid var(--mint); transform: rotate(45deg); }
 /* de opening: een leeg scherm, de knoop draait om en is Mint, daarna staat er in één zin wat de app doet (Paul, 1 jan 2027) */
 .scr.op { display: flex; flex-direction: column; height: 100%; min-height: 100%; overflow: visible; position: relative; box-sizing: border-box; } .op-st { flex: 1; min-height: 120px; position: relative; container-type: size; } .op-mint { position: absolute; left: 50%; bottom: 0; height: min(100%, 430px, calc(106vw - 30px)); aspect-ratio: 360 / 640; transform: translateX(-36.8%); transition: transform .9s cubic-bezier(.4,0,.2,1); } .op.wijst .op-mint { transform: translateX(-61%); }
-.op-film { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; opacity: 0; transform: translateY(14px); transition: opacity .4s ease, transform .6s cubic-bezier(.2,.9,.3,1); } .op.er .op-film { opacity: 1; transform: none; }
+.op-film { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; opacity: 0; transform: translateY(14px); transition: opacity .4s ease, transform .6s cubic-bezier(.2,.9,.3,1); } .op.er .op-film { opacity: 1; transform: none; } .op-film canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .op-film canvas + canvas, .op-film.loopt canvas, .op-kn canvas { visibility: hidden; } .op-film.loopt canvas + canvas, .op-kn.loopt canvas { visibility: visible; } .op-vid { position: absolute; left: 0; bottom: 0; width: 2px; height: 2px; opacity: 0.01; pointer-events: none; z-index: 0; }
 .op-kn { position: absolute; left: 11.95%; top: 9.9%; width: 49.8%; aspect-ratio: 1; transition: transform .72s cubic-bezier(.5,-.1,.25,1.06), opacity .3s ease; z-index: 2; opacity: 0; } .op.logo .op-kn { opacity: 1; } .op-kn > * { position: absolute; inset: 0; width: 100%; height: 100%; } .op-kn.loopt img { visibility: hidden; } .op.logo:not(.om) .op-kn img { animation: opkn .7s cubic-bezier(.2,1.3,.4,1) both; } @keyframes opkn { from { transform: scale(.4) rotate(-50deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @container (max-height: 240px) { .op-ant { display: none; } .op.wijst .op-mint { transform: translateX(-46%); } }   /* te klein voor een leesbare cirkel: dan alleen Mint en de zin */
 /* de vinger wijst de cirkel aan: Mint staat ervoor (z-index) en de top raakt de rand. Alles in procenten van Mint, dus het klopt op elk scherm */
@@ -1086,7 +1091,7 @@ button.path { display: block; width: 100%; text-align: left; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ S: S, cur: groot ? curVoor || 'cover' : cur === 'welkom' || cur === 'hoe' ? 'cover' : cur, hist: groot ? [] : hist })); } catch (e) {} }
   (function () { try { var d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.S && d.cur) { if (!d.S.rf) try { if (!localStorage.getItem('kt13-oud')) localStorage.setItem('kt13-oud', JSON.stringify(d)); } catch (e) {} meenemen(d.S, d.cur); for (var k in S) if (d.S[k] !== undefined) S[k] = d.S[k]; cur = d.cur; hist = d.hist || []; if (S.done && !S.ageAt) S.ageAt = Date.now(); if (cur === 'end' || cur === 'home') { cur = 'path'; if (S.done) hist = []; } if (cur === 'bedrag') cur = 'path'; hist.forEach(function (x) { if (['end', 'home', 'bedrag'].indexOf(x.id) >= 0) x.id = 'path'; }); } } catch (e) {} })();
   /* wie hier voor het eerst komt ziet eerst Mint, die vertelt wat de app doet (Paul, 1 jan 2027). Wie in dit bezoek al op Reken het uit drukte, begint bij de keuze. Wie opnieuw begint, ziet de opening weer helemaal (Paul, 1 jan 2027): hier via reset(), vanuit 35-plus via kt-opening. Met #begin achter het adres zie je hem altijd */
-  try { if (location.hash === '#begin') { cur = 'welkom'; hist = []; } else if (cur === 'cover' && !groot && !sessionStorage.getItem('kt-welkom') && !sessionStorage.getItem('kt-keuze') && !heeftPlan()) { cur = 'welkom'; hist = []; } if (sessionStorage.getItem('kt-opening')) { sessionStorage.removeItem('kt-opening'); cur = 'welkom'; hist = []; } } catch (e) {}
+  try { if (location.hash === '#begin' || location.hash === '#meet') { cur = 'welkom'; hist = []; } else if (cur === 'cover' && !groot && !sessionStorage.getItem('kt-welkom') && !sessionStorage.getItem('kt-keuze') && !heeftPlan()) { cur = 'welkom'; hist = []; } if (sessionStorage.getItem('kt-opening')) { sessionStorage.removeItem('kt-opening'); cur = 'welkom'; hist = []; } } catch (e) {}
   if (groot) { curVoor = cur; cur = S.home ? 'bon' : 'guess'; hist = []; }
   function reset() { groot = null; knoopWas = null; opGezien = false; try { sessionStorage.removeItem('kt-groot'); sessionStorage.removeItem('kt-welkom'); sessionStorage.removeItem('kt-keuze'); } catch (e) {} var d = JSON.parse(DEF); for (var k in d) S[k] = d[k]; cur = 'welkom'; hist = []; homeAdj = null; rootNav(); try { localStorage.removeItem(KEY); localStorage.removeItem('kt13-oud'); } catch (e) {} if (DEFTIG && TXG[TAAL]) { try { sessionStorage.setItem('kt-opening', '1'); } catch (e) {} location.reload(); return; } render(true); }
 
@@ -1217,29 +1222,62 @@ button.path { display: block; width: 100%; text-align: left; }
      2. Hoe werkt het? (R.hoe): drie stappen, voor wie dat eerst wil weten.
      3. Uitleg bij de vragen zelf, op het moment dat je hem nodig hebt.
      Zet hier dus niets bij. Moet er iets bij, dan hoort het in laag 2 of 3.
-     Mint is een film van losse beelden: 76 beelden opkomst en 30 beelden rustlus. De app mengt tussen twee beelden in. Zijn ze er niet op tijd, dan gaat Mint van pose naar pose (acht beelden). */
-  var M3 = { ni: 76, nl: 30, fi: 15, fl: 7.5, sta: 14, buig: 45, wijs: 75, pose: [0, 22, 28, 41, 46, 50, 55, 74] };
-  var m3P = [], m3I = [], m3L = [], m3ok = { i: 0, l: 0 }, opGezien = false, calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  function m3load(kind) {
-    var arr = kind === 'i' ? m3I : m3L, n = kind === 'i' ? M3.ni : M3.nl; if (arr.length) return;
-    for (var k = 0; k < n; k++) { var im = new Image(); im.onload = function () { m3ok[kind]++; }; im.src = 'mint3d/f/' + kind + ('00' + k).slice(-3) + '.webp'; arr.push(im); }
+     Mint is een filmpje (mint3d/film.mp4, daarna rust.mp4 rond en rond). Bovenin elk filmpje staat de kleur, onderin wat doorzichtig is; fkTeken legt die op elkaar.
+     Kan een telefoon het filmpje niet afspelen, zoals een iPhone in de spaarstand, dan gaat Mint van pose naar pose (acht beelden). Maken: beelden-3d/film/maak.py */
+  var M3 = { fi: 15, sta: 14, buig: 45, wijs: 75, pose: [0, 22, 28, 41, 46, 50, 55, 74] };
+  var m3P = [], FV = {}, m3uit = false, opGezien = false, calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function m3pose(j) { var b = m3P[j]; if (!b) { b = m3P[j] = new Image(); b.src = 'mint3d/p' + j + '.webp'; } return b; }
+  function filmUit() { if (m3uit) return; m3uit = true; for (var k in FV) try { FV[k].v.pause(); } catch (e) {} if (!calm) for (var j = 0; j < 8; j++) m3pose(j); }
+  /* een filmpje eerst helemaal ophalen: dan hapert het niet en kun je er vrij in springen */
+  function filmpje(naam, rond) {
+    if (FV[naam]) return; var o = FV[naam] = { v: document.createElement('video'), ok: false }, v = o.v;
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.disablePictureInPicture = true; v.preload = 'auto'; v.loop = !!rond; v.className = 'op-vid';
+    if (!v.canPlayType('video/mp4; codecs="avc1.640020"') || !(o.k = fkBegin(naam === 'draai' ? naam : 'film'))) return filmUit();
+    v.addEventListener('loadeddata', function () { o.ok = true; }); v.addEventListener('error', filmUit);
+    fetch('mint3d/' + naam + '.mp4').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { v.src = URL.createObjectURL(b.type === 'video/mp4' ? b : new Blob([b], { type: 'video/mp4' })); v.load(); }).catch(filmUit);
   }
-  /* de knoop is een echt voorwerp: 32 beelden van een halve draai, met aan de achterkant het hoofd van Mint. Het laatste beeld past precies op het eerste beeld van de film */
-  var DR = [], drOk = 0, DRN = 32;
-  function draaiload() { if (DR.length) return; for (var k = 0; k < DRN; k++) { var im = new Image(); im.onload = function () { drOk++; }; im.src = 'merk/draai/' + ('0' + k).slice(-2) + '.webp'; DR.push(im); } }
+  function speel(o) { if (o.v.paused && !o.w) { o.w = 1; var p = o.v.play(); if (p && p.then) p.then(function () { o.w = 0; }, function (e) { o.w = 0; if (e && e.name === 'NotAllowedError') filmUit(); }); else o.w = 0; } }
+  function stil(o) { if (o && !o.v.paused && !o.w) o.v.pause(); }
+  /* kleur en doorzichtigheid op elkaar leggen doet de grafische chip, dat kost de telefoon bijna niets */
+  var FK = {};   /* één doek voor Mint en één voor de knoop, ze blijven bestaan en verhuizen mee als het startscherm terugkomt */
+  function fkBegin(naam) {
+    if (FK[naam]) return FK[naam]; var K = { c: document.createElement('canvas') }, gl = null; try { gl = K.c.getContext('webgl', { premultipliedAlpha: true, antialias: false, depth: false }); } catch (e) {} if (!gl) return null;
+    function sh(t, x) { var h = gl.createShader(t); gl.shaderSource(h, x); gl.compileShader(h); return h; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision highp float;varying vec2 u;uniform sampler2D t;void main(){float y=clamp(u.y,.002,.998)*.5;float a=clamp((texture2D(t,vec2(u.x,y+.5)).g-.02)/.96,0.,1.);gl_FragColor=vec4(texture2D(t,vec2(u.x,y)).rgb*a,a);}'));
+    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); var lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (x) { gl.texParameteri(gl.TEXTURE_2D, x[0], x[1]); });
+    K.c.addEventListener('webglcontextlost', filmUit); K.gl = gl; return FK[naam] = K;
+  }
+  function fkTeken(o) {
+    var v = o.v, K = o.k, gl = K.gl, w = v.videoWidth, h = v.videoHeight / 2; if (v.readyState < 2 || v.seeking || !w) return false;
+    var n = v.src + Math.floor(v.currentTime * 30 + 0.01); if (K.n === n) { if (!v.paused || K.h > 8) return true; K.h++; } else { K.n = n; K.h = 0; }   /* alleen tekenen als er een nieuw beeld is */
+    if (K.c.width !== w || K.c.height !== h) { K.c.width = w; K.c.height = h; } gl.viewport(0, 0, w, h);
+    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v); } catch (e) { filmUit(); return false; }
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); return true;
+  }
   function opening(el, direct) {
-    var q = function (x) { return el.querySelector(x); }, cv = q('.op-film'), ctx = cv.getContext('2d'), kn = q('.op-kn'), dr = q('.op-kn canvas'), dx = dr.getContext('2d'), eind = M3.wijs, tm = [], beeld = 0, doel = M3.sta, vorig = 0, stap = 0, root = document.documentElement, ant = q('.op-ant b'), boog = q('.op-ant .f');
-    if (!m3P.length) for (var i = 0; i < 8; i++) { var pi = new Image(); pi.src = 'mint3d/p' + i + '.webp'; m3P.push(pi); }
-    draaiload(); m3load('i'); setTimeout(function () { m3load('l'); }, 1500);
+    var q = function (x) { return el.querySelector(x); }, vak = q('.op-film'), cv = q('.op-film canvas'), ctx = cv.getContext('2d'), kn = q('.op-kn'), eind = M3.wijs, tm = [], beeld = 0, doel = M3.sta, sprong = 0, soort = '', traag = 0, vorig = 0, stap = 0, root = document.documentElement, ant = q('.op-ant b'), boog = q('.op-ant .f');
+    if (calm) m3uit = true; else { filmpje('film'); if (!direct) filmpje('draai'); setTimeout(function () { filmpje('rust', true); }, direct ? 0 : 1500); }
+    for (var fk in FV) { vak.parentNode.appendChild(FV[fk].v); if (FV[fk].k) { FV[fk].k.n = null; (fk === 'draai' ? kn : vak).appendChild(FV[fk].k.c); } }   /* een iPhone speelt alleen af wat op de pagina staat */
     function na(ms, f) { tm.push(setTimeout(f, ms)); }
     function er(im) { return im && im.complete && im.naturalWidth > 0; }
-    function teken(a, b, f) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 1 - f; ctx.drawImage(a, 0, 0, cv.width, cv.height); if (f > 0.004) { ctx.globalAlpha = f; ctx.drawImage(b, 0, 0, cv.width, cv.height); } ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
+    /* het filmpje of de losse pose: er is er altijd maar één te zien */
+    function toon(x) { if (soort === x) return; soort = x; vak.classList.toggle('loopt', x !== 'pose'); }
     function film(nu) {
-      if (!cv.isConnected) return; var dt = Math.min(0.1, (nu - (vorig || nu)) / 1000), k, f; vorig = nu; beeld = doel < beeld ? Math.max(doel, beeld - dt * M3.fi) : Math.min(doel, beeld + dt * M3.fi);
-      if (doel === M3.wijs && beeld >= M3.wijs && m3ok.l >= M3.nl && !calm) { f = (nu / 1000 * M3.fl) % M3.nl; k = Math.floor(f); teken(m3L[k], m3L[(k + 1) % M3.nl], f - k); }
-      else {
-        k = Math.floor(beeld); f = beeld - k; var b = m3I[Math.min(M3.ni - 1, k + 1)];
-        if (er(m3I[k]) && er(b)) teken(m3I[k], b, f); else { for (var j = 7; j > 0 && M3.pose[j] > k; j--) {} if (er(m3P[j])) teken(m3P[j], m3P[j], 0); }
+      if (!cv.isConnected) { stil(FV.film); stil(FV.rust); return; } var dt = Math.min(0.1, (nu - (vorig || nu)) / 1000), F = FV.film, L = FV.rust; vorig = nu;
+      if (!m3uit && F && F.ok) {
+        if (L && !L.v.isConnected) vak.parentNode.appendChild(L.v);
+        if (doel === M3.wijs && beeld >= M3.wijs && L && L.ok) { stil(F); traag = dt > 0.08 ? traag + 1 : Math.max(0, traag - 1); if (traag > 15) { stil(L); return; } speel(L); if (fkTeken(L)) toon('rust'); }   /* kan de telefoon het niet bijhouden, dan blijft Mint gewoon staan */
+        else {
+          if (L) stil(L); if (sprong !== null) { F.v.currentTime = sprong / M3.fi; sprong = null; }
+          else if (!F.v.seeking) { beeld = Math.min(doel, F.v.currentTime * M3.fi + 0.3); if (beeld < doel) speel(F); else stil(F); }
+          if (fkTeken(F)) toon('film');
+        }
+      } else {
+        if (sprong !== null) { beeld = sprong; if (m3uit) sprong = null; } else if (m3uit) beeld = Math.min(doel, beeld + dt * M3.fi);
+        if (m3uit || stap === 9) { for (var j = 7; j > 0 && M3.pose[j] > beeld; j--) {} var b = m3pose(j); if (er(b) && cv._b !== b) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(b, 0, 0, cv.width, cv.height); cv._b = b; toon('pose'); } }
       }
       requestAnimationFrame(film);
     }
@@ -1258,25 +1296,25 @@ button.path { display: block; width: 100%; text-align: left; }
     }
     function klaar(meteen) {
       if (stap === 9) return; stap = 9; tm.forEach(clearTimeout); tm = []; doel = eind; el.classList.add('er', 'wijst'); el.classList.remove('logo'); kn.style.opacity = 0; opGezien = true;
-      if (meteen) { beeld = eind; el.classList.add('af'); [].forEach.call(el.querySelectorAll('[data-zin]'), function (e) { e.innerHTML = e._z; e.classList.add('er'); }); antwoord(true); }
-      foot.classList.add('klaar'); root.classList.remove('opening'); $('go').removeAttribute('tabindex');
+      if (meteen) { sprong = eind; el.classList.add('af'); [].forEach.call(el.querySelectorAll('[data-zin]'), function (e) { e.innerHTML = e._z; e.classList.add('er'); }); antwoord(true); }
+      foot.classList.add('klaar'); root.classList.remove('opening'); $('go').removeAttribute('tabindex'); straksKlaarzetten();
     }
     function begin() {
       root.classList.add('opening'); foot.classList.remove('klaar'); $('go').setAttribute('tabindex', '-1');
       var r = kn.getBoundingClientRect(), v = document.querySelector('.app').getBoundingClientRect(), S0 = Math.min(168, v.width * 0.42);
       kn.style.transition = 'none'; kn.style.transform = 'translate(' + (v.left + v.width / 2 - r.left - r.width / 2).toFixed(1) + 'px,' + (v.top + v.height * 0.42 - r.top - r.height / 2).toFixed(1) + 'px) scale(' + (S0 / r.width).toFixed(3) + ')'; el.classList.add('logo'); void kn.offsetWidth; kn.style.transition = '';
       var t0 = performance.now(), wacht = setInterval(function () {   /* de knoop staat er kort; de film wacht hooguit 2,8 seconde op zijn beelden */
-        var t = performance.now() - t0; if (!el.isConnected || stap) { clearInterval(wacht); return; } if (t < 1100 || ((m3ok.i < M3.ni || drOk < DRN) && t < 2800)) return; clearInterval(wacht); stap = 1;
-        var d0 = performance.now(); el.classList.add('om'); (function draai(nu) { var x = Math.min(1, Math.max(0, (nu - d0) / 1250)), im = DR[Math.round(x * (DRN - 1))]; if (er(im)) { dx.clearRect(0, 0, 384, 384); dx.drawImage(im, 0, 0, 384, 384); kn.classList.add('loopt'); } if (x < 1 && dr.isConnected) requestAnimationFrame(draai); })(d0);
+        var t = performance.now() - t0; if (!el.isConnected || stap) { clearInterval(wacht); return; } if (t < 1100 || (!m3uit && !(FV.film.ok && FV.draai.ok) && t < 2800)) return; clearInterval(wacht); stap = 1; if (!FV.film || !FV.film.ok) filmUit();
+        var d0 = performance.now(); el.classList.add('om'); var D = FV.draai; if (!m3uit && D && D.ok) { D.v.currentTime = 0; D.v.playbackRate = 0.85; speel(D); (function draai() { if (!kn.isConnected || m3uit) return stil(D); if (fkTeken(D)) kn.classList.add('loopt'); if (!D.v.ended) requestAnimationFrame(draai); })(); }
         na(1080, function () { kn.style.transform = ''; }); na(1600, function () { el.classList.add('er'); }); na(2030, function () { kn.style.opacity = 0; });
         na(2230, function () { doel = M3.buig; zeg('.op-h', 42); });
         na(3680, function () { var d = zeg('.op-t', 40); na(d + 350, function () { el.classList.add('wijst'); doel = eind; var e = zeg('.op-s', 24); na(1250, function () { antwoord(false); }); na(Math.max(e, 1250) + 350, function () { klaar(false); }); }); });
       }, 60);
     }
     /* wie niet wil wachten tikt ergens: dan staat alles er meteen. Staat alles er al, dan buigt Mint nog eens als je op Mint tikt */
-    el.addEventListener('click', function (e) { if (stap !== 9) klaar(true); else if (!calm && e.target.closest('.op-mint')) beeld = M3.sta; });
+    el.addEventListener('click', function (e) { if (stap !== 9) klaar(true); else if (!calm && e.target.closest('.op-mint')) { beeld = sprong = M3.sta; if (traag > 15) { traag = 0; requestAnimationFrame(film); } } });
     requestAnimationFrame(film); if (direct || calm) klaar(true); else begin();
-    window.__mint = { klaar: klaar, ok: m3ok };
+    window.__mint = { klaar: klaar, film: FV, stand: function () { return { beeld: beeld, soort: soort, uit: m3uit }; } };
   }
   var ENT = [
     { id: 'n', ic: IC.hoed, n: tx('Ik leer nog'), s: tx('School, studie of tussenjaar') },
@@ -1303,7 +1341,7 @@ button.path { display: block; width: 100%; text-align: left; }
   function aanDeSlag() { try { sessionStorage.setItem('kt-welkom', '1'); } catch (e) {} go('cover'); }
   R.welkom = function () {
     var z = [tx('Hoi, ik ben <b>Mint</b>.'), tx('Ik reken met je mee aan <b>later</b>.'), tx('Heb je dan genoeg om te leven zoals jij wilt?')], gn = tx('genoeg');
-    var el = scr('<div class="op-st" aria-hidden="true"><div class="op-mint"><canvas class="op-film" width="540" height="960"></canvas><div class="op-kn"><img src="merk/draai/groot.webp" alt=""><canvas width="384" height="384"></canvas></div>' +
+    var el = scr('<div class="op-st" aria-hidden="true"><div class="op-mint"><div class="op-film"><canvas width="540" height="960"></canvas></div><div class="op-kn"><img src="merk/draai/groot.webp" alt=""></div>' +
       '<div class="op-ant"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="f" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)"/></svg><div><b' + (gn.length > 7 ? ' class="lang"' : '') + '>' + gn + '</b></div></div></div></div>' +
       '<div class="op-tx" aria-hidden="true"><p class="op-h" data-zin>' + z[0] + '</p><h1 class="op-t" data-zin>' + z[1] + '</h1><p class="op-s" data-zin>' + z[2] + '</p></div><p class="srt">' + z.join(' ').replace(/<[^>]+>/g, '') + '</p>', 'op');
     setFoot('<button type="button" class="btn" id="go">' + tx('Reken het uit') + '</button><div class="tlr"><button type="button" class="codelink" id="hoe">' + tx('Hoe werkt het?') + '</button>' + taalKnop() + '</div>');
@@ -1316,7 +1354,20 @@ button.path { display: block; width: 100%; text-align: left; }
     scr('<h2>' + tx('Zo werkt het') + '</h2><ol class="hoe">' + S3.map(function (r) { return '<li><i class="ic" aria-hidden="true">' + r[0] + '</i><div><b>' + r[1] + '</b><span>' + r[2] + '</span></div></li>'; }).join('') + '</ol><p class="lead">' + tx('Je hebt geen account nodig. Wat je invult blijft op dit toestel.') + '</p>');
     setFoot('<button type="button" class="btn" id="go">' + tx('Reken het uit') + '</button>'); $('go').onclick = aanDeSlag;
   };
+  /* het deel voor 35-plus alvast ophalen zodra de telefoon niets te doen heeft: kies je daarvoor, dan staat het er bijna meteen. Niet als je zuinig bent met data */
+  var klaargezet = false;
+  function klaarzetten() {
+    var n = navigator.connection || {}; if (klaargezet || !window.fetch || n.saveData || /2g/.test(n.effectiveType || '')) return; klaargezet = true;
+    var B = new URL('bovenkant/index.html', location.href), haal = function (u) { return fetch(u, { priority: 'low' }); };
+    haal(B.href).then(function (r) { return r.ok ? r.text() : ''; }).then(function (x) {
+      var L = [], re = /<(?:script|link)[^>]*?(?:src|href)="([^"'+]+\.(?:js|css)(?:\?[^"'+]*)?)"/g, m; while ((m = re.exec(x))) L.push(m[1]);
+      if (/var KT_TAAL|window\.KT_TAAL/.test(x)) { L.push('i18n/en.js?v=635c4348'); if (TAAL !== 'en') L.push('i18n/' + TAAL + '.js?v=635c4348'); }
+      L.map(function (u) { return new URL(u, B); }).filter(function (u) { return u.origin === location.origin; }).forEach(function (u) { haal(u.href).catch(function () {}); });
+    }).catch(function () {});
+  }
+  function straksKlaarzetten() { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(klaarzetten, { timeout: 3000 }); else klaarzetten(); }, 500); }
   R.cover = function () {
+    straksKlaarzetten();
     scr('<h1>' + tx('Waar begin <em>jij</em>?') + '</h1>' + mz('omlaag', tx('Kies waar jij begint. Ik loop met je mee.')) +
       /* entree op levensfase in plaats van leeftijd (Paul, 29 dec) */
       '<div class="opts ent">' + ENT.map(function (o) { return '<button type="button" class="opt" id="' + o.id + '"><i class="ic" aria-hidden="true">' + o.ic + '</i><div><b>' + o.n + '</b><span>' + o.s + '</span></div></button>'; }).join('') + '</div>', 'cover keuze');
@@ -2149,5 +2200,6 @@ button.path { display: block; width: 100%; text-align: left; }
   render();
 })();
 </script>
+<script>/* meten op een echte telefoon: alleen met #meet */try{if(location.hash==='#meet')sessionStorage.setItem('kt-meet','1');if(sessionStorage.getItem('kt-meet'))document.write('<script src="meten.js"><\/script>');}catch(e){}</script>
 </body>
 </html>
