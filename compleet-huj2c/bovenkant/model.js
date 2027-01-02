@@ -274,15 +274,17 @@ function hvRun(X) {
     });
     return best;
   }
+  var maxIdx = 0;
   function maxBud(m0) {
-    var best = 0;
-    [1, 2, 3].forEach(function (i) {
+    var best = 0; maxIdx = 0;
+    (X.pfUser ? [X.pfUser] : [1, 2, 3]).forEach(function (i) {   /* koos je zelf een mix, dan telt alleen die (2 januari 2027: eerst altijd de beste van de drie, dus kiezen veranderde je bedrag niet) */
       var pf = X.ports[i];
       function q(b) { var p = prm({ budget: b, skipMax: true, bruto: pf.mu * 100, spaarDeel: pf.w[2] * 100 }); return simQuick(runModel(p), pf, p).succ; }
       if (best > 0 && q(best + 1) < 0.9) return;
       var lo = best > 0 ? best + 1 : 0, hi = Math.max(m0.maxBudget, lo * 1.5, 100), g = 0;
       while (q(hi) >= 0.9 && g++ < 6) { lo = hi; hi *= 1.5; }
       for (var k = 0; k < 12; k++) { var mid = (lo + hi) / 2; if (q(mid) >= 0.9) lo = mid; else hi = mid; }
+      if (Math.floor(lo) > best || !maxIdx) maxIdx = i;
       best = Math.max(best, Math.floor(lo));
     });
     return best;
@@ -323,6 +325,8 @@ function hvRun(X) {
     if (!X.pfUser) { autoInfo = pick(); autoIdx = autoInfo.idx; }
     return { autoIdx: autoIdx, b90: autoInfo ? autoInfo.b90 : null };
   }
+  /* per mix het bedrag dat in 9 van de 10 gevallen lukt, voor het vergelijken van de mixen */
+  if (X.mixen) { if (X.st.budget > 0 && !(X.cap > 0)) adv = advice(0); var bm = {}; [1, 2, 3, 4].forEach(function (i) { bm[i] = bud90(i); }); return { mixen: bm }; }
   /* Wat heb je nodig om je doel te halen (1 januari 2027)? t = het maandbedrag dat in 9 van de 10 gevallen moet lukken, met de beste mix of met je eigen keuze.
      inl = zoveel per maand opzij (op tientallen), stop = de vroegste leeftijd in hele jaren. null = lukt niet binnen het bereik. */
   if (X.nodig) {
@@ -377,11 +381,14 @@ function hvRun(X) {
   var altC90 = null;
   if (X.st.budget > 0 && X.alts && X.alts.length) { altC90 = {}; X.alts.forEach(function (k) { altC90[k] = advice(0, null, k).c90; }); }
   if (!X.pfUser) { autoInfo = pick(); autoIdx = autoInfo.idx; }
-  var m = runModel(prm());
+  var m = runModel(prm()), mx = X.st.budget > 0 ? maxBud(m) : 0;
+  /* al gestopt: de app rekent met de mix waar je bedrag vandaan komt, net als bij sparen. Eerst was dat de mix met de meeste kans op je doel, dus soms een andere dan die van het bedrag */
+  if (!X.pfUser && !X.st.opbouw && maxIdx && X.cap > 0) { autoIdx = autoInfo.idx = maxIdx; m = runModel(prm()); }
   var succ = simQuick(m, X.ports[eff()], prm()).succ;
+  if (autoInfo && !X.st.opbouw) autoInfo.succ = succ;
   /* het bedrag per maand gaat mee naar de pagina, zodat die het niet nog eens hoeft te zoeken (2 januari 2027) */
   var b90 = autoInfo ? autoInfo.b90 : null; if (X.pfUser && X.st.opbouw) { b90 = {}; b90[X.pfUser] = bud90(X.pfUser); }
-  return { adv: adv, altC90: altC90, autoInfo: autoInfo, autoIdx: autoIdx, b90: b90, curSucc: succ, topSucc: autoInfo && X.st.opbouw ? Math.max(succ, autoInfo.top) : succ, max90: X.st.budget > 0 ? maxBud(m) : 0 };
+  return { adv: adv, altC90: altC90, autoInfo: autoInfo, autoIdx: autoIdx, b90: b90, curSucc: succ, topSucc: autoInfo && X.st.opbouw ? Math.max(succ, autoInfo.top) : succ, max90: mx };
 }
 
 if (typeof module !== 'undefined') module.exports = runModel;
