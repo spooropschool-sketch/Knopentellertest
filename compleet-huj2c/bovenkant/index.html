@@ -6,7 +6,7 @@
 <script>(function(){try{var h=location.hash,K='buttons-v4-01-prefs';var N={'#werk':1,'#stop':2,'#kaart':3,'#verder':4}[h];if(!N&&h!=='#35'&&h!=='#18'){if(!localStorage.getItem(K)&&!localStorage.getItem('buttons-v4-01')&&!/^#plan=/.test(h)&&!/[?&](plan|klus)=/.test(location.search))location.replace('../index.html');return;}var p=JSON.parse(localStorage.getItem(K)||'null')||{};var od=!p.lang&&!!localStorage.getItem('buttons-v4-01');if(!p.lang&&!od){p.lang='nl';p.country='NL';p.cur='EUR';}var t=localStorage.getItem('kt13-thema');if(t==='light'||t==='dark')p.theme=t;if(!od)localStorage.setItem(K,JSON.stringify(p));if(N)window.__ktin=N;else window.__k14grp=h==='#35'?1:0;if(h==='#35')document.documentElement.classList.add('k14-via');history.replaceState(null,'',location.pathname+location.search);}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* alleen je eigen taal laden, met Engels als reserve (2 januari 2027) */(function(){var t='en';try{t=String((navigator.languages&&navigator.languages[0])||navigator.language||'en').slice(0,2).toLowerCase();var p=JSON.parse(localStorage.getItem('buttons-v4-01-prefs')||'null');if(p&&p.lang)t=p.lang;}catch(e){}window.KT_TAAL=['nl','de','fr','es'].indexOf(t)>=0?['en',t]:['en'];KT_TAAL.concat(0).forEach(function(l){var k=document.createElement('link');k.rel='preload';k.as='script';k.href=l?'i18n/'+l+'.js?v=635c4348':'model.js?v=635c4348';document.head.appendChild(k);});})();</script>
+<script>/* alleen je eigen taal laden, met Engels als reserve (2 januari 2027) */(function(){var t='en';try{t=String((navigator.languages&&navigator.languages[0])||navigator.language||'en').slice(0,2).toLowerCase();var p=JSON.parse(localStorage.getItem('buttons-v4-01-prefs')||'null');if(p&&p.lang)t=p.lang;}catch(e){}window.KT_TAAL=['nl','de','fr','es'].indexOf(t)>=0?['en',t]:['en'];KT_TAAL.concat(0).forEach(function(l){var k=document.createElement('link');k.rel='preload';k.as='script';k.href=l?'i18n/'+l+'.js?v=725da320':'model.js?v=725da320';document.head.appendChild(k);});})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -32,7 +32,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Button Counter: your financial future, one button at a time. In five languages, for eleven countries.">
 <script>/* tot de eerste uitslag er is blijft alles onder de kop verborgen (zie is-boot in app.css); de tijdklok is een vangnet */document.documentElement.classList.add('is-boot');setTimeout(function(){document.documentElement.classList.remove('is-boot');},6000);/* vraagpagina in één taal: wie al cijfers of een telling heeft, ziet meteen zijn eigen overzicht */try{var qpD=document.documentElement;if(qpD.classList.contains('qp-on')){var qpS=(JSON.parse(localStorage.getItem('buttons-v4-01')||'null')||{}).state||{},qpT=JSON.parse(localStorage.getItem('buttons-v4-01-tv6')||'null')||{};if(qpT.on||qpS.budget>0||qpS.startkapitaal>0||qpS.inleg>0)qpD.classList.remove('qp-on');}}catch(e){}</script>
-<link rel="stylesheet" href="app.css?v=635c4348">
+<link rel="stylesheet" href="app.css?v=725da320">
 <style id="mint-gids">/* voorbeeld (29 dec): Mint als begeleider, alleen voor 35 jaar en ouder; 's nachts met een randlicht */
 html { --m-hoofd: url("img/mint/mint-hoofd.webp"); --m-knikt: url("img/mint/mint-knikt.webp"); --m-pen: url("img/mint/mint-pen.webp"); --m-staand: url("img/mint/mint-staand.webp"); }
 html[data-theme="dark"] { --m-hoofd: url("img/mint/mint-hoofd-nacht.webp"); --m-knikt: url("img/mint/mint-knikt-nacht.webp"); --m-pen: url("img/mint/mint-pen-nacht.webp"); --m-staand: url("img/mint/mint-staand-nacht.webp"); }
@@ -154,10 +154,10 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
           <button type="button" class="info-btn" id="fan-info" aria-expanded="false" aria-controls="fan-pop" data-t-aria="fan.info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></svg></button>
           <div class="fan-pop" id="fan-pop" role="dialog" aria-labelledby="fan-pop-h" hidden></div>
           <div class="fan-box" id="fan-succ-box"><b id="fan-succ"></b><span data-t="w.success"></span></div>
-          <div class="fan-box"><b id="fan-wr"></b><span id="fan-wr-s"></span></div>
           <div class="fan-box" id="fan-assump"></div>
           <div class="fan-ctl"><button type="button" id="zin" data-t-aria="fan.zoomIn">+</button><button type="button" id="zout" data-t-aria="fan.zoomOut">−</button></div>
         </div>
+        <p class="fan-zin" id="fan-zin"></p>
         <div class="chart" id="fan"></div>
         <div class="legend" id="fan-legend">
           <span><span class="sw med"></span><span data-t="fan.lg.mid"></span></span>
@@ -166,14 +166,14 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
           <span class="lg" data-k="rare"><span class="sw s1"></span><span data-t="fan.lg.rare"></span></span>
           <span><i class="mark"></i><span data-t="fan.lg.spAge"></span></span>
         </div>
-        <div class="srcline" data-src="mkt,le,tax"></div>
         <details class="table-view">
           <summary data-t="tbl.summary"></summary>
           <div class="tbl" id="tbl"></div>
         </details>
       </section>
+        <div class="srcline los needs-data" id="bron-fan" data-src="mkt,le,tax"></div>
         <section class="card panel" id="panel-flow" aria-labelledby="flow-h">
-        <div class="panel-head"><h2 id="flow-h" data-t="flow.h"></h2><p class="sub" data-t="flow.sub"></p></div>
+        <div class="panel-head"><h2 id="flow-h" data-t="flow.h"></h2><p class="sub hint" id="flow-sub" data-t="flow.sub"></p></div>
         <div class="chart" id="flow"></div>
         <div class="legend">
           <span><span class="sw box f-aow"></span><span data-t="w.sp"></span></span>
@@ -185,8 +185,8 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
           <span><i class="dash"></i><span data-t="w.spendLine"></span></span>
         </div>
         <p class="hint" id="flow-note" hidden></p>
-        <div class="srcline" data-src="sp,pen"></div>
       </section>
+        <div class="srcline los needs-data" id="bron-flow" data-src="sp,pen"></div>
         <div class="ch-head needs-data" id="ch-4" data-ch="4"><img class="ch-k" src="img/k14/knoop-butter.svg" alt="" width="96" height="96" loading="lazy" decoding="async"><div class="ch-t"><h2 data-t="ch.4"></h2><p class="ch-s" data-t="ch.s4"></p></div></div>
         <div class="kpis" id="kpis"></div>
         <div class="ch-head needs-data" id="ch-5" data-ch="5"><img class="ch-k" src="img/k14/knoop-lilac.svg" alt="" width="96" height="96" loading="lazy" decoding="async"><div class="ch-t"><h2 data-t="ch.5"></h2><p class="ch-s" data-t="ch.s5"></p></div></div>
@@ -293,23 +293,23 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
       <h3 class="subh" id="pf-tbl-h"></h3>
       <div class="tbl" id="pf-tbl"></div>
       <p class="hint" id="pf-note"></p>
-      <div class="srcline" data-src="mkt,tax"></div>
     </section>
+    <div class="srcline los needs-data" id="bron-pf" data-src="mkt,tax"></div>
     <div class="kn-sep nd" aria-hidden="true"><img src="img/k14/knoop-sage.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></div>
     <section class="card panel needs-data" id="sec-ladder" aria-labelledby="ld-h">
-      <div class="panel-head has-nb"><span class="nb" aria-hidden="true"><img src="img/stijl-gemiddeld.webp" alt="" loading="lazy" decoding="async"></span><h2 id="ld-h" data-t="ld.h"></h2><p class="sub" data-t="ld.sub"></p></div>
+      <div class="panel-head has-nb"><span class="nb" aria-hidden="true"><img src="img/stijl-gemiddeld.webp" alt="" loading="lazy" decoding="async"></span><h2 id="ld-h" data-t="ld.h"></h2><p class="sub hint" id="ld-sub" data-t="ld.sub"></p></div>
       <div class="ladder" id="ladder"></div>
       <div class="lnote"><span><span class="capkey"></span><span data-t="ld.cap"></span></span><span><span class="st ok">✓</span> <span data-t="ld.ok"></span></span><span><span class="st no">✕</span> <span data-t="ld.no"></span></span></div>
-      <div class="srcline" data-src="mkt,sp,tax"></div>
     </section>
+    <div class="srcline los needs-data" id="bron-ld" data-src="mkt,sp,tax"></div>
     <div class="kn-sep nd" aria-hidden="true"><img src="img/k14/knoop-sage.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></div>
     <section class="card panel needs-data" id="sec-koop" aria-labelledby="kp-h">
       <div class="panel-head has-nb has-pro"><span class="pro-tag corner" data-pro="purchasing-power"></span><span class="nb" aria-hidden="true"><img src="img/koopkracht.webp" alt="" loading="lazy" decoding="async"></span><h2 id="kp-h" data-t="kp.h"></h2><p class="sub" id="kp-sub"></p></div>
       <div class="rank" id="koop"></div>
       <p class="insight" id="koop-insight"></p>
       <p class="hint" id="koop-note"></p>
-      <div class="srcline" data-src="pli"></div>
     </section>
+    <div class="srcline los needs-data" id="bron-kp" data-src="pli"></div>
   </section>
 
   <section class="page" id="page-notes" aria-labelledby="nt-h" hidden>
@@ -535,8 +535,8 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
   </div>
 </div>
 
-<script src="model.js?v=635c4348" data-model></script>
-<script>KT_TAAL.forEach(function(l){document.write('<script src="i18n/'+l+'.js?v=635c4348"><\/script>');});</script>
+<script src="model.js?v=725da320" data-model></script>
+<script>KT_TAAL.forEach(function(l){document.write('<script src="i18n/'+l+'.js?v=725da320"><\/script>');});</script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -1188,7 +1188,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
   function setLang(l) {
     if (LANGS.indexOf(l) < 0) return; prefs.lang = l; savePrefs();
     if (SITE) { try { var lu = (document.documentElement.getAttribute('data-lp-' + l) || (l === 'en' ? '/' : '/' + l + '/')) + location.hash; if (ovDepth()) location.replace(lu); else location.href = lu; return; } catch (e) {} }   /* vanuit een venster: de stap van dat venster wordt de nieuwe taal, zodat terug niet eerst het venster terugbrengt */
-    if (!I18N[l]) { var ts = document.createElement('script'); ts.src = 'i18n/' + l + '.js?v=635c4348'; ts.onload = ts.onerror = refreshAll; document.head.appendChild(ts); return; }   /* een andere taal halen we pas op als je hem kiest */
+    if (!I18N[l]) { var ts = document.createElement('script'); ts.src = 'i18n/' + l + '.js?v=725da320'; ts.onload = ts.onerror = refreshAll; document.head.appendChild(ts); return; }   /* een andere taal halen we pas op als je hem kiest */
     refreshAll();
   }
   function refreshAll() { NF = {}; fillSelects(); renderLists(); update(); fillPro(); ntState($('nt-text').value ? 'nt.saved' : ''); if (tourI >= 0) placeTour(false); }
@@ -2080,6 +2080,13 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
     fanSrc = chosen; renderFan();
   }
 
+  /* waar komt het geld in het eerste jaar vandaan? Hier stond "Opname per maand in jaar 1 (4,0% van het vermogen per jaar)". Dat bedrag is lager dan je doel, want een deel is inkomen, en dat zei niemand */
+  function fanZin(m) {
+    var b = function (v) { return '<b>' + esc(eur(Math.round(v))) + '</b>'; }, w = state.budget, e = ((m.lump && m.lump[0]) || 0) / 12, o = m.draws[0] / 12 + e, i = (m.incomes[0] || 0) / 12 - e, z;   /* eenmalig geld is geen maandinkomen */
+    if (state.opbouw) return o < -1 ? t('fan.z.op', { v: b(-o), d: b(w) }) : t('fan.z.doel', { d: b(w) });
+    z = t('fan.z.doel', { d: b(w) }); if (Math.abs(o + i - w) > 10) z += ' ' + t(m.debtM[0] + m.debtL[0] > 120 ? 'fan.z.len' : 'fan.z.nu', { t: b(o + i) });
+    return z + ' ' + (o < -1 ? t('fan.z.over', { i: b(i), v: b(-o) }) : i < 1 ? t('fan.z.heel') : t('fan.z.deel', { v: b(o), i: b(i) }));
+  }
   /* waaier */
   var fanMode = 'real', fanZoom = 0, fanShow = { likely: true, less: true, rare: true };
   var FQ = [0.025, 0.10, 0.25, 0.5, 0.75, 0.90, 0.975];
@@ -2087,7 +2094,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
     var host = $('fan'); if (!host) return;
     if (state.budget <= 0) {
       host.innerHTML = '<div class="ph">' + t('fan.empty') + '</div>';
-      $('fan-succ').textContent = '–'; $('fan-wr').textContent = '–'; $('fan-wr-s').textContent = t1('fan.wr');
+      $('fan-succ').textContent = '–'; $('fan-zin').innerHTML = '';
       $('fan-assump').innerHTML = '<span class="ft">' + t1('fan.assump') + '</span><ul><li>' + t1('fan.assumpLater') + '</li></ul>';
       $('fan-sub').textContent = t1('fan.subEmpty'); $('fan-sub').hidden = false;
       return;
@@ -2130,7 +2137,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
       { t: state.aowPaul - state.leeftijdPaul, n: nm1() + ' ' + fmtAge(state.aowPaul), on: state.aowAanP !== 0 }
     ].filter(function (q) { return q.on && q.t > 0 && q.t <= N; }).sort(function (p2, q) { return p2.t - q.t; });
     marks.forEach(function (q, i) {
-      var close = i > 0 && Math.abs(x(q.t) - x(marks[i - 1].t)) < 78, anchorEnd = x(q.t) > W - 90;
+      var close = i > 0 && Math.abs(x(q.t) - x(marks[i - 1].t)) < 78, anchorEnd = x(q.t) + 6 + q.n.length * 6.3 > W; if (anchorEnd && i > 0) close = true;
       s += '<line class="mk" x1="' + x(q.t) + '" x2="' + x(q.t) + '" y1="' + (mt - 2) + '" y2="' + y(0) + '"/>';
       s += '<text class="lbl" x="' + (x(q.t) + (anchorEnd ? -4 : 4)) + '" y="' + (mt + 10 + (close ? 12 : 0)) + '" text-anchor="' + (anchorEnd ? 'end' : 'start') + '">' + esc(q.n) + '</text>';
     });
@@ -2157,8 +2164,7 @@ output[id^="tvr-o-leeftijd"] { cursor: text; }
     hit.addEventListener('pointermove', show); hit.addEventListener('pointerdown', show);
     hit.addEventListener('pointerleave', function () { hv.style.display = 'none'; tip.style.display = 'none'; });
     $('fan-succ').textContent = kans(curSucc);
-    $('fan-wr').textContent = m.draws[0] < 0 ? '+' + eur(-m.draws[0] / 12) : eur(m.draws[0] / 12);
-    $('fan-wr-s').textContent = m.draws[0] < 0 ? t1('fan.wrSave') : t1('fan.wrS', { p: pct(m.eersteJaarOpname, 1) });
+    $('fan-zin').innerHTML = fanZin(m);
     $('fan-assump').innerHTML = '<span class="ft">' + t1('fan.assump') + '</span><ul><li>' + t1('fan.mix', { a: Math.round(pf.w[0] * 100), b: Math.round(pf.w[1] * 100), c: Math.round(pf.w[2] * 100) }) + '</li><li>' + t1('fan.costs', { p: pct(state.kosten / 100, 1) }) + '</li><li>' + taxLabel() + '</li></ul>';
     $('fan-sub').textContent = t1('fan.sub', { pf: pf.n.toLowerCase(), n: num(SIMN, 0) }); $('fan-sub').hidden = true;   /* staat in het ⓘ-venster */
     each('#fan-legend .lg', function (el) { el.classList.toggle('off', !fanShow[el.getAttribute('data-k')]); });
@@ -3457,7 +3463,7 @@ var TRK = {
   var CP_PROEF = false, CP_KEY = 'kt-compleet';
   function cpPrijs() { return { los: 2.99, alles: 14.99 }; }
   function cpS() {   /* wat je hebt: { los: [namen], betaald: bedrag, alles: 0 of 1, aank: [aankopen], wacht: betaald maar nog niet geopend }; staat alleen op dit toestel */
-    if (!cpS.s) { var o = null; try { o = JSON.parse(localStorage.getItem('kt-compleet') || 'null'); } catch (e) {} cpS.s = { los: o && Array.isArray(o.los) ? o.los : [], betaald: o && o.betaald > 0 ? +o.betaald : 0, alles: 1, aank: o && Array.isArray(o.aank) ? o.aank : [], wacht: o && o.wacht || null }; }
+    if (!cpS.s) { var o = null; try { o = JSON.parse(localStorage.getItem('kt-compleet') || 'null'); } catch (e) {} cpS.s = { los: o && Array.isArray(o.los) ? o.los : [], betaald: o && o.betaald > 0 ? +o.betaald : 0, alles: 1, aank: o && Array.isArray(o.aank) ? o.aank : [], wacht: o && o.wacht || null, vier: o && o.vier ? 1 : 0, gez: o && Array.isArray(o.gez) ? o.gez : [] }; }
     return cpS.s;
   }
   function cpHeeft(k) { var s = cpS(); return !!s.alles || s.los.indexOf(k === 'summary' ? 'print' : k) >= 0 || (k === 'mix' && mixOud()); }
@@ -3484,7 +3490,45 @@ var TRK = {
     var a = { plans: 'c:plan', period: 'c:per', mix: 'c:mix', pots: 'c:pot', debts: 'c:debt', 'purchasing-power': 'c:koop' }[w];
     if (w === 'print') rpOpen(); else if (a && !(tvFocusCh && 'c:' + tvFocusCh.id === a)) spNaar(a);
   }
-  function cpWis() { cpS.s = { los: [], betaald: 0, alles: 0, aank: [], wacht: null }; try { localStorage.removeItem(CP_KEY); } catch (e) {} plFlat(); cpVers(); }
+  function cpEcht(k) { var s = cpS(); return !!s.alles || s.los.indexOf(k) >= 0; }   /* echt gekocht, dus zonder wie vroeger al zelf zijn mix koos */
+  /* ---- wat je erbij hebt (Paul, 2 januari 2027: "ik moet het gevoel hebben dat ik iets unlocked heb en zien dat ik meerdere dingen kan die ik eerder niet kon") ----
+     Eén vaste plek op het Overzicht, onder de grafiek. Elk onderdeel zegt wat het voor dit plan doet. Wat hier staat, staat niet meer in de ingeklapte lijsten */
+  var CP_IC = { 'spend-curve': 'daal', 'purchasing-power': 'vliegtuig', plans: 'kompas', print: 'rapport', period: 'periode', pots: 'pot', mix: 'staven', debts: 'lening' }, CP_RIJ = Object.keys(CP_IC);
+  function cpKort(k) { return plT().f[k][0].replace(/\s*\(.*\)/, ''); }
+  function cpIc(k) { return '<img class="cp-ic" src="img/k14/ic-' + CP_IC[k] + '.svg" alt="" width="28" height="28">'; }
+  function cpUitleg(k) {
+    var r, n, L;
+    if (k === 'spend-curve') { if (state.uitgaveDaling) return t1('cp.s.aan'); r = cwUit(); return !r ? t1('cp.s.uit') : r.eur ? t1('cp.s.eur', { v: eur(r.eur) }) : r.al ? t1('cp.doel') : t1('cp.dan', { a: r.nu }); }
+    if (k === 'purchasing-power') { var h = PLI[prefs.country]; L = SOUTH.filter(function (c) { return c !== prefs.country && PLI[c]; }).sort(function (a, b) { return PLI[a][0] - PLI[b][0]; }); return h && L.length && state.budget > 0 ? t1('cp.s.land', { c: cName(L[0]), v: eur(Math.round(state.budget * h[0] / PLI[L[0]][0] / 10) * 10) }) : t1('cp.s.land0'); }
+    if (k === 'plans') return plans.A && plans.B ? t1('cp.s.ab') : plans.A || plans.B ? t1('cp.s.a', { p: t1(plans.A ? 'pl.a' : 'pl.b') }) : t1('cp.s.p0');
+    if (k === 'mix') return t1(state.portfolio > 0 ? 'cp.s.jij' : 'cp.s.app', { m: prefs.lang === 'de' ? portStat(effIdx()).n : portStat(effIdx()).n.toLowerCase() });
+    if (k === 'print') return t1('cp.s.rap');
+    n = k === 'period' ? lists.inl.length + lists.doel.length + lists.perP.length + (two() ? lists.perD.length : 0) : k === 'pots' ? lists.pots.length : lists.debts.filter(function (q) { return debtCalc(q).ok; }).length;
+    return n > (k === 'debts' ? 1 : 0) ? t1(n === 1 ? 'cp.s.1' : 'cp.s.n', { n: n }) : t1('cp.s.' + k);
+  }
+  function cpToon() { return tv.fin && state.budget > 0 && tv.tot !== null; }
+  function cpMijn() {
+    var L = cpToon() ? CP_RIJ.filter(cpEcht) : []; if (!L.length) return '';
+    return '<h2>' + esc(t1(cpS().alles ? 'cp.h' : 'cp.erbij')) + '</h2><div class="cp-t">' + L.map(function (k, i) { var nw = cpS().gez.indexOf(k) < 0; return '<button type="button" data-cpt="' + k + '" style="--i:' + i + '">' + cpIc(k) + (nw ? '<i class="cp-nw">' + esc(t1('cp.nw')) + '</i>' : '') + '<b>' + esc(cpKort(k)) + '</b><small>' + esc(cpUitleg(k)) + '</small></button>'; }).join('') + '</div>';
+  }
+  function cpGa(k) { var s = cpS(); if (s.gez.indexOf(k) < 0) { s.gez.push(k); cpBewaar(); cwTeken(); } if (k === 'spend-curve') spNaar('c:curve'); else cpNaar(k); }
+  document.addEventListener('click', function (ev) { var b = ev.target.closest ? ev.target.closest('[data-cpt]') : null; if (b) { track('pro-3-open-' + b.getAttribute('data-cpt')); cpGa(b.getAttribute('data-cpt')); } });
+  CP_RIJ.forEach(function (k) { TRK['pro-3-open-' + k] = ['pro', 'Gekocht en geopend: ' + k]; });
+  /* het moment zelf: Mint wijst aan (zonder cape, want dit is het deel voor volwassenen), de knopen vallen en je ziet wat er opengaat. Eén keer, ook voor wie al alles had */
+  function cpFeest(k, w, win) {
+    var al = k === 'alles', L = al ? CP_RIJ : [k], n = '', nacht = themeNow() === 'dark' ? '-nacht' : '', i, kl = ['butter', 'caramel', 'cream', 'lilac', 'rose', 'sage', 'slate', 'terra'];
+    if (al) { cpS().vier = 1; cpBewaar(); }
+    for (i = 0; i < 16; i++) n += '<img src="img/k14/knoop-' + kl[i % 8] + '.svg" alt="" style="left:' + (i * 37 % 94 + 1) + '%;width:' + (16 + i * 7 % 15) + 'px;animation-delay:' + (i * 53 % 90) / 100 + 's">';
+    var S = plM.firstChild; S.innerHTML = '<div class="cp-val" aria-hidden="true">' + n + '</div><img class="cp-mint" src="img/mint/mint-pen' + nacht + '.webp" alt=""><h2 id="pl-h2">' + esc(al ? t1('cp.f.h') : t1('cp.f.h1', { n: cpKort(k) })) + '</h2><p class="cp-uit">' + esc(al ? t1('cp.f.z') : k === 'spend-curve' ? win || t1('cp.aan') : cpUitleg(k)) + '</p>' +
+      (al ? '<ul class="cp-los2">' + L.map(function (x, j) { return '<li style="--i:' + j + '">' + cpIc(x) + '<span>' + esc(cpKort(x)) + '</span></li>'; }).join('') + '</ul>' : '') +
+      cpBtn(al ? 'laat' : 'bekijk', 'primary', t1(al ? 'cp.f.b' : 'cp.f.b1')) + (al && w && tvFocusCh ? '<button type="button" class="pl-later" data-cp="bekijk">' + esc(t1('cp.f.g', { n: cpKort(w) })) + '</button>' : '');
+    plCur = w || k; S.scrollTop = 0; if (plM.hidden) { plBack = null; plM.hidden = false; } var b = S.querySelector('[data-cp]'); if (b) b.focus({ preventScroll: true });
+  }
+  function cpLaat() {
+    plClose(); if (tvFocusCh || location.hash.indexOf('overview') < 0) location.hash = '#overview';
+    setTimeout(function () { var m = $('cp-mijn'); if (!m) return; m.classList.add('nu'); m.scrollIntoView({ block: 'start', behavior: 'smooth' }); var b = m.querySelector('button'); if (b) b.focus({ preventScroll: true }); setTimeout(function () { m.classList.remove('nu'); }, 2600); }, 420);
+  }
+  function cpWis() { cpS.s = { los: [], betaald: 0, alles: 0, aank: [], wacht: null, vier: 0, gez: [] }; try { localStorage.removeItem(CP_KEY); } catch (e) {} plFlat(); cpVers(); }
   function cpVers() {   /* alles wat open of dicht gaat opnieuw tekenen */
     each('.tvp-slot2, .tvp-slot', function (e) { e.remove(); }); each('.tvp-open', function (e) { e.classList.remove('tvp-open'); });
     plRefresh(); renderLists(); if (typeof inlRender === 'function') inlRender(true); if (tvReady) { doelRender(true); potOpen(); } update(); if (typeof tvHome === 'function' && tvReady) tvHome();
@@ -3656,7 +3700,7 @@ var TRK = {
     cpS().wacht = { k: k, w: plCur, b: k === 'alles' ? cpRest() : cpPrijs().los, d: Date.now() }; cpBewaar(); cpWacht(); if (tvReady) tvHome();
   }
   function cpWacht() { cpBlad(t1('ck.bh'), '<p class="cp-uit">' + esc(t1('ck.b')) + '</p>' + cpBtn('open', 'primary', t1('ck.open')) + '<button type="button" class="pl-later" data-cp="dicht">' + esc(t1('ck.later')) + '</button>' + cpTest()); }
-  function cpOpen() { var s = cpS(), x = s.wacht; if (!x) return; s.wacht = null; s.aank.push({ k: x.k, b: x.b, d: x.d, o: Date.now() }); plClose(); cpNeem(x.k); cpNaar(x.w); }
+  function cpOpen() { var s = cpS(), x = s.wacht, win = cwZin(); if (!x) return; s.wacht = null; s.aank.push({ k: x.k, b: x.b, d: x.d, o: Date.now() }); plClose(); cpNeem(x.k); if (x.w === 'spend-curve' || x.k === 'spend-curve') cpNaar('spend-curve'); cpFeest(x.k, x.w, win); }
   function cpAankoop(vraag) {
     var s = cpS(), x = s.wacht, t = x ? x.d + 14 * 864e5 : 0, mag = x && Date.now() < new Date(t).setHours(24, 0, 0, 0);
     function rij(a, z) { return '<div class="ck-a"><b>' + esc(cpNaam(a.k)) + '</b><small>' + esc(t1('ck.g', { d: cpDag(a.d), p: cpEur(a.b) })) + '</small><small>' + esc(z) + '</small></div>'; }
@@ -3671,6 +3715,8 @@ var TRK = {
     if (ev.target === plM) { plClose(); return; }
     var b = ev.target.closest ? ev.target.closest('[data-cp]') : null, k = b && b.getAttribute('data-cp'); if (!b) return;
     if (k === 'dicht') { plClose(); return; }
+    if (k === 'laat') { cpLaat(); return; }
+    if (k === 'bekijk') { plClose(); cpGa(plCur); return; }
     var doe = { betaal: cpBetaal, open: cpOpen, terug: function () { plOpen(plCur); }, terugvraag: function () { cpAankoop(1); }, terugja: cpTerug }[k]; if (doe) { doe(); return; }
     track('pro-3-wil-' + plCur); track(k === 'los' ? 'pro-3-wil-los' : cpS().betaald > 0 ? 'pro-3-wil-rest' : 'pro-3-wil-1499');
     cpMaak(k === 'los' ? plCur : 'alles');
@@ -3790,7 +3836,7 @@ var TRK = {
     ['wkEnd', '[data-t="h.wkEnd"]'], ['bijAmt', '[data-t="h.bijAmt"]'], ['bijEnd', '[data-t="h.bijEnd"]'],
     ['pf', '#pf-hint'], ['box3', '#b3-hint'], ['eind', '[data-t="h.eindleeftijd"]'], ['rest', '[data-t="h.restkapitaal"]'],
     ['infl', '[data-t="h.inflatie"]'], ['cost', '[data-t="h.kosten"]'], ['cur', '[data-t="h.cur"]'],
-    ['flow', '#flow-note', '#flow-h'], ['pfcmp', '#pf-note', '#pf-h'], ['koop', '#koop-note', '#kp-h']
+    ['flow', '#flow-sub', '#flow-h'], ['lad', '#ld-sub', '#ld-h'], ['pfcmp', '#pf-note', '#pf-h'], ['koop', '#koop-note', '#kp-h']
   ];
   var ibN = 0, IB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></svg>';
   function ibAnchor(el, fixed) {
@@ -4596,7 +4642,7 @@ var TRK = {
     if (host.id === 'tvr-pic' && !tv.done.age && !tv.fin && tv.step < 2) { host.innerHTML = '<p class="tv-k">' + esc(state.opbouw ? ktTx('later') : t1('tv.pic.now')) + '</p><p class="leegb">' + esc(ktTx('leegb')) + '</p>'; return; }
     if (!host.querySelector('.tv-num')) host.innerHTML = host.id === 'tvh-pic'
       /* testversie 8: op het Overzicht staat je telling in een ring, als een grote knoop (ontwerp Ring, variant C; Paul, 28 nov) */
-      ? '<div class="tvo-ring"><svg class="tvo-svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><circle class="tvo-disc" cx="120" cy="120" r="116"/><circle class="tvo-tr" cx="120" cy="120" r="98"/><circle class="tvo-fg" cx="120" cy="120" r="98" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 120 120)"/><circle class="tvo-in" cx="120" cy="120" r="80"/></svg><div class="tvo-tx"><p class="tv-k"></p><p class="tv-big"><b class="tv-num">…</b><span class="tv-pm"></span><em class="tv-delta" hidden></em></p></div></div><div class="tv-bar" hidden><i class="tv-fill"></i></div><p class="tv-line"></p><p class="tv-hyp" hidden></p><button type="button" class="sp-go" data-sp="1" hidden><span></span></button>'
+      ? '<div class="tvo-ring"><svg class="tvo-svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><circle class="tvo-disc" cx="120" cy="120" r="116"/><circle class="tvo-tr" cx="120" cy="120" r="98"/><circle class="tvo-fg" cx="120" cy="120" r="98" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 120 120)"/><circle class="tvo-in" cx="120" cy="120" r="80"/><circle class="tvo-st" cx="120" cy="120" r="110" pathLength="144"/></svg><div class="tvo-tx"><p class="tv-k"></p><p class="tv-big"><b class="tv-num">…</b><span class="tv-pm"></span><em class="tv-delta" hidden></em></p></div></div><div class="tv-bar" hidden><i class="tv-fill"></i></div><p class="tv-line"></p><p class="tv-hyp" hidden></p><button type="button" class="sp-go" data-sp="1" hidden><span></span></button>'
       : '<p class="tv-k"></p><p class="tv-big"><b class="tv-num">…</b><span class="tv-pm"></span><em class="tv-delta" hidden></em></p><div class="tv-bar" hidden><i class="tv-fill"></i></div><p class="tv-line"></p>';
     var g = function (c) { return host.querySelector(c); }, dl = g('.tv-delta'), bar = g('.tv-bar'), ln = g('.tv-line'), w = state.budget, T = tv.tot || 0, d = id && id !== 'bud' ? tvSmall(tv.led[id] || 0) : 0;   /* testversie 9: bij de bestedingsvraag geen plus of min */
     g('.tv-k').textContent = state.opbouw ? t1('tv.pic.opb', { a: tvAgeTxt(stopAge()), y: fmtAge(stopAge()) }) + (two() ? ' (' + nm1() + ')' : '') : t1('tv.pic.now');
@@ -5170,9 +5216,10 @@ var TRK = {
      Scheelt het niets, dan staat er niets. cwR: { eur } meer per maand, { nu, oud } eerder stoppen, { al } je doel lukt dan al */
   var cwR = null, cwTok = 0, cwT = 0;
   function cwSig() { return JSON.stringify([tvSnap(), tv.tot, state.opbouw, state.portfolio, lists.big, lists.debts, lists.pots, prefs.country]); }
-  function cwWinst() { return cwR && !cpHeeft('spend-curve') && !state.uitgaveDaling && cwR.sig === cwSig() && (cwR.eur || cwR.nu || cwR.al) ? cwR : null; }
+  function cwWinst() { return cpHeeft('spend-curve') ? null : cwUit(); }
+  function cwUit() { return cwR && !state.uitgaveDaling && cwR.sig === cwSig() && (cwR.eur || cwR.nu || cwR.al) ? cwR : null; }
   function cwReken() {
-    if (!tv.fin || tv.tot === null || !(state.budget > 0) || tvWaiting || busy() || state.uitgaveDaling || cpHeeft('spend-curve')) return;
+    if (!tv.fin || tv.tot === null || !(state.budget > 0) || tvWaiting || busy() || state.uitgaveDaling) return;
     var sig = cwSig(), tok, T0 = tv.tot, w = state.budget, s = Math.round(stopAge()); if (cwR && cwR.sig === sig) { cwTeken(); return; } tok = ++cwTok;
     function klaar(r) { if (tok !== cwTok || cwSig() !== sig) return; r.sig = sig; cwR = r; cwTeken(); }
     tvPvT('uitgaveDaling', 1, function (T) {
@@ -5191,8 +5238,8 @@ var TRK = {
     return r.eur ? t1(state.opbouw ? 'cp.v3' : 'cp.v3n', { v: eur(r.eur), w: eur(tv.tot) }) : r.al ? t1('cp.v1') : t1(r.oud ? 'cp.v2' : 'cp.v2b', { a: r.nu, b: r.oud });
   }
   function cwWeg() {
-    var r = cwWinst(); if (!r || r.eur) return '';
-    return '<button type="button" class="lk-knop cw" data-cw="waarom:spend-curve">' + cpKnoop() + '<span>' + esc(r.al ? t1('cp.doel') : t1('cp.dan', { a: r.nu })) + '<small>' + esc(t1('cp.met')) + '</small></span><u>' + esc(ktTx('bek')) + '</u></button>';
+    var r = cwUit(), ja = cpHeeft('spend-curve'); if (!r || r.eur) return '';   /* heb je het al, dan zet één tik het aan */
+    return '<button type="button" class="lk-knop cw" data-cw="' + (ja ? 'aan' : 'waarom') + ':spend-curve">' + cpKnoop() + '<span>' + esc(r.al ? t1('cp.doel') : t1('cp.dan', { a: r.nu })) + '<small>' + esc(t1('cp.met')) + '</small></span><u>' + esc(ja ? t1('le.tip.doe') : ktTx('bek')) + '</u></button>';
   }
   /* de kaart onderaan het Overzicht: hooguit drie regels, over dit plan en alleen wat je nog niet hebt */
   function cwKaart() {
@@ -5204,13 +5251,15 @@ var TRK = {
   }
   function cwTeken() {
     var k = $('cw-kaart'), h; if (k) { h = cwKaart(); if (k.innerHTML !== h) k.innerHTML = h; k.hidden = !h; }
+    var mn = $('cp-mijn'), mh; if (mn) { mh = cpMijn(); if (mn.innerHTML !== mh) mn.innerHTML = mh; mn.hidden = !mh; }
     if (!spM.hidden && $('lk-weg')) $('lk-weg').innerHTML = lkWegen();
     each('.cp-win', function (e) { e.textContent = cwZin(); e.hidden = !cwZin(); });
   }
-  function cwStraks() { cwTeken(); clearTimeout(cwT); cwT = setTimeout(function () { var o = $('tvh-pic'); if ($('cw-kaart') && o && o.getClientRects().length) cwReken(); }, 700); }   /* pas als het Overzicht even stilstaat */
+  function cwStraks() { cwTeken(); clearTimeout(cwT); cwT = setTimeout(function () { var o = $('tvh-pic'); if (!o || !o.getClientRects().length || !cpToon()) return; if (cpS().alles && !cpS().vier && plM.hidden && !tvWaiting && !busy()) cpFeest('alles', ''); if ($('cw-kaart') || cpEcht('spend-curve')) cwReken(); }, 700); }   /* pas als het Overzicht even stilstaat */
   TRK['pro-2-via-kaart'] = ['pro', 'Complete plan: getikt op de kaart onderaan het Overzicht']; TRK['pro-2-via-waarom'] = ['pro', 'Complete plan: getikt bij Waarom nog niet'];
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest ? ev.target.closest('[data-cw]') : null, a; if (!b) return; a = b.getAttribute('data-cw').split(':');
+    if (a[0] === 'aan') { spClose(); cpNaar(a[1]); return; }
     track('pro-2-via-' + a[0]); if (a[0] === 'waarom') spClose(); plOpen(a[1]);
   });
   document.addEventListener('click', function (ev) {
@@ -5364,10 +5413,10 @@ var TRK = {
       { id: 'aan', g: 'meer', page: 'input', step: 5, sel: ['#step-5 > .keyline', '#step-5 > .card', '#reset'] }   /* testversie 12: de tabel per vijf jaar staat alleen nog in het eindrapport (Pro) */,
       { id: 'cij', g: 'zien', page: 'overview', sel: ['#kn-cij', '#kn-big'] },   /* Al je cijfers (Paul, 1 jan 2027): alle getallen bij elkaar, met plus en min. Laag 2: het Overzicht zelf blijft rustig */
       { id: 'uit', g: 'zien', page: 'overview', sel: ['#opb-card', '#status-card', '#opb-play', '#wi-card', '#adv-card', '#disc-line', '#kpis'] },   /* de twee cijfervakken staan achter Meer uitleg */
-      { id: 'loop', g: 'zien', page: 'overview', sel: ['#panel-fan', '#panel-flow'] },
-      { id: 'mix', g: 'zien', page: 'insight', sel: ['#sec-pf'] },
-      { id: 'lad', g: 'zien', page: 'insight', sel: ['#sec-ladder'] },
-      { id: 'koop', g: 'zien', page: 'insight', sel: ['#sec-koop'], pro: 1 },
+      { id: 'loop', g: 'zien', page: 'overview', sel: ['#panel-fan', '#bron-fan', '#panel-flow', '#bron-flow'] },
+      { id: 'mix', g: 'zien', page: 'insight', sel: ['#sec-pf', '#bron-pf'] },
+      { id: 'lad', g: 'zien', page: 'insight', sel: ['#sec-ladder', '#bron-ld'] },
+      { id: 'koop', g: 'zien', page: 'insight', sel: ['#sec-koop', '#bron-kp'], pro: 1 },
       { id: 'plan', g: 'zien', page: 'insight', sel: ['#sec-plans'], pro: 1 },
       { id: 'faq', g: 'over', page: 'about', sel: ['#faq'] },
       { id: 'over', g: 'over', page: 'about', sel: ['#about-story', '.fb-card', '#page-about > footer'] },
@@ -5406,7 +5455,7 @@ var TRK = {
   var TV_ASM = ['tax', 'run', 'aan'], TV_REFO = [['huis', 'debt', 'big', 'pp', 'nm', 'curve', 'per'], ['huis', 'pp', 'debt', 'big', 'nm', 'curve', 'per', 'pot'], ['huis', 'pp', 'debt', 'big', 'nm', 'curve', 'per', 'pot']];   /* testversie 8: eerst alles wat gratis is (geslacht ook), de schermen met Pro achteraan (Paul, 28 nov) */   /* testversie 8: verfijnen begint met wat de uitkomst het meest verandert; naam en geslacht als laatste (Paul, 28 nov) */
   var tvRefLeft = -1;   /* na de route: nog zoveel keer Volgende in het rijtje; -1 = vrij doorlopen */
   function cpBet(id) { var w = { curve: 'spend-curve', per: 'period', pot: 'pots' }[id]; return !!w && !cpHeeft(w); }   /* hoort bij het complete plan en is nog niet gekocht */
-  function tvRefsVrij() { return tvRefs().filter(function (c) { return !cpBet(c.id); }); }
+  function tvRefsVrij() { return tvRefs().filter(function (c) { return !c.pro; }); }
   function tvRefs() {
     var have = {}, L = TV_REFO[state.opbouw ? Math.min(band(), 1) : 2].slice();
     tvChs().forEach(function (c) { if (c.g === 'meer' && !c.hide && TV_ASM.indexOf(c.id) < 0) have[c.id] = c; });
@@ -5416,7 +5465,7 @@ var TRK = {
     return L.map(function (id) { return have[id]; });
   }
   function tvIsRef(id) { return tvRefs().some(function (c) { return c.id === id; }); }
-  function tvRefNext(id) { var L = tvRefs(), i, k = -1; for (i = 0; i < L.length; i++) if (L[i].id === id) k = i; for (i = k + 1; i < L.length; i++) if (!tv.vf[L[i].id] && !cpBet(L[i].id)) return L[i]; return null; }
+  function tvRefNext(id) { var L = tvRefs(), i, k = -1; for (i = 0; i < L.length; i++) if (L[i].id === id) k = i; for (i = k + 1; i < L.length; i++) if (!tv.vf[L[i].id] && !L[i].pro) return L[i]; return null; }
   function tvRefFirst() { var L = tvRefsVrij(); for (var i = 0; i < L.length; i++) if (!tv.vf[L[i].id]) return L[i]; return null; }
   function tvRefMark(id) { if (!tv.vf[id]) { tv.vf[id] = 1; tvSave(); track('extra-ref-done'); } }
   /* onder een verfijnscherm: Klaar, en Volgende naar de eerstvolgende knoop die nog open staat */
@@ -5507,11 +5556,13 @@ var TRK = {
   /* ronde 4: de i naast de schermtitel toont de uitleg van dat scherm; hij staat er alleen als er iets te tonen valt */
   function tvMoreSync() {
     var mb = $('tvc-more'), root = document.documentElement; if (!mb || !tvFocusCh) return;
+    if (TVC_KOP[tvFocusCh.id]) { mb.hidden = true; return; }
     if (root.classList.contains('tvc-more')) { mb.hidden = false; return; }
     function n() { var c = 0; each('main.wrap p, main.wrap .hint, main.wrap .sub, main.wrap .kpi, main.wrap h2, main.wrap h3, main.wrap .opb-note, main.wrap .opb-span, main.wrap .opb-split, main.wrap .verdict-text', function (e) { if (e.offsetParent) c++; }); return c; }
     var a = n(); root.classList.add('tvc-more'); var b = n(); root.classList.remove('tvc-more');
     mb.hidden = b <= a;
   }
+  var TVC_KOP = { loop: 1, lad: 1, koop: 1, mix: 1 };   /* 2 januari 2027: hier heeft het vak zelf al een kop. De regel erboven zei hetzelfde en zijn i opende iets ver onder in beeld. De bronnen staan nu als losse regel onder het vak */
   var TVC_MORE = { uit: 1, doen: 1, loop: 1, lad: 1, pot: 1 };   /* hoofdstukken waar de uitleg is ingeklapt */
   /* ronde 5: een herberekening zet de klassen van sommige kaarten terug; verberg dan opnieuw wat niet bij het open scherm hoort (zonder de uitleg dicht te klappen) */
   /* testversie 8: inleg en bijverdienen per persoon stap voor stap (Paul, 28 nov).
@@ -5586,7 +5637,7 @@ var TRK = {
     var sbx = $('stud-box'); if (sbx) sbx.hidden = !!(ch && ch.id === 'debt' && tvNoStud());   /* versie 26.1: bij 50-plus geen studieschuld, tenzij er al een staat */
     if (ch && ch.id === 'nm') each('.pcard .qp', function (e) { e.setAttribute('data-tvlab', t1('f.sex')); });   /* het geslachtsveld heeft hier een eigen label */
     root.classList.remove('tvc-more'); var mb = $('tvc-more'); mb.hidden = true; mb.innerHTML = IB_SVG; mb.setAttribute('aria-label', t1('ib.more')); mb.setAttribute('aria-expanded', 'false'); if (ch) { tvMoreSync(); setTimeout(tvMoreSync, 700); setTimeout(tvMoreSync, 2000); }
-    $('tvc').hidden = !ch; $('tvc-t').hidden = !ch;
+    $('tvc').hidden = !ch; $('tvc-t').hidden = !ch; root.classList.toggle('tvc-kop', !!(ch && TVC_KOP[ch.id]));
     if (!ch) { tvRefLeft = -1; tvRefHist = []; tvRefFwd = []; }
     tvRefFoot(ch);
     if (!ch) { tvHome(); tvTop(); return; }
@@ -5787,6 +5838,7 @@ var TRK = {
   document.addEventListener('toggle', function (ev) { var d = ev.target; if (d && d.classList && d.classList.contains('kt-g')) { ktOp[d.getAttribute('data-g')] = d.open ? 1 : 0; if (d.open) { try { k14Reveal($('tvk')); } catch (e) {} } } }, true);
   function tvHome() {
     var host = $('tvh'); if (!host || !tvReady) return;
+    document.documentElement.classList.toggle('cp-heel', !!cpS().alles);
     qpSync();
     if (!$('tvk')) {
       $('tvi').innerHTML = '<header class="tvi-top"><h1 id="tvi-h"></h1><p id="tvi-s"></p></header><section class="tv-pic tvi-pic" id="tvi-pic" aria-live="polite"></section><p class="tvi-opr"><button type="button" class="btn link tvi-op" id="tvi-op" data-tvh="a:wipe"></button></p><div class="tvh-list" id="tvh-list"></div>';
@@ -5812,7 +5864,7 @@ var TRK = {
     /* testversie 8: dezelfde knop als op het keuzescherm na de route, zodat je de keuze herkent die je liet liggen */
     var af = tv.fin && !wait.length && knAan();
     if (af) st += '<div class="tvh-box ref"><button type="button" class="btn primary" data-tvh="c:cij">' + esc(t1('le.cij')) + '</button></div>';
-    else if (rf) st += '<div class="tvh-box ref"><button type="button" class="btn primary" data-tvh="a:ref">' + esc(t1('tv.ref.sharp')) + '</button><p class="kt-tel">' + esc((prefs.lang === 'nl' ? 'Al gedaan: ' : '') + t1('tv.g.count', { n: tvRefs().filter(function (c) { return tv.vf[c.id]; }).length, m: tvRefs().length })) + '</p></div>';   /* testversie 8: één element in plaats van zin + knop */
+    else if (rf) st += '<div class="tvh-box ref"><button type="button" class="btn primary" data-tvh="a:ref">' + esc(t1('tv.ref.sharp')) + '</button><p class="kt-tel">' + esc((prefs.lang === 'nl' ? 'Al gedaan: ' : '') + t1('tv.g.count', { n: tvRefsVrij().filter(function (c) { return tv.vf[c.id]; }).length, m: tvRefsVrij().length })) + '</p></div>';   /* testversie 8: één element in plaats van zin + knop */
     /* versie 30.1: onder de knop Maak je uitkomst scherper, als bijschrift (Paul, 8 dec). Versie 30, B4: eerlijk zeggen wat nog niet meetelt, zonder slot; een tik opent het scherm */
     if (tv.fin && state.budget > 0) {
       /* 1 januari 2027, opgeruimd: alleen nog als iets wat je zelf invulde niet meetelt, en dan boven de knop. 'Extra pensioen of pot' stond er altijd, maar dat zegt de tegel '0 van 8' al */
@@ -5861,11 +5913,11 @@ var TRK = {
       var ok = !!tv.vf[c.id];
       h += kRow({ act: 'c:' + c.id, cls: ok ? 'done' : 'open', ic: ok ? tvKnoop(i + S.length + 1) : '<span class="tvr-dot"></span>', t: tvChTitle(c), s: join(tvChSub(c), adds(tv.led[c.id] || 0)), st: ok ? 'ok' : 'opt' });
     });
-    if (RP.length) h += '</div><h3 class="tvh-gp">' + esc(t1(RP.some(function (c) { return cpBet(c.id); }) ? 'cp.grp' : 'tv.g.pro')) + '</h3><div class="tvh-rows">';
+    if (RP.length) h += '</div><h3 class="tvh-gp">' + esc(t1(RP.some(function (c) { return cpBet(c.id); }) ? 'cp.grp' : 'cp.h')) + '</h3><div class="tvh-rows">';
     R.forEach(function (c, i) {
       if (!c.pro) return;
       var ok = !!tv.vf[c.id];
-      h += kRow({ act: 'c:' + c.id, cls: ok ? 'done' : 'open', ic: ok ? tvKnoop(i + S.length + 1) : cpBet(c.id) ? cpKnoop() : '<span class="tvr-dot"></span>', t: tvChTitle(c), s: join(tvChSub(c), adds(tv.led[c.id] || 0)), st: ok ? 'ok' : 'opt' });
+      h += kRow({ act: 'c:' + c.id, cls: ok ? 'done' : 'open', ic: ok ? tvKnoop(i + S.length + 1) : cpBet(c.id) ? cpKnoop() : cpIc({ curve: 'spend-curve', per: 'period', pot: 'pots' }[c.id] || 'plans'), t: tvChTitle(c), s: join(tvChSub(c), adds(tv.led[c.id] || 0)), st: ok ? 'ok' : 'opt' });
     });
     h += '</div><h2 class="tvh-g sub">' + esc(t1('tv.g.asm')) + '</h2><div class="tvh-rows sub asm">';
     C.forEach(function (c) { if (TV_ASM.indexOf(c.id) >= 0) h += tvRow({ act: 'c:' + c.id, t: tvChTitle(c), s: tvChSub(c), r: tvDelta(tv.led[c.id] || 0) }); });
@@ -5887,23 +5939,24 @@ var TRK = {
     if (state.budget > 0) {   /* testversie 8: zonder doel geen rij met streepjes (Paul, 28 nov) */
     /* testversie 8: twee rustige tegels met een knoop; het vermogen als je stopt staat in de grafiek */
     var tk = ['slate', 'terra'], ti = 0;
-    hk += tvTegels(af) + '<p class="tvk-facts">' + NU.filter(function (x) { return !x.a; }).map(function (x) { return '<span>' + esc(x.l) + ' <b>' + esc(x.v) + '</b></span>'; }).join('') + '</p>';
+    hk += (CP_RIJ.some(cpEcht) ? '<section class="cp-mijn" id="cp-mijn" hidden></section>' : '') + tvTegels(af) + '<p class="tvk-facts">' + NU.filter(function (x) { return !x.a; }).map(function (x) { return '<span>' + esc(x.l) + ' <b>' + esc(x.v) + '</b></span>'; }).join('') + '</p>';
     }
     if (state.budget > 0 && tv.tot != null) hk += '<p class="kt-kans">' + esc(!(capEff() > 0) && !(state.opbouw && state.inleg > 0) && tv.tot < state.budget ? ktTx('c0', { b: eur(state.budget) }) : '') + '</p>';
     /* opgeruimd op 1 januari 2027: tussen je bedrag en de grafiek staat alleen nog de knop. Doorsturen is één rustige regel onder de tegels (en staat ook bovenin en onder Over) */
     if (tv.fin && !ui.tipV9 && !wait.length) hk += '<div class="tipk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/></svg><p>' + esc(t1('tc.h')) + ' <button type="button" class="btn link" data-tvh="a:tip9">' + esc(t1('tc.btn')) + '</button></p><button type="button" class="tvh-x" data-tvh="a:tip9x" aria-label="' + esc(t1('tc.x')) + '"><span aria-hidden="true">✕</span></button></div>';
     var kt1 = hk; hk = '';
     hk += '<button type="button" class="tvk-card" data-ktl="1"><img src="img/k14/ic-bon.svg" alt="" width="96" height="96"><b>' + esc(ktTx('wk')) + '</b><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>';
-    if (tv.fin && tv.tot !== null) hk += '<button type="button" class="tvk-card" data-rp="1"><img src="img/k14/knoop-plus.svg" alt="" width="96" height="96"><b>' + esc(t1('rp.title')) + '</b>' + (cpHeeft('print') ? '' : '<i class="rp-tag">' + esc(t1('pro.tag')) + '</i>') + '<svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>' +
+    var dub = function (k) { return cpToon() && cpEcht(k); };   /* wat je kocht staat op de vaste plek hierboven en niet nog eens in een lijst */
+    if (tv.fin && tv.tot !== null) hk += (dub('print') ? '' : '<button type="button" class="tvk-card" data-rp="1"><img src="img/k14/knoop-plus.svg" alt="" width="96" height="96"><b>' + esc(t1('rp.title')) + '</b>' + (cpHeeft('print') ? '' : '<i class="rp-tag">' + esc(t1('pro.tag')) + '</i>') + '<svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>') +
       /* versie 35 (Paul, 26 dec): je plan delen met je partner staat ook op de telefoon in de lijst; het deelvenster was daar niet te bereiken */
       '<button type="button" class="tvk-card" data-shplan="1"><span class="tvk-inst shp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><b>' + esc(t1('sh.plan')) + '</b><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>';
-    C.forEach(function (c) { if (c.g === 'zien' && TVK_IMG[c.id]) hk += '<button type="button" class="tvk-card" data-tvh="c:' + c.id + '"><img src="img/k14/ic-' + TVK_IC[c.id] + '.svg" alt="" loading="lazy" width="96" height="96"><b>' + esc(tvChTitle(c)) + '</b><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>'; });   /* versie 30, B: geen slotjes bij je eerste uitkomst; het slot staat pas in het scherm zelf */
+    C.forEach(function (c) { if (c.g === 'zien' && TVK_IMG[c.id] && !(c.id !== 'lad' && dub({ mix: 'mix', koop: 'purchasing-power', plan: 'plans' }[c.id]))) hk += '<button type="button" class="tvk-card" data-tvh="c:' + c.id + '"><img src="img/k14/ic-' + TVK_IC[c.id] + '.svg" alt="" loading="lazy" width="96" height="96"><b>' + esc(tvChTitle(c)) + '</b><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>'; });   /* versie 30, B: geen slotjes bij je eerste uitkomst; het slot staat pas in het scherm zelf */
     /* testversie 12 (Paul, 26 dec): installeren staat ook als regel in de lijst, met hetzelfde pijltje als de knop bovenin, zodat je het icoon leert kennen */
     var ibn = $('btn-install'); if (ibn && !ibn.hidden) hk += '<button type="button" class="tvk-card inst" data-tvh="a:install"><span class="tvk-inst" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v11M7 10l5 5 5-5M5 20h14"/></svg></span><b>' + esc(t1('inst.h')) + '</b><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>';
     /* drie groepen in plaats van één lange lijst (Paul, 29 dec) */
     var ktG = ['', '', ''];
     hk.split(/(?=<button type="button" class="tvk-card)/).forEach(function (x) { if (x) ktG[/data-ktl=|"c:/.test(x) ? 1 : 2] += x; });
-    hk = kt1 + '<h2 class="tvh-g">' + esc(t1('tv.ck.more')) + '</h2>' + ktG.map(function (x, n) { return x && n ? '<details class="kt-g" data-g="' + n + '"' + (ktOp[n] ? ' open' : '') + '><summary><span><b>' + esc(ktT(n)) + '</b><small>' + esc(ktT(n + 3)) + '</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="kt-gb"><div class="tvk-cards">' + x + '</div></div></details>' : ''; }).join('');
+    hk = kt1 + '<h2 class="tvh-g">' + esc(t1('tv.ck.more')) + '</h2>' + ktG.map(function (x, n) { return x && n ? '<details class="kt-g" data-g="' + n + '"' + (ktOp[n] ? ' open' : '') + '><summary><span><b>' + esc(ktT(n)) + '</b><small>' + esc(cpS().alles && cpToon() ? t1('cp.l' + n) : ktT(n + 3)) + '</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="kt-gb"><div class="tvk-cards">' + x + '</div></div></details>' : ''; }).join('');
     if (tv.fin && state.budget > 0 && tv.tot !== null && !cpS().alles) hk += '<div class="cw-k" id="cw-kaart" hidden></div>';   /* meteen, niet pas bij een tweede bezoek (keuze van Paul, 2 januari 2027) */
     if (Object.keys(tv.done).length) hk += '<p class="tvk-klopt"><button type="button" class="btn link" data-tvh="a:wipe">' + esc(t1('le.opnieuw')) + '</button></p>';
     hk += '<p class="tvh-note">' + esc(t1('disc.line')) + '</p>' + tvTrustLine();
@@ -6362,7 +6415,7 @@ var TRK = {
     var b = document.querySelector('.ib[data-ib="' + ib + '"]'), box = b && $(b.getAttribute('aria-controls')); if (!box) return;
     ids.forEach(function (id) { var e = $(id); if (e && e.parentNode !== box) box.appendChild(e); });
   }
-  tvBehindI('curve', ['curve-cap', 'curve-delta', 'curve-hint']); tvBehindI('pfcmp', ['pf-sub']); tvBehindI('koop', ['kp-sub']);
+  tvBehindI('curve', ['curve-cap', 'curve-delta', 'curve-hint']); tvBehindI('pfcmp', ['pf-sub']); tvBehindI('koop', ['kp-sub']); tvBehindI('flow', ['flow-note']);
   /* geslacht staat bij de naam */
   each('#step-2 .field', function (f) { if (f.querySelector('input[id^="nm-"]')) f.classList.add('nm-f'); });   /* testversie 8: geen naamveld meer (Paul, 28 nov); bestaande namen blijven werken */
   (function () { var q = document.querySelectorAll('#snel .qp'), pc = document.querySelectorAll('#step-2 .pcard'); for (var i = 0; i < q.length && i < pc.length; i++) { var nf = pc[i].querySelector(':scope > .field'); if (nf) pc[i].insertBefore(q[i], nf.nextSibling); } })();
@@ -6542,7 +6595,7 @@ var TRK = {
   /* ronde 5 (Paul, 26 dec): het rapport is een echt document. Vellen als in een pdf, op het scherm en op papier hetzelfde,
      altijd licht papier, met op elk vel een kop en een voet. Meer beeld: een balk naar je doel, je levenslijn, een gestapelde balk
      van waar je maandbedrag vandaan komt, wat-als als balken en een grafiek van je vermogen. De inhoud is die van ronde 1. */
-  var RP_COL = ['#1E5A49', '#C96F4A', '#6E8CA0', '#D9B95B', '#9A8FB8', '#7FA892', '#B98A6A', '#4F6F86'];
+  var RP_COL = ['#00735D', '#E8A07A', '#8FB4D9', '#EBCF86', '#A58BDC', '#9CC7AC', '#E7A3BC', '#7C86B5'];   /* dezelfde kleuren als de icoontjes en grafieken in Mint (Paul, 2 jan 2027: het rapport stond nog in de oude stijl) */
   function rpScSet(row, v, d, T) {
     if (!row || v === null || v === undefined) return;
     var bar = row.querySelector('.rp-scb i'), w = Math.max(3, Math.min(100, Math.abs(d) / Math.max(1, T * 0.3) * 100));
@@ -6569,12 +6622,12 @@ var TRK = {
 
     /* ---- vel 1: samenvatting ---- */
     var h = '<div class="rp-cover"><div class="rp-brand"><img src="img/k15/knoop.webp" alt="" width="40" height="40" style="object-fit:contain" onerror="this.remove()"><span>' + esc(t1('rp.brand')) + '</span></div><p class="rp-kick">' + esc(t1('rp.kick')) + '</p><h2 class="rp-title">' + esc(t1('rp.title')) + '</h2>' +
-      '<dl class="rp-meta"><div><dt>' + esc(t1('rp.m.for')) + '</dt><dd>' + esc(who) + '</dd></div><div><dt>' + esc(t1('rp.m.date')) + '</dt><dd>' + esc(dt) + '</dd></div>' + (ctry ? '<div><dt>' + esc(t1('rp.m.ctry')) + '</dt><dd>' + esc(ctry) + '</dd></div>' : '') + '</dl></div>';
+      '<dl class="rp-meta"><div><dt>' + esc(t1('rp.m.for')) + '</dt><dd>' + esc(who) + '</dd></div><div><dt>' + esc(t1('rp.m.date')) + '</dt><dd>' + esc(dt) + '</dd></div>' + (ctry ? '<div><dt>' + esc(t1('rp.m.ctry')) + '</dt><dd>' + esc(ctry) + '</dd></div>' : '') + '</dl><img class="rp-mint" src="img/mint/mint-kladblok-nacht.webp" alt="" onerror="this.remove()"></div>';
     if (sample) h += '<p class="rp-note">' + esc(t1('rp.sample')) + '</p>';
     h += H(t1('rp.h1'));
-    h += '<div class="rp-hero"><span class="rp-hk">' + esc(ob ? t1('tv.pic.opb', { a: tvAgeTxt(stop), y: fmtAge(stop) }) : t1('tv.pic.now')) + '</span><b class="rp-hn">' + esc(eur(T)) + '</b><span class="rp-hs">' + esc(t1('rp.pm9')) + '</span>';
-    if (w > 0) { var fr = Math.max(2, Math.min(100, T / Math.max(w, T) * 100)), gl = Math.min(100, w / Math.max(w, T) * 100);
-      h += '<div class="rp-goal" aria-hidden="true"><div class="rp-gbar"><i class="' + (T >= w ? 'ok' : '') + '" style="width:' + fr.toFixed(1) + '%"></i><u style="left:' + gl.toFixed(1) + '%"></u></div><div class="rp-glab"><span>' + esc(t1('rp.you')) + ' ' + esc(eur(T)) + '</span><span>' + esc(t1('sp.r.want')) + ' ' + esc(eur(w)) + '</span></div></div>'; }
+    /* je bedrag staat in dezelfde ring als op het Overzicht */
+    var fr = w > 0 ? Math.max(2, Math.min(100, T / w * 100)) : 100, hk = '<span class="rp-hk">' + esc(ob ? t1('tv.pic.opb', { a: tvAgeTxt(stop), y: fmtAge(stop) }) : t1('tv.pic.now')) + '</span>';
+    h += '<div class="rp-hero"><div class="rp-ring"><svg viewBox="0 0 240 240" aria-hidden="true"><circle class="st" cx="120" cy="120" r="114" pathLength="150"/><circle class="tr" cx="120" cy="120" r="98"/><circle class="fg' + (!w || T >= w ? ' ok' : '') + '" cx="120" cy="120" r="98" pathLength="100" stroke-dasharray="' + fr.toFixed(1) + ' 100" transform="rotate(-90 120 120)"/></svg><div>' + hk + '<b class="rp-hn">' + esc(eur(T)) + '</b>' + (w > 0 ? '<span class="rp-hv">' + esc(t1('tv.pic.of', { w: eur(w) })) + '</span>' : '') + '</div></div><span class="rp-hs">' + esc(t1('rp.pm9')) + '</span>';
     h += '</div><div class="rp-cells">' +
       (w > 0 ? '<div class="' + (T >= w ? 'ok' : 'gap') + '"><span>' + esc(t1(T >= w ? 'rp.over' : 'rp.short')) + '</span><b>' + esc(eur(Math.abs(T - w))) + '</b></div>' : '') +
       (succ !== null && isFinite(succ) ? '<div><span>' + esc(t1('rp.succ')) + '</span><b>' + esc(kans(succ)) + '</b></div>' : '') +
@@ -6584,15 +6637,15 @@ var TRK = {
     var yw = Math.max(0, stop - a0), yg = Math.max(0, Math.min(end, aow) - Math.max(stop, a0)), ya = Math.max(0, end - Math.max(stop, aow, a0)), ty = (yw + yg + ya) || 1, r0 = function (v) { return String(Math.round(v)); };
     h += '<h4 class="rp-sub">' + esc(t1('rp.life.h')) + '</h4><p class="rp-lead">' + esc(t1('rp.life.l')) + '</p><div class="rp-life" aria-hidden="true"><div class="rp-lbar">' + (yw > 0 ? '<i class="w" style="flex-grow:' + yw + '"></i>' : '') + (yg > 0 ? '<i class="g" style="flex-grow:' + yg + '"></i>' : '') + '<i class="a" style="flex-grow:' + ya + '"></i></div><div class="rp-lages"><span style="left:0">' + r0(a0) + '</span>' +
       (yw > 2 && yg + ya > 2 ? '<span class="mid" style="left:' + (yw / ty * 100).toFixed(1) + '%">' + r0(stop) + '</span>' : '') + (yg > 3 && ya > 3 ? '<span class="mid" style="left:' + ((yw + yg) / ty * 100).toFixed(1) + '%">' + r0(aow) + '</span>' : '') + '<span style="right:0">' + r0(end) + '</span></div></div>' +
-      '<p class="rp-leg">' + (yw > 0 ? '<span><i class="rp-dot" style="background:#1E5A49"></i>' + esc(t1('xp.lg.w')) + ' · ' + esc(yr(yw).replace(/^\D*/, '')) + '</span>' : '') + (yg > 0 ? '<span><i class="rp-dot" style="background:#D9A441"></i>' + esc(t1('xp.lg.g')) + ' · ' + esc(yr(yg)) + '</span>' : '') + '<span><i class="rp-dot" style="background:#A9C7BA"></i>' + esc(t1('xp.lg.a', { sp: cap1(sp) })) + ' · ' + esc(yr(ya)) + '</span></p>';
+      '<p class="rp-leg">' + (yw > 0 ? '<span><i class="rp-dot" style="background:#00735D"></i>' + esc(t1('xp.lg.w')) + ' · ' + esc(yr(yw).replace(/^\D*/, '')) + '</span>' : '') + (yg > 0 ? '<span><i class="rp-dot" style="background:#E9B44C"></i>' + esc(t1('xp.lg.g')) + ' · ' + esc(yr(yg)) + '</span>' : '') + '<span><i class="rp-dot" style="background:#8FB4D9"></i>' + esc(t1('xp.lg.a', { sp: cap1(sp) })) + ' · ' + esc(yr(ya)) + '</span></p>';
     h += '<p class="rp-readme">' + esc(t1('rp.read')) + '</p>';
     PG.push(h);
 
     /* ---- vel 2: waar komt het vandaan + wat als ---- */
     h = H(t1('rp.h3'), t1('rp.l3'));
     var pos = acc.filter(function (a) { return a[1] > 0; }), neg = acc.filter(function (a) { return a[1] < 0; }), psum = pos.reduce(function (x, a) { return x + a[1]; }, 0) || 1, tot3 = 0, r3 = '', ci = 0, colOf = {};
-    h += '<div class="rp-stack" aria-hidden="true">' + pos.map(function (a) { var c = RP_COL[ci++ % RP_COL.length]; colOf[a[0]] = c; return '<i style="flex-grow:' + a[1] + ';background:' + c + '"><b>' + (a[1] / psum > 0.14 ? esc(eur(a[1])) : '') + '</b></i>'; }).join('') + '</div>';
-    acc.forEach(function (a) { if (!a[1] && !a[2]) return; tot3 += a[1]; r3 += R(a[0], a[2] ? eur(a[1]) : tvPvTxt(a[1]), a[2] ? '' : (a[1] > 0 ? 'up' : (a[1] < 0 ? 'down' : '')), a[1] > 0 ? colOf[a[0]] : (a[1] < 0 ? '#B4532A' : '')); });
+    h += '<div class="rp-stack" aria-hidden="true">' + pos.map(function (a) { var c = RP_COL[ci++ % RP_COL.length]; colOf[a[0]] = c; return '<i style="flex-grow:' + a[1] + ';background:' + c + '"><b>' + (a[1] / psum > 0.19 ? esc(eur(a[1])) : '') + '</b></i>'; }).join('') + '</div>';
+    acc.forEach(function (a) { if (!a[1] && !a[2]) return; tot3 += a[1]; r3 += R(a[0], a[2] ? eur(a[1]) : tvPvTxt(a[1]), a[2] ? '' : (a[1] > 0 ? 'up' : (a[1] < 0 ? 'down' : '')), a[1] > 0 ? colOf[a[0]] : (a[1] < 0 ? '#C63D22' : '')); });
     if (Math.abs(T - tot3) >= 1) r3 += R(t1('tv.fin.oth'), tvPvTxt(T - tot3));
     r3 += R(t1('rp.tot'), pm(T), 'sum');
     h += TB(r3, 'rp-acc');
@@ -6606,13 +6659,13 @@ var TRK = {
 
     /* ---- vel 3: je vermogen in beeld ---- */
     if (sim) {
-      var N = m.N, W = 640, Hh = 300, L = 104, Rr = 14, Tp = 14, B = 40, mx = 1, k;
+      var N = m.N, W = 640, Hh = 300, L = 120, Rr = 14, Tp = 14, B = 40, mx = 1, k;
       for (k = 0; k <= N; k++) mx = Math.max(mx, sim.q(k, 0.9));
       var X = function (kk) { return L + (W - L - Rr) * kk / N; }, Y = function (v) { return Tp + (Hh - Tp - B) * (1 - Math.max(0, v) / mx); }, up = '', dn = '', md = '';
       for (k = 0; k <= N; k++) { up += (k ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(sim.q(k, 0.9)).toFixed(1); md += (k ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(sim.q(k, 0.5)).toFixed(1); }
       for (k = N; k >= 0; k--) dn += 'L' + X(k).toFixed(1) + ' ' + Y(sim.q(k, 0.1)).toFixed(1);
       var step = Math.pow(10, Math.floor(Math.log(mx) / Math.LN10)), tick = mx / step >= 5 ? step * 2 : (mx / step >= 2.5 ? step : step / 2), grid = '', gv;
-      for (gv = 0; gv <= mx * 1.001; gv += tick) grid += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(gv).toFixed(1) + '" y2="' + Y(gv).toFixed(1) + '" class="g"/><text x="' + (L - 6) + '" y="' + (Y(gv) + 4).toFixed(1) + '" text-anchor="end">' + esc(eur(gv)) + '</text>';
+      for (gv = 0; gv <= mx * 1.001; gv += tick) grid += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(gv).toFixed(1) + '" y2="' + Y(gv).toFixed(1) + '" class="g"/><text x="' + (L - 6) + '" y="' + (Y(gv) + 4).toFixed(1) + '" text-anchor="end">' + esc(short(gv)) + '</text>';
       var xl = '<text x="' + L + '" y="' + (Hh - 8) + '">' + r0(a0) + '</text><text x="' + (W - Rr) + '" y="' + (Hh - 8) + '" text-anchor="end">' + r0(a0 + N) + '</text>';
       if (ob && kStop > 2 && kStop < N - 2) xl += '<line x1="' + X(kStop).toFixed(1) + '" x2="' + X(kStop).toFixed(1) + '" y1="' + Tp + '" y2="' + (Hh - B) + '" class="s"/><text x="' + X(kStop).toFixed(1) + '" y="' + (Hh - 8) + '" text-anchor="middle" class="st">' + r0(stop) + ' · ' + esc(t1('sp.c.stop')) + '</text>';
       var ks = [], seen = {};
@@ -6620,7 +6673,7 @@ var TRK = {
       ks.sort(function (x, y) { return x - y; });
       var rk = function (v) { return eur(Math.max(0, Math.round(v / 1000) * 1000)); };
       h = H(t1('rp.h5'), t1('rp.l5', { n: grp(SIMN) })) + '<svg class="rp-fan" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="' + esc(t1('rp.h5')) + '">' + grid + '<path class="band" d="' + up + dn + 'Z"/><path class="med" d="' + md + '"/>' + xl + '</svg>' +
-        '<p class="rp-leg"><span><i class="rp-dot" style="background:#1E5A49"></i>' + esc(t1('rp.q50')) + '</span><span><i class="rp-dot sq" style="background:#CFE3DA"></i>' + esc(t1('rp.q10')) + ' – ' + esc(t1('rp.q90')) + '</span></p><p class="rp-say">' + esc(t1('rp.fan.l')) + '</p>' +
+        '<p class="rp-leg"><span><i class="rp-dot" style="background:#0E1433"></i>' + esc(t1('rp.q50')) + '</span><span><i class="rp-dot sq" style="background:#BFE6D6"></i>' + esc(t1('rp.q10')) + ' – ' + esc(t1('rp.q90')) + '</span></p><p class="rp-say">' + esc(t1('rp.fan.l')) + '</p>' +
         '<div class="rp-tw"><table class="rp-t"><thead><tr><th scope="col">' + esc(t1('sp.c.age')) + '</th><th scope="col">' + esc(t1('rp.q10')) + '</th><th scope="col">' + esc(t1('rp.q50')) + '</th><th scope="col">' + esc(t1('rp.q90')) + '</th></tr></thead><tbody>' +
         ks.map(function (kk) { return '<tr><th scope="row">' + Math.round(a0 + kk) + (ob && kk === kStop ? '<small>' + esc(t1('sp.c.stop')) + '</small>' : '') + '</th><td>' + esc(rk(sim.q(kk, 0.1))) + '</td><td>' + esc(rk(sim.q(kk, 0.5))) + '</td><td>' + esc(rk(sim.q(kk, 0.9))) + '</td></tr>'; }).join('') + '</tbody></table></div>';
       if (ob) { var hf = null; try { hf = opbBud({ inleg: state.inleg }, ix, 'h', 0.5); } catch (e) {} if (hf > T) h += '<p class="rp-small">' + esc(t1('rp.half', { v: eur(hf), t: eur(T) })) + '</p>'; }
@@ -6642,7 +6695,7 @@ var TRK = {
     if (lists.pots && lists.pots.length) r2 += R(t1('sp.r.pot'), String(lists.pots.length));
     if (lists.big && lists.big.length) r2 += R(t1('big.h'), String(lists.big.length));
     var cEff = state.kosten / 100 * (1 - ps.w[2]), inf = state.inflatie / 100;
-    var mixHtml = '<div class="rp-mix" aria-hidden="true">' + [0, 1, 2].filter(function (kk) { return ps.w[kk] > 0; }).map(function (kk) { return '<i style="flex-grow:' + ps.w[kk] + ';background:' + ['#1E5A49', '#6E8CA0', '#D9B95B'][kk] + '"><b>' + (ps.w[kk] >= 0.12 ? esc(pct(ps.w[kk], 0)) : '') + '</b></i>'; }).join('') + '</div><p class="rp-leg">' + [0, 1, 2].filter(function (kk) { return ps.w[kk] > 0; }).map(function (kk) { return '<span><i class="rp-dot" style="background:' + ['#1E5A49', '#6E8CA0', '#D9B95B'][kk] + '"></i>' + esc(t1(ASSET[kk].k)) + ' ' + esc(pct(ps.w[kk], 0)) + '</span>'; }).join('') + '</p>';
+    var mixHtml = '<div class="rp-mix" aria-hidden="true">' + [0, 1, 2].filter(function (kk) { return ps.w[kk] > 0; }).map(function (kk) { return '<i style="flex-grow:' + ps.w[kk] + ';background:' + ['#00735D', '#8FB4D9', '#EBCF86'][kk] + '"><b>' + (ps.w[kk] >= 0.12 ? esc(pct(ps.w[kk], 0)) : '') + '</b></i>'; }).join('') + '</div><p class="rp-leg">' + [0, 1, 2].filter(function (kk) { return ps.w[kk] > 0; }).map(function (kk) { return '<span><i class="rp-dot" style="background:' + ['#00735D', '#8FB4D9', '#EBCF86'][kk] + '"></i>' + esc(t1(ASSET[kk].k)) + ' ' + esc(pct(ps.w[kk], 0)) + '</span>'; }).join('') + '</p>';
     var tax = isNL() ? (state.box3 === 0 ? t1('sp.tax.none') : t1('sp.tax.nl')) : (state.taxRate > 0 ? t1('sp.tax.pct', { p: pct(state.taxRate / 100, 0), a: eur(state.taxAllow) }) : t1('sp.tax.none'));
     h = H(t1('rp.h2'), t1('rp.l2')) + TB(r2) + H(t1('rp.h4'), t1('rp.l4')) + mixHtml + TB(R(t1('sp.r.mix'), ps.n) + R(t1('sp.r.ret'), pct(ps.mu, 1)) + R(t1('sp.r.cost'), pct(cEff, 2)) + R(t1('sp.r.inf'), pct(inf, 1)) + R(t1('sp.r.tax'), tax) + R(t1('sp.r.real'), pct(gr, 2), 'sum')) +
       '<p class="rp-f"><code>(1 + ' + esc(pct(ps.mu, 1)) + ' − ' + esc(pct(cEff, 2)) + ') ÷ (1 + ' + esc(pct(inf, 1)) + ') − 1 = ' + esc(pct(gr, 2)) + '</code></p>';
